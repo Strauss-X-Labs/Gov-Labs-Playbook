@@ -7,26 +7,41 @@
 <title>טבלת הרכיבים</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <!--
-  תבנית טבלת הרכיבים — מטריצת ערך-לרכיב. נשמר במיזם כ-מפרט-MVP-רכיבים.html, ליד מפרט-MVP.md, ונגזר מסעיף 5 שלו (כל הרכיבים בטבלה).
+  תבנית טבלת הרכיבים. נשמר במיזם כ-מפרט-MVP-רכיבים.html, ליד מפרט-MVP.md, ונגזר מסעיף 5 שלו (כל הרכיבים בטבלה).
   הסוכן ממלא את בלוק הנתונים (id="data") ומחליף את כולו — הנתונים כאן הם דוגמה — ואת <title>: "טבלת הרכיבים: <שם המיזם>". העיצוב קבוע. Light theme בלבד.
-  הטבלה נבנית לפני התרחישים — אין בה שלב בתרחיש ואין כיסוי לפי תרחיש. הקשר רכיב ← תרחיש נמצא בדף התרחישים.
+  התרחישים באים לפני הרכיבים: הסוכן מכין את הטבלה ברקע, יחד עם דף התרחישים, ומעדכן אותה אחרי שהצוות שמר את התרחישים — ורק אז הצוות עובר על הרכיבים.
+
+  מבנה הדף:
+    בראש — ערכי המוצר, בקצרה: לכל ערך השם, משפט — מה הוא אומר לפרסונה — על מה הוא נשען, וה-★ שלו.
+    ואז — רשימה אחת של כל הרכיבים, **לפי הסדר שבו המשתמש פוגש אותם בתרחישים**: רכיב שמופיע בכמה תרחישים — פעם אחת, במופע הראשון.
+      הדף מסדר לבד: לפי התרחיש הראשון של כל רכיב (scenarios), ובתוך אותו תרחיש — לפי הסדר ב-components, כך שהסוכן כותב אותם בסדר שבו הם מופיעים בצעדים.
+      רכיב שלא מופיע באף תרחיש — בסוף. לא מתארים כאן את התרחיש — רק מסדרים, כדי שיהיה קל להבין את ההקשר.
+    לכל רכיב: שלב בתרחיש · ★ · ערכים — אילו ערכים הוא מבטא · התנהגות הממשק · רכיב ב-Design System · מיקרו-קופי · ב-MVP.
 
   example: true רק בדוגמה (מציג פס "דוגמה") · venture: שם המיזם · org: שורת המיזם — הגורם המזמין והשירות, למשל "<השירות>, <הגוף>"
   updated: תאריך העדכון האחרון, "dd.mm.yyyy" — הדף מעדכן אותו בכל "שמירה לכולם"
   question: שאלת ה-MVP, מילה במילה · questionStatus: רשות, למשל "הצעה" · questionUrl: קישור מלא לדף המפרט ("לדף המלא"), רשות
+  scenariosUrl: קישור מלא לדף התרחישים, רשות
+  scenarios: [{ id, title, mvp }] — התרחישים מדף התרחישים, באותו סדר (המספר = המקום ברשימה), באותם id ושמות · mvp — כמו בדף התרחישים
   forLabel: למי הערך — "לתושב", "למשפחה", "למגדל" (מופיע לפני משמעות הערך)
-  values: לכל ערך מוצר מיום 4 — id, name (מילה במילה), tag (רשות, למשל "ערך ליבה"), meaning (מה הערך אומר לפרסונה, במילים שלה),
-          basis (על מה הוא נשען: בעיות ופתרונות מהקנבס, ציטוט מהשטח, ואיך זה נשמע — שורה), ו-rows:
-    rows: לכל רכיב שמבטא את הערך — id, star (true לרכיב אחד בכל ערך: זה שמבליט את הערך יותר מכל),
+  values: לכל ערך מוצר מיום 4 — id, name (מילה במילה), tag (רשות, למשל "ערך ליבה"), meaning (משפט: מה הערך אומר לפרסונה, במילים שלה),
+          basis (על מה הוא נשען: בעיות ופתרונות מהקנבס, ציטוט מהשטח, ואיך זה נשמע — שורה)
+  components: כל הרכיבים, ברשימה אחת — לכל רכיב:
+          id · values — מזהי הערכים שהרכיב מבטא; **הראשון — הערך שהוא מבליט יותר מכל** · star — true לרכיב אחד בכל ערך: זה שמבליט את הערך הראשון שלו יותר מכל
+          scenarios — מזהי התרחישים שהרכיב מופיע בהם (שלב בתרחיש), כמו "components" בכל תרחיש בדף התרחישים. רכיב שלא מופיע בתרחיש — []
           principle — התנהגות הממשק (UX Principle): משפט, מה הממשק עושה בשביל הערך
           component — שם הרכיב, כללי וקצר, ואחריו המונח המקובל באנגלית בסוגריים ("תזכורת (Reminder)") · detail — שורה: מצבים, וריאנט, איפה (רשות)
           microcopy — טקסט לדוגמה שהמשתמש רואה ברכיב (לדוגמה — לא נוסח סופי) · mvp — "בפנים" / "מינימלי" / "בחוץ" (הצעה; הצוות מחליט)
           team — true לרכיב שהצוות הוסיף בדף (הדף מסמן לבד)
-  ההצעה של הסוכן: ★ אחד לכל ערך, ועד 5 רכיבים "בפנים" או "מינימלי" — כולל ה-★. השאר "בחוץ" — בקלוג, לא נמחק.
+    נתונים במבנה הקודם — values עם rows לכל ערך — נקראים גם הם: הדף מעביר אותם לרשימה אחת.
+  ההצעה של הסוכן: ★ אחד לכל ערך, ועד 5 רכיבים "בפנים" או "מינימלי" — כולל ה-★ — שמופיעים בתרחישים שב-MVP. השאר "בחוץ" — בקלוג, לא נמחק.
+  הדף מזהיר על: יותר מ-5 ב-MVP · ערך בלי ★ · ערך שאף רכיב שלו לא ב-MVP · רכיב ב-MVP שלא מופיע באף תרחיש ב-MVP · רכיב בלי ערך.
 
-  עריכה ושמירה: כפתור "עריכה" נכנס למצב עריכה, ואותו כפתור — "סיום עריכה" — יוצא ממנו. בעריכה: כל תא, ★, ב-MVP, הוספה והסרה של רכיבים.
+  עריכה ושמירה: כפתור "עריכה" נכנס למצב עריכה, ואותו כפתור — "סיום עריכה" — יוצא ממנו. בעריכה: כל תא, משמעות הערכים, שלב בתרחיש, ערכים, ★, ב-MVP, הוספה והסרה של רכיבים.
+    הסדר מתעדכן כשיוצאים ממצב עריכה — לא תוך כדי, כדי ששורה לא תקפוץ מתחת ליד.
   "שמירה לכולם" מפרסמת את הדף מחדש עם הנתונים החדשים (יכולת artifact) — וכל מי שפתוח אצלו הדף רואה את הגרסה החדשה.
-  מפרסמים עם capabilities: { artifact: {} }. בלי היכולת, או בלי הרשאת עריכה — העריכה נשמרת רק בדפדפן, ו"העתקת סיכום" מחזירה Markdown.
+  מפרסמים עם capabilities: { artifact: {} }. בלי היכולת, או בלי הרשאת עריכה — העריכה נשמרת רק בדפדפן.
+  "העתקה" — תמיד בסרגל: מעתיקה את כל הטבלה כמו שהיא עכשיו, כ-Markdown, כולל שינויים שעוד לא נשמרו. מדביקים לסוכן, והוא מעדכן ממנה את ה-MD ואת ה-HTML ב-repo.
   הסוכן קורא את השמירה מהדף המפורסם (בלוק הנתונים), ולא מבקש להדביק. לפני כל פרסום מחדש מה-repo — קוראים את הגרסה החיה, כדי לא לדרוס את מה שהקבוצה שמרה.
   לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון לאותו קישור.
   הדוגמה מפורסמת: https://claude.ai/artifact/D69YExRMvKqxb6zWXF68Ez — עדכון התבנית: מפרסמים את הקובץ הזה לאותו קישור, עם capabilities: { artifact: {} }.
@@ -34,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style id="css">
-  /* Layout: one reading column — eyebrow, title, the MVP question, how-to, a sticky edit/save bar, star and MVP summary, then one section per value with its component table. Light theme only. */
+  /* Layout: one reading column — eyebrow, title, the MVP question, the values strip, how-to, a sticky edit/save bar, the MVP summary, then one table of all components in scenario order. Light theme only. */
   :root {
     color-scheme: light;
     --bg: #ffffff; --paper: #ffffff; --soft: #f6f8f7; --ink: #1b2422; --muted: #5b6764; --line: #d8dedc; --line2: #e9edeb;
@@ -51,7 +66,7 @@
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
   button, select { font: inherit; }
   a { color: var(--teal); font-weight: 700; }
-  .wrap { max-width: 74em; margin-inline: auto; padding-block: 1.6em 4em; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 78em; margin-inline: auto; padding-block: 1.6em 4em; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .example { background: var(--brown-soft); border: 1px dashed var(--brown); color: var(--brown); font-weight: 700; border-radius: 8px; padding: 0.3em 0.8em; margin-bottom: 1em; }
   .eyebrow { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; font-weight: 700; font-size: 0.9em; }
   .eyebrow .crumb { color: var(--teal); }
@@ -63,6 +78,23 @@
   .qbox { border-inline-start: 6px solid var(--teal); }
   .qbox .lbl { font-size: 0.88em; font-weight: 800; color: var(--muted); }
   .qbox .q { margin-top: 0.35em; font-size: 1.22em; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+  /* ערכי המוצר — בקצרה */
+  .vals { margin-top: 1.6em; }
+  .sech { display: flex; align-items: baseline; gap: 0.3em 1em; flex-wrap: wrap; margin: 0 0 0.6em; }
+  .sech h2 { margin: 0; font-size: 1.35em; font-weight: 800; }
+  .sech .note { color: var(--muted); font-size: 0.95em; }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17em, 1fr)); gap: 1em; }
+  .vcard { --vc: var(--teal); position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 6px solid var(--vc); border-radius: 14px; padding: 1em 1.15em 1.05em; display: flex; flex-direction: column; gap: 0.45em; min-width: 0; }
+  .vcard .vtop { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6em; flex-wrap: wrap; }
+  .vcard .vname { margin: 0; font-size: 1.6em; font-weight: 800; line-height: 1.1; color: var(--vc); overflow-wrap: anywhere; }
+  .vcard .vtag { font-size: 0.82em; font-weight: 700; color: var(--muted); }
+  .vcard .vline { margin: 0; font-size: 1.1em; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .vcard .vline .for { color: var(--muted); font-weight: 600; }
+  .vcard .vbasis { margin: 0; color: var(--muted); font-size: 0.9em; line-height: 1.45; overflow-wrap: anywhere; }
+  .vcard .vbasis b { color: var(--ink); font-weight: 700; }
+  .vcard .vstar { margin-top: auto; padding-top: 0.5em; border-top: 1px solid var(--line2); font-weight: 700; font-size: 0.95em; }
+  .vcard .vstar .s { color: var(--star); }
+  .vcard .vstar.miss { color: var(--warn); }
   .how ul { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 0.25em; }
   .how li { overflow-wrap: anywhere; }
   .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; margin-top: 1.4em; background: rgba(255, 255, 255, 0.97); border-block: 1px solid var(--line); padding-block: 0.7em; display: flex; align-items: center; justify-content: space-between; gap: 0.6em 1em; flex-wrap: wrap; }
@@ -79,26 +111,14 @@
   .btn.save { border-color: var(--teal); color: var(--teal); }
   .btn.save.ready { background: var(--teal); color: #fff; }
   .btn:disabled { opacity: 1; cursor: default; border-color: #b9cfcb; color: #a8b8b5; background: var(--paper); }
-  .sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(22em, 1fr)); gap: 1em; }
-  .sums .box { margin-top: 1.1em; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.35em 1.4em; }
   .chip { font-weight: 800; color: var(--teal-ink); overflow-wrap: anywhere; }
-  .chip .s { color: var(--star); }
-  .chip .nm { font-weight: 600; color: var(--muted); }
-  .chip.miss { color: var(--warn); }
   .warnline { margin-top: 0.5em; background: var(--warn-bg); color: #7a2412; border-radius: 8px; padding: 0.35em 0.8em; font-weight: 700; }
-  .value { margin-top: 2.6em; }
-  .vhead { display: flex; align-items: baseline; gap: 0.3em 1em; flex-wrap: wrap; border-bottom: 3px solid var(--ink); padding-bottom: 0.3em; }
-  .vhead h2 { margin: 0; font-size: 2em; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
-  .vhead .tag { color: var(--brown); font-weight: 700; font-size: 0.9em; }
-  .vmeta { margin-top: 0.7em; display: grid; gap: 0.3em; color: var(--ink); }
-  .vmeta p { margin: 0; overflow-wrap: anywhere; }
-  .vmeta b { font-weight: 800; }
-  .vmeta .basis { color: var(--muted); }
-  .vmeta .basis b { color: var(--ink); }
-  .tblwrap { margin-top: 1em; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  /* הרכיבים */
+  .comps { margin-top: 2.2em; }
+  .tblwrap { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  col.c-star { width: 3.4em; } col.c-pr { width: 32%; } col.c-cmp { width: 25%; } col.c-mc { width: 25%; } col.c-mvp { width: 8.5em; }
+  col.c-sc { width: 13%; } col.c-star { width: 3.2em; } col.c-val { width: 11%; } col.c-pr { width: 22%; } col.c-cmp { width: 19%; } col.c-mc { width: 19%; } col.c-mvp { width: 8.5em; }
   .editing col.c-mvp { width: 10.5em; }
   th { text-align: start; font-size: 0.86em; font-weight: 800; padding: 0.75em 0.8em; border-bottom: 1px solid var(--line); background: var(--paper); }
   td { vertical-align: top; padding: 0.95em 0.8em; border-bottom: 1px solid var(--line2); overflow-wrap: anywhere; min-width: 0; }
@@ -111,7 +131,6 @@
   .cname { font-weight: 800; }
   .cdetail { margin-top: 0.25em; color: var(--ink); }
   .mc { color: var(--ink); }
-  .mc .ex { display: block; font-size: 0.8em; font-weight: 700; color: var(--muted); }
   .pill { display: inline-block; font-weight: 800; font-size: 0.88em; border-radius: 999px; padding: 0.1em 0.75em; white-space: nowrap; border: 1.5px solid transparent; }
   .pill.in { background: var(--teal); color: #fff; }
   .pill.min { background: var(--teal-soft); color: var(--teal-ink); border-color: #b7d3ce; }
@@ -119,6 +138,24 @@
   tr.isout td { color: var(--out); }
   tr.isout .cname, tr.isout .cdetail, tr.isout .mc { color: var(--out); }
   .teamtag { display: inline-block; margin-inline-start: 0.4em; font-size: 0.75em; font-weight: 800; color: var(--brown); background: var(--brown-soft); border-radius: 6px; padding: 0 0.45em; vertical-align: 0.1em; }
+  /* שלב בתרחיש */
+  td.sc { background: var(--soft); }
+  .scl { display: grid; gap: 0.2em; }
+  .sci { font-weight: 700; color: var(--teal-ink); line-height: 1.35; }
+  .sci .n { display: inline-block; min-width: 1.5em; color: var(--teal); font-weight: 800; }
+  .sci.out { color: var(--out); font-weight: 600; }
+  .sci.out .n { color: var(--out); }
+  .scnone { color: var(--muted); font-style: italic; }
+  .scnone.lack { color: var(--warn); font-style: normal; font-weight: 700; }
+  tr.isout td.sc { background: transparent; }
+  /* ערכים */
+  .vl { display: flex; flex-wrap: wrap; gap: 0.3em; }
+  .vchip { --vc: var(--teal); display: inline-block; font-weight: 800; font-size: 0.86em; line-height: 1.35; color: var(--vc); background: color-mix(in srgb, var(--vc) 9%, #fff); border: 1px solid color-mix(in srgb, var(--vc) 30%, #fff); border-radius: 999px; padding: 0.05em 0.6em; overflow-wrap: anywhere; }
+  .vchip .s { color: var(--star); margin-inline-end: 0.2em; }
+  tr.isout .vchip { color: var(--out); background: transparent; border-color: var(--line); }
+  .tog { display: block; width: 100%; text-align: start; background: var(--paper); border: 1.5px dashed #b9c6c3; border-radius: 8px; padding: 0.1em 0.5em; font-weight: 700; color: var(--muted); cursor: pointer; margin-bottom: 0.3em; }
+  .tog[aria-pressed="true"] { border-style: solid; border-color: var(--teal); color: var(--teal-ink); background: var(--teal-soft); }
+  .tog.v[aria-pressed="true"] { --vc: var(--teal); border-color: var(--vc); color: var(--vc); background: color-mix(in srgb, var(--vc) 9%, #fff); }
   /* עריכה */
   .ed { border-radius: 6px; }
   .editing .ed { outline: 1.5px dashed #b9c6c3; outline-offset: 2px; background: #fbfcfb; cursor: text; min-height: 1.4em; }
@@ -140,11 +177,11 @@
     tr { padding: 0.8em 0.9em; border-bottom: 1px solid var(--line); }
     tr:last-child { border-bottom: none; }
     td { border: none; padding: 0.2em 0; }
+    td.sc { background: transparent; }
     td.st { text-align: start; }
     td[data-l]::before { content: attr(data-l); display: block; font-size: 0.78em; font-weight: 800; color: var(--muted); margin-top: 0.35em; }
-    .vhead h2 { font-size: 1.6em; }
   }
-  @media print { .bar .left, .addrow, .rowtools, .toast, details.out { display: none !important; } .bar { position: static; } tr { break-inside: avoid; } }
+  @media print { .bar .left, .addrow, .rowtools, .toast, details.out { display: none !important; } .bar { position: static; } tr, .vcard { break-inside: avoid; } }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -156,42 +193,34 @@
   "example": true,
   "venture": "מיזם לדוגמה",
   "org": "הנחה בארנונה, רשות מקומית לדוגמה",
-  "updated": "27.11.2026",
+  "updated": "02.12.2026",
   "question": "האם תושב שמקבל מהסוכן, ולא מפקיד בטלפון, הודעה על מסמך חסר עם הסבר מה להעלות, יעלה את המסמך לפני המועד?",
   "questionStatus": "",
   "questionUrl": "",
+  "scenariosUrl": "",
+  "scenarios": [
+    { "id": "s1", "title": "הודעה על מסמך חסר", "mvp": "בפנים" },
+    { "id": "s2", "title": "העלאת מסמך", "mvp": "בפנים" },
+    { "id": "s3", "title": "תזכורת", "mvp": "מינימלי" },
+    { "id": "s4", "title": "שאלה לסוכן", "mvp": "בחוץ" },
+    { "id": "s5", "title": "העברה לפקיד", "mvp": "בפנים" }
+  ],
   "forLabel": "לתושב",
   "values": [
-    {
-      "id": "v1", "name": "פשטות", "tag": "ערך ליבה",
-      "meaning": "אני יודע מה לעשות, בלי לחפש ובלי להתקשר.",
-      "basis": "בעיות 1, 2 · פתרונות 1, 3 · \"אני לא מבין איזה אישור הם רוצים ממני\" (תושב, ראיון שטח). איך זה נשמע: קצר, בגובה העיניים.",
-      "rows": [
-        { "id": "r1", "star": true, "principle": "כל הודעה אומרת מה חסר ומה עושים עכשיו, בצעד אחד.", "component": "התראה עם פעולה (Notification + CTA)", "detail": "פותחת ישר את מסך ההעלאה", "microcopy": "חסר אישור תושבות. אפשר להעלות עד [X] בחודש, זה לוקח דקה.", "mvp": "בפנים" },
-        { "id": "r2", "star": false, "principle": "העלאה בלי טפסים: צילום או קובץ, מתוך ההודעה.", "component": "העלאת קובץ (File upload)", "detail": "צילום · קובץ · מהגלריה", "microcopy": "צלמו את המסמך, או בחרו קובץ", "mvp": "בפנים" },
-        { "id": "r3", "star": false, "principle": "לכל מסמך: איך הוא נראה, ומאיפה משיגים אותו.", "component": "הסבר נפתח (Disclosure)", "detail": "עם תמונה לדוגמה של המסמך", "microcopy": "איך משיגים את האישור?", "mvp": "בחוץ" }
-      ]
-    },
-    {
-      "id": "v2", "name": "אמון", "tag": "ערך ליבה",
-      "meaning": "אני יודע מי עומד מאחורי ההודעה, ושמה שהיא אומרת נכון.",
-      "basis": "בעיות 3, 4 · פתרון 2 · \"איך אני יודע שזה לא עוקץ?\" (תושבת, ראיון שטח). איך זה נשמע: רשמי, אבל לא מאיים.",
-      "rows": [
-        { "id": "r4", "star": true, "principle": "ברור מי ניסח את ההודעה ומי אישר אותה.", "component": "תווית מקור (Source label)", "detail": "מתחת לכל הודעה של הסוכן", "microcopy": "נוסח ע\"י הסוכן · אושר ע\"י [שם הפקיד]", "mvp": "בפנים" },
-        { "id": "r5", "star": false, "principle": "כל מסמך נבדק ברגע ההעלאה, והתשובה ברורה: תקין, צריך תיקון ולמה, או לא המסמך שביקשנו.", "component": "תוצאת בדיקה מיידית (Inline validation)", "detail": "3 מצבים", "microcopy": "קיבלנו. המסמך תקין ✓", "mvp": "בפנים" },
-        { "id": "r6", "star": false, "principle": "פקיד מאשר את ההודעות של הסוכן לפני שהן יוצאות.", "component": "תור אישורים (Approval queue)", "detail": "מסך של הפקיד, לא של התושב", "microcopy": "3 הודעות ממתינות לאישור", "mvp": "בחוץ" }
-      ]
-    },
-    {
-      "id": "v3", "name": "ליווי", "tag": "ערך ליבה",
-      "meaning": "אני לא נשאר לבד מול המערכת.",
-      "basis": "בעיה 5 · פתרון 4 · \"התקשרתי שלוש פעמים ואף אחד לא ענה\" (תושב, ראיון שטח). איך זה נשמע: חם, מציע עזרה.",
-      "rows": [
-        { "id": "r7", "star": true, "principle": "תזכורת במינון רך, שמציעה עזרה ולא רק דוחקת.", "component": "תזכורת עם פעולת עזרה (Reminder)", "detail": "פעם אחת, יום לפני המועד", "microcopy": "רק מזכירים: נשאר יום. צריכים עזרה עם המסמך?", "mvp": "מינימלי" },
-        { "id": "r8", "star": false, "principle": "שאלה בשפה חופשית, ותשובה מיד.", "component": "צ'אט עם הסוכן (Chat)", "detail": "", "microcopy": "איזה אישור זה בדיוק?", "mvp": "בחוץ" },
-        { "id": "r9", "star": false, "principle": "המעבר לאדם תמיד גלוי.", "component": "כפתור \"לדבר עם פקיד\" (Handoff)", "detail": "קבוע בתחתית המסך", "microcopy": "לדבר עם פקיד", "mvp": "בחוץ" }
-      ]
-    }
+    { "id": "v1", "name": "פשטות", "tag": "ערך ליבה", "meaning": "אני יודע מה לעשות, בלי לחפש ובלי להתקשר.", "basis": "בעיות 1, 2 · פתרונות 1, 3 · \"אני לא מבין איזה אישור הם רוצים ממני\" (תושב, ראיון שטח). איך זה נשמע: קצר, בגובה העיניים." },
+    { "id": "v2", "name": "אמון", "tag": "ערך ליבה", "meaning": "אני יודע מי עומד מאחורי ההודעה, ושמה שהיא אומרת נכון.", "basis": "בעיות 3, 4 · פתרון 2 · \"איך אני יודע שזה לא עוקץ?\" (תושבת, ראיון שטח). איך זה נשמע: רשמי, אבל לא מאיים." },
+    { "id": "v3", "name": "ליווי", "tag": "ערך ליבה", "meaning": "אני לא נשאר לבד מול המערכת.", "basis": "בעיה 5 · פתרון 4 · \"התקשרתי שלוש פעמים ואף אחד לא ענה\" (תושב, ראיון שטח). איך זה נשמע: חם, מציע עזרה." }
+  ],
+  "components": [
+    { "id": "r1", "values": ["v1"], "star": true, "scenarios": ["s1"], "principle": "כל הודעה אומרת מה חסר ומה עושים עכשיו, בצעד אחד.", "component": "התראה עם פעולה (Notification + CTA)", "detail": "פותחת ישר את מסך ההעלאה", "microcopy": "חסר אישור תושבות. אפשר להעלות עד [X] בחודש, זה לוקח דקה.", "mvp": "בפנים" },
+    { "id": "r4", "values": ["v2"], "star": true, "scenarios": ["s1"], "principle": "ברור מי ניסח את ההודעה ומי אישר אותה.", "component": "תווית מקור (Source label)", "detail": "מתחת לכל הודעה של הסוכן", "microcopy": "נוסח ע\"י הסוכן · אושר ע\"י [שם הפקיד]", "mvp": "בפנים" },
+    { "id": "r2", "values": ["v1"], "star": false, "scenarios": ["s2"], "principle": "העלאה בלי טפסים: צילום או קובץ, מתוך ההודעה.", "component": "העלאת קובץ (File upload)", "detail": "צילום · קובץ · מהגלריה", "microcopy": "צלמו את המסמך, או בחרו קובץ", "mvp": "בפנים" },
+    { "id": "r5", "values": ["v2", "v1"], "star": false, "scenarios": ["s2", "s5"], "principle": "כל מסמך נבדק ברגע ההעלאה, והתשובה ברורה: תקין, צריך תיקון ולמה, או לא המסמך שביקשנו.", "component": "תוצאת בדיקה מיידית (Inline validation)", "detail": "3 מצבים", "microcopy": "קיבלנו. המסמך תקין ✓", "mvp": "בפנים" },
+    { "id": "r3", "values": ["v1"], "star": false, "scenarios": ["s2"], "principle": "לכל מסמך: איך הוא נראה, ומאיפה משיגים אותו.", "component": "הסבר נפתח (Disclosure)", "detail": "עם תמונה לדוגמה של המסמך", "microcopy": "איך משיגים את האישור?", "mvp": "בחוץ" },
+    { "id": "r7", "values": ["v3"], "star": true, "scenarios": ["s3"], "principle": "תזכורת במינון רך, שמציעה עזרה ולא רק דוחקת.", "component": "תזכורת עם פעולת עזרה (Reminder)", "detail": "פעם אחת, יום לפני המועד", "microcopy": "רק מזכירים: נשאר יום. צריכים עזרה עם המסמך?", "mvp": "מינימלי" },
+    { "id": "r8", "values": ["v3", "v1"], "star": false, "scenarios": ["s4"], "principle": "שאלה בשפה חופשית, ותשובה מיד.", "component": "צ'אט עם הסוכן (Chat)", "detail": "", "microcopy": "איזה אישור זה בדיוק?", "mvp": "בחוץ" },
+    { "id": "r6", "values": ["v2"], "star": false, "scenarios": ["s5"], "principle": "פקיד מאשר את ההודעות של הסוכן לפני שהן יוצאות.", "component": "תור אישורים (Approval queue)", "detail": "מסך של הפקיד, לא של התושב", "microcopy": "3 הודעות ממתינות לאישור", "mvp": "בחוץ" },
+    { "id": "r9", "values": ["v3", "v2"], "star": false, "scenarios": [], "principle": "המעבר לאדם תמיד גלוי.", "component": "כפתור \"לדבר עם פקיד\" (Handoff)", "detail": "קבוע בתחתית המסך", "microcopy": "לדבר עם פקיד", "mvp": "בחוץ" }
   ]
 }
 </script>
@@ -205,6 +234,7 @@
   var RESET = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
   var MVP = ["בפנים", "מינימלי", "בחוץ"];
   var MAX = 5;
+  var VCOLORS = ["#1f5f5a", "#8f5617", "#3b4f9a", "#7a3d6e", "#4f6b1f", "#9a3b2e"];
   var raw = document.getElementById("data").textContent;
   var base = norm(JSON.parse(raw));
   var BASE_JSON = JSON.stringify(base);
@@ -216,17 +246,27 @@
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  function strs(a) { return (Array.isArray(a) ? a : []).filter(function (x) { return typeof x === "string" && x; }); }
   function norm(d) {
+    d.scenarios = (d.scenarios || []).filter(function (s) { return s && s.id; });
+    d.scenarios.forEach(function (s) { if (MVP.indexOf(s.mvp) === -1) s.mvp = "בפנים"; });
     d.values = (d.values || []).filter(function (v) { return v && v.name; });
+    // רשימה אחת של רכיבים — ובמבנה הקודם (rows בתוך כל ערך), מעבירים לרשימה אחת
+    var legacy = !Array.isArray(d.components), comps = legacy ? [] : d.components;
     d.values.forEach(function (v, i) {
       v.id = v.id || "v" + (i + 1);
-      v.rows = (v.rows || []).filter(Boolean);
-      var starred = false;
-      v.rows.forEach(function (r, j) {
-        r.id = r.id || v.id + "r" + (j + 1);
-        if (MVP.indexOf(r.mvp) === -1) r.mvp = "בחוץ";
-        r.star = !!r.star && !starred; if (r.star) starred = true;
-      });
+      if (legacy && Array.isArray(v.rows)) v.rows.forEach(function (r) { if (r) { r.values = strs(r.values).length ? strs(r.values) : [v.id]; comps.push(r); } });
+      delete v.rows;
+    });
+    d.components = comps.filter(Boolean);
+    var starred = {};
+    d.components.forEach(function (r, j) {
+      r.id = r.id || "c" + (j + 1);
+      r.values = strs(r.values);
+      r.scenarios = strs(r.scenarios);
+      if (MVP.indexOf(r.mvp) === -1) r.mvp = "בחוץ";
+      var pv = r.values[0];
+      r.star = !!r.star && !!pv && !starred[pv]; if (r.star) starred[pv] = 1;
     });
     return d;
   }
@@ -236,6 +276,16 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function title(d) { return "טבלת הרכיבים" + (d.venture ? ": " + d.venture : ""); }
   function uid() { return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function shortName(s) { return String(s || "").replace(/\s*\([^)]*\)\s*$/, ""); }
+  function valById(id) { for (var i = 0; i < state.values.length; i++) if (state.values[i].id === id) return state.values[i]; return null; }
+  function valColor(id) { var i = -1; state.values.forEach(function (v, k) { if (v.id === id) i = k; }); return VCOLORS[(i < 0 ? 0 : i) % VCOLORS.length]; }
+  function scIndex(id) { for (var i = 0; i < state.scenarios.length; i++) if (state.scenarios[i].id === id) return i; return -1; }
+  function mvpScenarios(r) { return r.scenarios.filter(function (id) { var k = scIndex(id); return k !== -1 && state.scenarios[k].mvp !== "בחוץ"; }); }
+  function scLabel(id) { var k = scIndex(id); return k === -1 ? "" : (k + 1) + " · " + (state.scenarios[k].title || "[תרחיש]"); }
+  function firstIdx(r) { var m = Infinity; r.scenarios.forEach(function (id) { var k = scIndex(id); if (k !== -1 && k < m) m = k; }); return m; }
+  // הסדר: לפי התרחיש הראשון שבו הרכיב מופיע; באותו תרחיש — לפי הסדר בנתונים; בלי תרחיש — בסוף
+  function ordered() { return state.components.map(function (r, i) { return { r: r, i: i, k: firstIdx(r) }; }).sort(function (a, b) { return (a.k - b.k) || (a.i - b.i); }).map(function (x) { return x.r; }); }
+  function starOf(v) { return state.components.filter(function (r) { return r.star && r.values[0] === v.id; })[0] || null; }
 
   // טיוטה בדפדפן — רק כדי לא לאבד עריכה שלא נשמרה (רענון, או מישהו ששמר לפני רגע)
   function readDraft() { try { return JSON.parse(localStorage.getItem(DKEY) || "null"); } catch (e) { return null; } }
@@ -267,20 +317,24 @@
     var w = el("div", "wrap" + (editing ? " editing" : ""));
     if (state.example) w.append(el("div", "example", "דוגמה — מיזם לדוגמה, לא מיזם אמיתי. הסוכן מחליף את כל הנתונים."));
     var eb = el("div", "eyebrow");
-    eb.append(el("span", "crumb", "יום 5 · Design Sprint · תרגום ערכים לרכיבים"), el("span", "draft", "טיוטה לדיון ולעריכה. הצוות מחליט"));
+    eb.append(el("span", "crumb", "יום 5 · Design Sprint · רכיבים לשאלת ה-MVP"), el("span", "draft", "טיוטה לדיון ולעריכה. הצוות מחליט"));
     w.append(eb, el("h1", null, title(state)));
-    w.append(el("p", "sub", (state.org ? state.org + " · " : "") + "מטריצת ערך-לרכיב לפי ערכי המוצר ושאלת ה-MVP"));
+    w.append(el("p", "sub", (state.org ? state.org + " · " : "") + "הרכיבים לפי הסדר שבו המשתמש פוגש אותם בתרחישים, והערכים שכל רכיב מבטא"));
 
     var q = el("div", "box qbox"), ql = el("div", "lbl", "שאלת ה-MVP" + (state.questionStatus ? " (" + state.questionStatus + ")" : ""));
     if (state.questionUrl && /^https:\/\//.test(state.questionUrl)) { ql.append(" · "); var a = el("a", null, "לדף המלא"); a.href = state.questionUrl; a.target = "_blank"; a.rel = "noopener"; ql.append(a); }
+    if (state.scenariosUrl && /^https:\/\//.test(state.scenariosUrl)) { ql.append(" · "); var a2 = el("a", null, "לדף התרחישים"); a2.href = state.scenariosUrl; a2.target = "_blank"; a2.rel = "noopener"; ql.append(a2); }
     q.append(ql, el("div", "q", state.question || "[שאלת ה-MVP]"));
     w.append(q);
 
+    w.append(valuesStrip());
+
     var how = el("div", "box how"); how.append(el("h3", null, "איך עובדים עם הטבלה"));
     var ul = el("ul");
-    [["לוחצים ", ["עריכה"], ", משנים תאים, ★ או ב-MVP, ואז ", ["שמירה לכולם"], ". אותו כפתור, ", ["סיום עריכה"], ", יוצא ממצב עריכה."],
-     ["★ אחד לכל ערך: הרכיב שמבליט אותו יותר מכל."],
-     ["ב-MVP: עד " + MAX + " רכיבים בפנים או מינימלי. מה שבחוץ נשאר בטבלה, לבקלוג."],
+    [["לוחצים ", ["עריכה"], ", משנים תאים, ערכים, ★ או ב-MVP, ואז ", ["שמירה לכולם"], ". אותו כפתור, ", ["סיום עריכה"], ", יוצא ממצב עריכה. ", ["העתקה"], " — כל הטבלה כמו שהיא עכשיו, להדבקה לסוכן."],
+     ["הרכיבים מסודרים ", ["לפי הסדר בתרחישים"], ": רכיב שחוזר בכמה תרחישים — פעם אחת, במקום הראשון שבו המשתמש פוגש אותו."],
+     [["ערכים"], ": אילו ערכים הרכיב מבטא. הראשון — זה שהוא מבליט יותר מכל. ★ אחד לכל ערך."],
+     ["ב-MVP: עד " + MAX + " רכיבים בפנים או מינימלי, שמופיעים בתרחישים שב-MVP. מה שבחוץ נשאר בטבלה, לבקלוג."],
      ["שמות הרכיבים כלליים. את המיפוי ל-Design System הממשלתי עושים עם המעצב."]].forEach(function (parts) {
       var li = el("li"); parts.forEach(function (p) { li.append(typeof p === "string" ? p : el("b", null, p[0])); }); ul.append(li);
     });
@@ -288,7 +342,11 @@
 
     w.append(bar());
     w.append(sums());
-    state.values.forEach(function (v) { w.append(valueSec(v)); });
+
+    var cs = el("section", "comps");
+    var h = el("div", "sech"); h.append(el("h2", null, "הרכיבים — לפי הסדר בתרחישים"), el("span", "note", "כל רכיב — פעם אחת, בתרחיש הראשון שבו המשתמש פוגש אותו."));
+    cs.append(h, table());
+    w.append(cs);
 
     var det = el("details", "out"); det.id = "out";
     det.append(el("summary", null, "הסיכום, כ-Markdown — כל הטבלה"), el("pre", null, summary()));
@@ -296,6 +354,24 @@
     app.append(w);
     document.title = title(state);
     window.scrollTo(0, keepY);
+  }
+
+  function valuesStrip() {
+    var s = el("section", "vals"); s.id = "vals";
+    var h = el("div", "sech"); h.append(el("h2", null, "ערכי המוצר"), el("span", "note", "מה כל ערך אומר " + (state.forLabel || "למשתמש") + ", ועל מה הוא נשען. מיום 4 — לא משתנים כאן."));
+    var g = el("div", "vgrid");
+    state.values.forEach(function (v) {
+      var c = el("article", "vcard"); c.style.setProperty("--vc", valColor(v.id));
+      var top = el("div", "vtop"); top.append(el("h3", "vname", v.name)); if (v.tag) top.append(el("span", "vtag", v.tag));
+      var line = el("p", "vline"); line.append(el("span", "for", (state.forLabel || "למשתמש") + ": "), edText("span", "", v, "meaning", "מה הערך אומר לפרסונה, במשפט"));
+      var basis = el("p", "vbasis"); basis.append(el("b", null, "נשען על: "), edText("span", "", v, "basis", "בעיות, פתרונות, ציטוט מהשטח"));
+      var st = starOf(v), sl = el("div", "vstar" + (st ? "" : " miss"));
+      if (st) { sl.append(el("span", "s", "★ "), shortName(st.component)); } else sl.append("⚠ אין ★ — איזה רכיב מבליט את הערך?");
+      c.append(top, line, basis, sl); g.append(c);
+    });
+    if (!state.values.length) g.append(el("p", "vbasis", "אין ערכים בנתונים."));
+    s.append(h, g);
+    return s;
   }
 
   function bar() {
@@ -309,19 +385,18 @@
     var left = el("div", "left");
     var eb = el("button", "btn" + (editing ? " on" : ""), editing ? "סיום עריכה" : "עריכה"); eb.type = "button"; eb.id = "editBtn";
     eb.setAttribute("aria-pressed", editing ? "true" : "false");
-    eb.addEventListener("click", function () { editing = !editing; render(); if (!editing && dirty()) toast(canSave === false ? "יצאתם ממצב עריכה. השינויים נשמרו בדפדפן — \"העתקת סיכום\" כדי להעביר אותם." : "יצאתם ממצב עריכה. השינויים עוד לא נשמרו לכולם."); });
+    eb.addEventListener("click", function () { editing = !editing; render(); if (!editing && dirty()) toast(canSave === false ? "יצאתם ממצב עריכה. השינויים נשמרו בדפדפן — \"העתקה\" כדי להעביר אותם לסוכן." : "יצאתם ממצב עריכה. השינויים עוד לא נשמרו לכולם."); });
     var sb = el("button", "btn save", "שמירה לכולם"); sb.type = "button"; sb.id = "saveBtn"; sb.addEventListener("click", save);
-    var cb = el("button", "btn", "העתקת סיכום"); cb.type = "button"; cb.id = "copyBtn"; cb.addEventListener("click", copySummary);
+    var cb = el("button", "btn", "העתקה"); cb.type = "button"; cb.id = "copyBtn"; cb.title = "מעתיק את כל הטבלה כמו שהיא עכשיו, להדבקה לסוכן"; cb.addEventListener("click", copySummary);
     left.append(eb, sb, cb);
     b.append(right, left);
     setTimeout(updateBar, 0);
     return b;
   }
   function updateBar() {
-    var d = dirty(), sb = document.getElementById("saveBtn"), cb = document.getElementById("copyBtn"), st = document.getElementById("stateMsg"), undo = document.getElementById("undo");
+    var d = dirty(), sb = document.getElementById("saveBtn"), st = document.getElementById("stateMsg"), undo = document.getElementById("undo");
     if (!sb) return;
     sb.hidden = canSave === false;
-    cb.hidden = canSave !== false;
     sb.disabled = !d || saving || canSave !== true;
     sb.classList.toggle("ready", d && canSave === true && !saving);
     sb.textContent = saving ? "שומר…" : "שמירה לכולם";
@@ -337,34 +412,30 @@
   function changed() { writeDraft(); notice = ""; updateBar(); refreshSums(); var pre = document.querySelector("#out pre"); if (pre) pre.textContent = summary(); }
 
   function sums() {
-    var g = el("div", "sums"); g.id = "sums";
-    var s1 = el("div", "box"); s1.append(el("h3", null, "★ לכל ערך"));
-    var c1 = el("div", "chips");
-    state.values.forEach(function (v) {
-      var r = v.rows.filter(function (x) { return x.star; })[0];
-      var ch = el("span", "chip" + (r ? "" : " miss"));
-      ch.append(v.name + " · ");
-      if (r) { ch.append(el("span", "s", "★"), " ", el("span", "nm", shortName(r.component))); } else ch.append("אין ★");
-      c1.append(ch);
-    });
-    s1.append(c1);
-    var s2 = el("div", "box"); s2.append(el("h3", null, "ב-MVP"));
+    var box = el("div", "box"); box.id = "sums";
+    box.append(el("h3", null, "ב-MVP"));
     var cnt = { "בפנים": 0, "מינימלי": 0, "בחוץ": 0 }, names = {};
-    state.values.forEach(function (v) { v.rows.forEach(function (r) { cnt[r.mvp]++; if (r.mvp !== "בחוץ") names[(r.component || "").trim()] = 1; }); });
+    state.components.forEach(function (r) { cnt[r.mvp]++; if (r.mvp !== "בחוץ") names[(r.component || "").trim()] = 1; });
     var n = Object.keys(names).filter(Boolean).length;
     var c2 = el("div", "chips");
     c2.append(el("span", "chip", n + " רכיבים"), el("span", "chip", "בפנים · " + cnt["בפנים"]), el("span", "chip", "מינימלי · " + cnt["מינימלי"]), el("span", "chip", "בחוץ · " + cnt["בחוץ"]));
-    s2.append(c2);
-    if (n > MAX) s2.append(el("div", "warnline", "⚠ " + n + " רכיבים ב-MVP — היעד הוא עד " + MAX + ". איזה מהם הכי פחות מוכיח את השאלה?"));
-    var noStar = state.values.filter(function (v) { return !v.rows.some(function (r) { return r.star; }); });
-    if (noStar.length) s1.append(el("div", "warnline", "⚠ אין ★ ל" + noStar.map(function (v) { return "\"" + v.name + "\""; }).join(", ") + ": איזה רכיב מבליט את הערך יותר מכל?"));
-    var noIn = state.values.filter(function (v) { return !v.rows.some(function (r) { return r.mvp !== "בחוץ"; }); });
-    if (noIn.length) s2.append(el("div", "warnline", "⚠ אף רכיב של " + noIn.map(function (v) { return "\"" + v.name + "\""; }).join(", ") + " לא ב-MVP — הערך לא יופיע במוצר."));
-    g.append(s1, s2);
-    return g;
+    box.append(c2);
+    function warn(t) { box.append(el("div", "warnline", "⚠ " + t)); }
+    function q(list) { return list.map(function (m) { return "\"" + m + "\""; }).join(", "); }
+    if (n > MAX) warn(n + " רכיבים ב-MVP — היעד הוא עד " + MAX + ". איזה מהם הכי פחות מוכיח את השאלה?");
+    var noStar = state.values.filter(function (v) { return !starOf(v); });
+    if (noStar.length) warn("אין ★ ל" + q(noStar.map(function (v) { return v.name; })) + ": איזה רכיב מבליט את הערך יותר מכל?");
+    var noIn = state.values.filter(function (v) { return !state.components.some(function (r) { return r.mvp !== "בחוץ" && r.values.indexOf(v.id) !== -1; }); });
+    if (noIn.length) warn("אף רכיב של " + q(noIn.map(function (v) { return v.name; })) + " לא ב-MVP — הערך לא יופיע במוצר.");
+    if (state.scenarios.length) {
+      var noSc = state.components.filter(function (r) { return r.mvp !== "בחוץ" && !mvpScenarios(r).length; }).map(function (r) { return shortName(r.component) || "רכיב"; });
+      if (noSc.length) warn(q(noSc) + " — ב-MVP, ולא מופיע באף תרחיש ב-MVP. איפה המשתמש פוגש אותו? אם לא — למה הוא ב-MVP?");
+    }
+    var noVal = state.components.filter(function (r) { return !r.values.length; }).map(function (r) { return shortName(r.component) || "רכיב"; });
+    if (noVal.length) warn(q(noVal) + " — בלי ערך. איזה ערך הרכיב מבטא?");
+    return box;
   }
   function refreshSums() { var o = document.getElementById("sums"); if (o) o.replaceWith(sums()); }
-  function shortName(s) { return String(s || "").replace(/\s*\([^)]*\)\s*$/, ""); }
 
   function edText(tag, cls, obj, key, ph, after) {
     var e = el(tag, "ed " + (cls || ""), obj[key] || "");
@@ -373,52 +444,101 @@
       try { e.contentEditable = "plaintext-only"; } catch (x) { e.contentEditable = "true"; }
       if (e.contentEditable !== "plaintext-only") e.contentEditable = "true";
       e.spellcheck = true;
-      e.addEventListener("input", function () { obj[key] = e.innerText.replace(/ /g, " ").replace(/\s*\n\s*/g, " ").trim(); changed(); if (after) after(); });
+      e.addEventListener("input", function () { obj[key] = e.innerText.replace(/\u00a0/g, " ").replace(/\s*\n\s*/g, " ").trim(); changed(); if (after) after(); });
       e.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); e.blur(); } });
       e.addEventListener("paste", function (ev) { var t = ((ev.clipboardData || window.clipboardData).getData("text") || "").replace(/\s+/g, " "); ev.preventDefault(); document.execCommand("insertText", false, t); });
     }
     return e;
   }
 
-  function valueSec(v) {
-    var s = el("section", "value"); s.id = "value-" + v.id;
-    var h = el("div", "vhead"); h.append(el("h2", null, v.name)); if (v.tag) h.append(el("span", "tag", v.tag));
-    s.append(h);
-    var m = el("div", "vmeta");
-    var p1 = el("p"); p1.append(el("b", null, (state.forLabel || "למשתמש") + ": ")); p1.append(edText("span", "", v, "meaning", "מה הערך אומר לפרסונה"));
-    var p2 = el("p", "basis"); p2.append(el("b", null, "נשען על: ")); p2.append(edText("span", "", v, "basis", "בעיות, פתרונות, ציטוט מהשטח"));
-    m.append(p1, p2); s.append(m);
-
+  function table() {
     var tw = el("div", "tblwrap"), t = el("table");
-    var cg = el("colgroup"); ["c-star", "c-pr", "c-cmp", "c-mc", "c-mvp"].forEach(function (c) { var co = el("col", c); cg.append(co); }); t.append(cg);
+    var cg = el("colgroup"); ["c-sc", "c-star", "c-val", "c-pr", "c-cmp", "c-mc", "c-mvp"].forEach(function (c) { cg.append(el("col", c)); }); t.append(cg);
     var th = el("thead"), hr = el("tr");
-    [["★", "st"], ["התנהגות הממשק (UX Principle)"], ["רכיב ב-Design System"], ["מיקרו-קופי (לדוגמה)"], ["ב-MVP"]].forEach(function (x) { var c = el("th", x[1] || "", x[0]); c.scope = "col"; hr.append(c); });
+    [["שלב בתרחיש"], ["★", "st"], ["ערכים"], ["התנהגות הממשק (UX Principle)"], ["רכיב ב-Design System"], ["מיקרו-קופי (לדוגמה)"], ["ב-MVP"]].forEach(function (x) { var c = el("th", x[1] || "", x[0]); c.scope = "col"; hr.append(c); });
     th.append(hr); t.append(th);
     var tb = el("tbody");
-    v.rows.forEach(function (r, i) { tb.append(row(v, r, i)); });
+    ordered().forEach(function (r) { tb.append(row(r)); });
     t.append(tb); tw.append(t);
+    if (!state.components.length) tw.append(el("p", "scnone", "אין רכיבים בנתונים."));
     if (editing) {
-      var add = el("button", "addrow", "+ הוספת רכיב ל" + v.name); add.type = "button";
-      add.addEventListener("click", function () { v.rows.push({ id: uid(), star: false, principle: "", component: "", detail: "", microcopy: "", mvp: "בחוץ", team: true }); changed(); render(); var ed = document.querySelector("#value-" + v.id + " tbody tr:last-child .ed"); if (ed) ed.focus(); });
+      var add = el("button", "addrow", "+ הוספת רכיב"); add.type = "button";
+      add.addEventListener("click", function () { state.components.push({ id: uid(), values: [], star: false, scenarios: [], principle: "", component: "", detail: "", microcopy: "", mvp: "בחוץ", team: true }); changed(); render(); var eds = document.querySelectorAll(".comps tbody tr:last-child .ed"); if (eds.length) eds[0].focus(); });
       tw.append(add);
     }
-    s.append(tw);
-    return s;
+    return tw;
   }
 
-  function row(v, r, i) {
+  function scCell(r) {
+    var td = el("td", "sc"); td.dataset.l = "שלב בתרחיש";
+    if (editing) {
+      state.scenarios.forEach(function (s, k) {
+        var on = r.scenarios.indexOf(s.id) !== -1;
+        var b = el("button", "tog", (k + 1) + " · " + (s.title || "[תרחיש]") + (s.mvp === "בחוץ" ? " (בחוץ)" : "")); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.addEventListener("click", function () { var j = r.scenarios.indexOf(s.id); if (j === -1) r.scenarios.push(s.id); else r.scenarios.splice(j, 1); b.setAttribute("aria-pressed", j === -1 ? "true" : "false"); changed(); });
+        td.append(b);
+      });
+      if (!state.scenarios.length) td.append(el("span", "scnone", "אין תרחישים בנתונים."));
+      return td;
+    }
+    var ids = r.scenarios.filter(function (id) { return scIndex(id) !== -1; }).sort(function (a, b) { return scIndex(a) - scIndex(b); });
+    if (!ids.length) { var lack = r.mvp !== "בחוץ" && state.scenarios.length; td.append(el("span", "scnone" + (lack ? " lack" : ""), lack ? "⚠ לא בתרחיש" : "—")); return td; }
+    var l = el("div", "scl");
+    ids.forEach(function (id) {
+      var k = scIndex(id), s = state.scenarios[k];
+      var it = el("span", "sci" + (s.mvp === "בחוץ" ? " out" : "")); it.append(el("span", "n", String(k + 1)), (s.title || "[תרחיש]") + (s.mvp === "בחוץ" ? " (בחוץ)" : ""));
+      l.append(it);
+    });
+    td.append(l);
+    return td;
+  }
+
+  function valCell(r) {
+    var td = el("td", "vc"); td.dataset.l = "ערכים";
+    if (editing) {
+      state.values.forEach(function (v) {
+        var on = r.values.indexOf(v.id) !== -1;
+        var b = el("button", "tog v", v.name); b.type = "button"; b.style.setProperty("--vc", valColor(v.id)); b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.addEventListener("click", function () {
+          var j = r.values.indexOf(v.id); if (j === -1) r.values.push(v.id); else r.values.splice(j, 1);
+          if (r.star) { if (!r.values.length) r.star = false; else state.components.forEach(function (x) { if (x !== r && x.star && x.values[0] === r.values[0]) x.star = false; }); }
+          changed(); render();
+        });
+        td.append(b);
+      });
+      return td;
+    }
+    var l = el("div", "vl");
+    r.values.forEach(function (id, i) {
+      var v = valById(id); if (!v) return;
+      var c = el("span", "vchip"); c.style.setProperty("--vc", valColor(id));
+      if (i === 0 && r.star) c.append(el("span", "s", "★"));
+      c.append(v.name); l.append(c);
+    });
+    if (!l.childNodes.length) l.append(el("span", "scnone" + (state.values.length ? " lack" : ""), state.values.length ? "⚠ בלי ערך" : "—"));
+    td.append(l);
+    return td;
+  }
+
+  function row(r) {
     var tr = el("tr", r.mvp === "בחוץ" ? "isout" : "");
+    var pv = valById(r.values[0]);
     var c0 = el("td", "st");
     var sb = el("button", "starbtn" + (r.star ? " on" : ""), "★"); sb.type = "button";
-    sb.setAttribute("aria-label", r.star ? "הרכיב שמבליט את " + v.name : "לא מסומן");
+    sb.setAttribute("aria-label", r.star && pv ? "הרכיב שמבליט את " + pv.name : "לא מסומן");
     sb.setAttribute("aria-pressed", r.star ? "true" : "false");
     if (!editing) sb.tabIndex = -1;
-    sb.addEventListener("click", function () { if (!editing) return; var on = !r.star; v.rows.forEach(function (x) { x.star = false; }); r.star = on; changed(); render(); });
+    sb.addEventListener("click", function () {
+      if (!editing) return;
+      if (!r.values.length) { toast("קודם מסמנים ערך לרכיב — ה-★ שייך לערך הראשון שלו."); return; }
+      var on = !r.star;
+      if (on) state.components.forEach(function (x) { if (x !== r && x.values[0] === r.values[0]) x.star = false; });
+      r.star = on; changed(); render();
+    });
     c0.append(sb);
     var c1 = el("td"); c1.dataset.l = "התנהגות הממשק (UX Principle)"; c1.append(edText("div", "", r, "principle", "מה הממשק עושה בשביל הערך"));
     var c2 = el("td"); c2.dataset.l = "רכיב ב-Design System";
-    var nm = edText("div", "cname", r, "component", "שם הרכיב (Component)", refreshSums);
-    c2.append(nm);
+    c2.append(edText("div", "cname", r, "component", "שם הרכיב (Component)", refreshSums));
     if (r.team) c2.firstChild.after(el("span", "teamtag", "הצוות"));
     if (editing || r.detail) c2.append(edText("div", "cdetail", r, "detail", "מצבים, וריאנט, איפה"));
     var c3 = el("td", "mc"); c3.dataset.l = "מיקרו-קופי (לדוגמה)"; c3.append(edText("div", "", r, "microcopy", "מה המשתמש קורא ברכיב"));
@@ -430,33 +550,36 @@
       c4.append(sel);
       var tools = el("div", "rowtools"), rm = el("button", "rm", "הסרה"); rm.type = "button";
       rm.addEventListener("click", function () {
-        var idx = v.rows.indexOf(r); v.rows.splice(idx, 1); changed(); render();
-        toast("\"" + (shortName(r.component) || "רכיב") + "\" הוסר", "ביטול", function () { v.rows.splice(idx, 0, r); changed(); render(); });
+        var idx = state.components.indexOf(r); state.components.splice(idx, 1); changed(); render();
+        toast("\"" + (shortName(r.component) || "רכיב") + "\" הוסר", "ביטול", function () { state.components.splice(idx, 0, r); changed(); render(); });
       });
       tools.append(rm); c4.append(tools);
     } else {
       c4.append(el("span", "pill " + (r.mvp === "בפנים" ? "in" : r.mvp === "מינימלי" ? "min" : "out"), r.mvp));
     }
-    tr.append(c0, c1, c2, c3, c4);
+    tr.append(scCell(r), c0, valCell(r), c1, c2, c3, c4);
     return tr;
   }
 
   function summary() {
     var L = [];
+    function c(s) { return String(s || "").replace(/\|/g, "\\|"); }
     L.push("## טבלת הרכיבים — " + (state.venture || "") + " · עדכון אחרון: " + (state.updated || "—") + (dirty() ? " (עם שינויים שלא נשמרו)" : ""));
     L.push("**שאלת ה-MVP:** " + (state.question || ""));
+    if (state.scenarios.length) L.push("**התרחישים:** " + state.scenarios.map(function (s, k) { return (k + 1) + ". " + (s.title || "") + " (MVP: " + s.mvp + ")"; }).join(" · "));
+    L.push("", "### ערכי המוצר");
     state.values.forEach(function (v) {
-      L.push("", "### " + v.name + (v.tag ? " (" + v.tag + ")" : ""));
-      L.push("**" + (state.forLabel || "למשתמש") + ":** " + (v.meaning || ""));
-      L.push("**נשען על:** " + (v.basis || ""));
-      L.push("", "| ★ | התנהגות הממשק (UX Principle) | רכיב ב-Design System | מיקרו-קופי (לדוגמה) | ב-MVP |", "|---|---|---|---|---|");
-      v.rows.forEach(function (r) {
-        function c(s) { return String(s || "").replace(/\|/g, "\\|"); }
-        L.push("| " + (r.star ? "★" : "") + " | " + c(r.principle) + " | " + c(r.component) + (r.detail ? " — " + c(r.detail) : "") + (r.team ? " (הצוות)" : "") + " | " + c(r.microcopy) + " | " + r.mvp + " |");
-      });
+      var st = starOf(v);
+      L.push("- **" + v.name + "**" + (v.tag ? " (" + v.tag + ")" : "") + " — " + (state.forLabel || "למשתמש") + ": " + (v.meaning || "") + " · **נשען על:** " + (v.basis || "") + " · **★** " + (st ? shortName(st.component) : "—"));
+    });
+    L.push("", "### הרכיבים — לפי הסדר בתרחישים", "", "| שלב בתרחיש | ★ | ערכים | התנהגות הממשק (UX Principle) | רכיב ב-Design System | מיקרו-קופי (לדוגמה) | ב-MVP |", "|---|---|---|---|---|---|---|");
+    ordered().forEach(function (r) {
+      var sc = r.scenarios.filter(function (id) { return scIndex(id) !== -1; }).sort(function (a, b) { return scIndex(a) - scIndex(b); }).map(scLabel).join(" · ");
+      var vs = r.values.map(function (id) { var v = valById(id); return v ? v.name : ""; }).filter(Boolean).join(" · ");
+      L.push("| " + c(sc || "—") + " | " + (r.star ? "★" : "") + " | " + c(vs || "—") + " | " + c(r.principle) + " | " + c(r.component) + (r.detail ? " — " + c(r.detail) : "") + (r.team ? " (הצוות)" : "") + " | " + c(r.microcopy) + " | " + r.mvp + " |");
     });
     var inn = [], out = [];
-    state.values.forEach(function (v) { v.rows.forEach(function (r) { (r.mvp === "בחוץ" ? out : inn).push(shortName(r.component) + " (" + v.name + ", " + r.mvp + ")"); }); });
+    ordered().forEach(function (r) { (r.mvp === "בחוץ" ? out : inn).push(shortName(r.component) + " (" + r.mvp + ")"); });
     L.push("", "**ב-MVP (" + inn.length + "):** " + (inn.join(" · ") || "—"));
     L.push("**בחוץ — בקלוג (" + out.length + "):** " + (out.join(" · ") || "—"));
     return L.join("\n");
@@ -464,7 +587,7 @@
   function copySummary() {
     var txt = summary();
     function fallback() { var d = document.getElementById("out"); d.open = true; var pre = d.querySelector("pre"); pre.textContent = txt; var rg = document.createRange(); rg.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); d.scrollIntoView({ block: "center" }); toast("הסיכום מסומן למטה — Ctrl/⌘+C להעתקה."); }
-    try { navigator.clipboard.writeText(txt).then(function () { toast("הסיכום הועתק. מדביקים לסוכן."); }, fallback); } catch (e) { fallback(); }
+    try { navigator.clipboard.writeText(txt).then(function () { toast("הועתק — כל הטבלה, כמו שהיא עכשיו. מדביקים לסוכן."); }, fallback); } catch (e) { fallback(); }
   }
 
   function save() {
@@ -482,9 +605,9 @@
         saving = false;
         if (c === "conflict") { toast("מישהו שמר גרסה אחרת לפני רגע. הדף נטען מחדש — השינויים שלכם נשמרו בדפדפן, ואפשר לשחזר אותם."); return; }
         if (["not_writer", "not_granted", "consent_required", "capability_disabled", "capability_removed", "not_declared"].indexOf(c) !== -1) {
-          canSave = false; notice = "אין כאן הרשאה לשמור לכולם. השינויים נשמרו בדפדפן — \"העתקת סיכום\" ושולחים למנטור הטכנולוגי.";
+          canSave = false; notice = "אין כאן הרשאה לשמור לכולם. השינויים נשמרו בדפדפן — \"העתקה\" ושולחים למנטור הטכנולוגי.";
         } else if (c === "rate_limited") notice = "שומרים מהר מדי. נסו שוב בעוד דקה.";
-        else if (c === "too_large" || c === "invalid_content" || c === "transform_error") notice = "השמירה נכשלה: הדף לא נשמר. \"העתקת סיכום\" ושולחים לסוכן.";
+        else if (c === "too_large" || c === "invalid_content" || c === "transform_error") notice = "השמירה נכשלה: הדף לא נשמר. \"העתקה\" ומדביקים לסוכן.";
         else notice = "השמירה נכשלה. נסו שוב בעוד רגע.";
         state.updated = base.updated; updateBar();
       });

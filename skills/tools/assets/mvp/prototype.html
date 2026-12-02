@@ -8,12 +8,23 @@
 <!--
   תבנית ה-Prototype — דף נפרד מהבריף, ברמת גימור גבוהה: איך המערכת העתידית תיראה ותרגיש, בתוך מכשיר אמיתי.
     נשמר במיזם כ-01-ימים/05-Design-Sprint/תוצרים/Prototype.html. נוצר יחד עם בריף Draft 0 (kind: "Draft 0"), ומתעדכן יחד עם בריף המסכים (kind: "בריף"):
-    באותה ריצה, מאותם מסכים ומאותו מסלול. הבריף נשאר בנאמנות נמוכה. כאן High Fidelity, בשפה של מערכת העיצוב הממשלתית (IGDS 3.0).
-  הסוכן ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. העיצוב, המכשירים והרכיבים קבועים. לא כותבים HTML.
+    באותה ריצה, מאותם מסכים ומאותו מסלול. הבריף נשאר בנאמנות נמוכה. כאן עיצוב סופי, ברמת סטודיו — מה שהצוות ייקח ויממש.
+  IGDS 3.0 (מערכת העיצוב הממשלתית — הרפרנס: 03-ידע/סטנדרטים/מערכת-העיצוב-הממשלתית-IGDS.md) — הבסיס: הטוקנים, הגופן, אבני הבניין של התבנית, והרכיבים הסטנדרטיים שלה.
+    ממשק שיחה קודם: שורת השיחה (composer) בכל מסך שיחה, ורכיבים עשירים בתוך השיחה. איורים בטעם טוב — SVG באבן html; תמונות — image. מעליו — חופש: לכל מיזם שפה משלו, לפי הפרומפט
+    04-AI/פרומפטים/עיצוב-ה-Prototype.md — נטען ונקרא במלואו לפני כל ריצה.
+  הסוכן ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. המסגרת, הפאנל למציג, המכשירים והניווט — קבועים, ולא נוגעים בהם.
+    העיצוב של המיזם — רק דרך design ודרך אבן הבניין html (למטה). לא עורכים את ה-CSS ואת ה-JS של התבנית.
 
   הנתונים:
     example: true רק בדוגמה (פס "דוגמה") · venture · kind: "Draft 0" / "בריף" · updated: תאריך (27.11.2026) · brief: קישור https לדף הבריף (רשות)
     frame: צבע המכשיר — "blue" (ברירת מחדל) · "teal" · "pink" · "orange" · "graphite" · "silver"
+    design: העיצוב של המיזם, מעל IGDS — לפי הפרומפט:
+      concept — הרעיון העיצובי, במשפט. מוצג בפאנל למציג, תחת "רעיון העיצוב"
+      css — CSS של המיזם, לאפליקציה שבתוך המכשיר בלבד: כל selector מתחיל ב-.vw. אפשר להגדיר מחדש את הטוקנים בתוך .vw
+            (--brand, --brand-h, --brand-p, --soft, --tint, --ink, --ink2, --nh, --line, --font...), לעצב את אבני הבניין לפי המחלקות שלהן
+            — .app (מסך בנייד) · .dapp (מחשב / טאבלט) · .ah כותרת · .ab גוף · .af תחתית · .msg .bub הודעות · .quick .qr תשובות מהירות · .hero · .hd כותרת ביניים
+            · .card · .status · .cl צ'קליסט · .pg התקדמות · .up העלאה · .nt הודעה · .cf אישור פרטים · .dc הסבר נפתח · .fd שדה · .chs בחירה · .btn כפתור
+            · .pp אנשים · .sm סיכום · .ls רשימה · .kp .kpi מדדים · .lock מסך נעילה · .push התראה — ולעצב את אבני ה-html. הדף סביב המכשיר לא משתנה.
     service: name — שם השירות · agent — שם הסוכן בשירות, אם יש · owner — הגוף, בשורה (רשות) · mark — אות לסמל השירות (רשות)
              address — כתובת בדיונית לשורת הכתובת במחשב (רשות; ברירת מחדל prototype.app. כתובת של gov.il לא מוצגת)
     actors: id (אות — A, B), name, device: "iphone" / "desktop" / "tablet" (מתקבל גם "נייד" / "מחשב" / "טאבלט")
@@ -41,6 +52,11 @@
     people { title, items: [{ name, role, status, tone, done, total, to }] } · summary { title, subtitle, icon, rows: [{ label, value, tone, to }] }
     list { items: [{ text, meta, icon, to }] } · table { title, meta, columns, rows: [[...]] או [{ cells: [...], to }] — תא: טקסט, או { text, tone } לתגית }
     kpis { items: [{ label, value, meta, tone, to }] } · divider { text } · spacer · split { main: [...], side: [...] } — מחשב / טאבלט, שני טורים (בנייד — אחד מתחת לשני)
+    html { html, to } — רכיב או איור שהסוכן מעצב בעצמו, לרגעים שאבני הבניין לא מספיקות להם: HTML ו-SVG בלבד, בלי script, בלי תמונות מבחוץ.
+      data-to="A3" על אלמנט — לחיצה עוברת ל-A3 · data-back — חזרה. מחלקות עם התחילית x- (x-hero, x-timeline), והעיצוב שלהן — ב-design.css.
+      אבני הבניין קודם: הן נושאות את הנגישות ואת ההתנהגות. html — לרגעים הנועזים, לא לכל מסך.
+    composer { text, to, voice, attach } — שורת השיחה: "שאלו כל דבר", קול וצירוף. ממשק שיחה — שורת השיחה תמיד בתחתית (footer). to — המסך שבו ההודעה נשלחה
+    image { src, alt, ratio, caption, round, to } — תמונה או איור: קובץ שהועלה לדף (asset), עם רישיון. איור שהסוכן מצייר — ב-html, כ-SVG
     tone: info · success · warning · error · neutral · brand
     icon: check clock alert info upload file chat person people lock shield star phone globe bell edit search home sparkle calendar camera headset eye refresh plus
     גם אבני הבניין של screens.html — title, bubble, chips, note, input, list — עובדות, ומתורגמות לרכיבים המקבילים.
@@ -48,8 +64,9 @@
     המסכים, הסדר והפעולות — מהבריף, אחד לאחד: אותם קודים, אותו path, אותם רכיבים. אין מסך שלא בבריף.
     נוסח הצוות — מילה במילה. כמויות, ספים או תוכן מקצועי שלא הוגדרו — [X], ומוצג כתגית "עוד לא הוגדר". **טקסט** — מודגש.
     נתונים אישיים (שמות, תאריכים, סכומים) — בדיוניים. בראש הדף תמיד: "אב-טיפוס · הנתונים לדוגמה".
-    בלי סמל המדינה, ובלי הלוגו או הכתובת של gov.il — שם השירות וסמל אות בלבד. השפה הגרפית — IGDS; הזהות — של השירות.
-  בדיקה: "to" שמוביל למסך שלא קיים, או קוד ב-path שאין לו מסך — מוצגים כאזהרה בראש הצד. JSON לא תקין — הודעה במקום המכשיר.
+    בלי סמל המדינה, ובלי הלוגו או הכתובת של gov.il — שם השירות וסמל אות בלבד. הבסיס — IGDS; השפה והזהות — של השירות, לפי הפרומפט.
+    העיצוב לא משנה תוכן: לא מוסיף מסך, פעולה או רכיב, ולא משנה נוסח.
+  בדיקה: "to" או data-to שמובילים למסך שלא קיים, או קוד ב-path שאין לו מסך — מוצגים כאזהרה בראש הצד. JSON לא תקין — הודעה במקום המכשיר.
   למציג: "הבא" / "הקודם", החצים במקלדת (← הבא, → הקודם), Home — מההתחלה, "הצגת אזורים לחיצים", ו"מסך מלא" (Esc — יציאה).
     לחיצה על משהו לא לחיץ — הלחיצים מהבהבים. #A3 בכתובת — קפיצה למסך.
   לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון — לאותו קישור. הקישור בראש בריף-מסכים.md ובדף הבריף.
@@ -134,6 +151,17 @@
   .ri .code { font-size: 12px; padding: 1px 7px; }
   .rn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .keys { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+  .chatbar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 6px; box-shadow: var(--sh1); }
+  .chatbar-ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink2); background: var(--nh); }
+  .chatbar-tx { flex: 1; min-width: 0; color: var(--dis); font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 4px; }
+  .chatbar-send { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--brand); }
+  .pimg { margin: 0; }
+  .pimg img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 16px; }
+  .pimg.round img { border-radius: 50%; }
+  .pimg figcaption { margin-top: 6px; font-size: 13px; color: var(--ink2); }
+  .concept { background: #fff; border-radius: 16px; box-shadow: var(--sh1); padding: 12px 14px; }
+  .concept p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+  .x-html { min-width: 0; }
   .stage { position: relative; min-height: 0; min-width: 0; display: grid; place-items: center; overflow: hidden; }
   .stage::before { content: ""; position: absolute; inset: 14% 16%; background: radial-gradient(closest-side, rgba(0, 104, 245, 0.17), rgba(0, 104, 245, 0)); pointer-events: none; }
   .holder { position: relative; z-index: 1; }
@@ -566,6 +594,7 @@
     </div>
     <button type="button" class="restart" id="bstart">מההתחלה</button>
     <nav class="route" aria-label="המסלול"><span class="lbl">המסלול</span><ol id="route"></ol><div id="extra"></div></nav>
+    <section class="concept" id="concept" hidden><span class="lbl">רעיון העיצוב</span><p id="conceptp"></p></section>
     <p class="keys">← → מעבר בין מסכים · Home — מההתחלה · לוחצים במסך כמו באפליקציה. לחיצה על משהו לא לחיץ — הלחיצים מהבהבים.</p>
   </aside>
   <div class="stage" id="stage">
@@ -587,6 +616,10 @@
   "brief": "",
   "updated": "27.11.2026",
   "frame": "blue",
+  "design": {
+    "concept": "תיק מסודר, לא טופס: שקט ורשמי, חם בשיחה — והמספר שחשוב למגישה הוא תמיד הדבר הכי גדול במסך.",
+    "css": ".vw .x-count { display: flex; align-items: flex-end; gap: 14px; background: #fff; border-radius: 20px; box-shadow: var(--sh1); padding: 18px 18px 16px; }\n.vw .x-num { display: flex; align-items: baseline; direction: ltr; color: var(--brand); font-size: 78px; font-weight: 700; line-height: 0.82; letter-spacing: -0.03em; }\n.vw .x-num span { color: var(--ink2); font-size: 30px; font-weight: 500; letter-spacing: 0; }\n.vw .x-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.vw .x-kick { color: var(--brand-p); font-size: 13px; font-weight: 600; }\n.vw .x-cap strong { font-size: 19px; line-height: 1.25; }\n.vw .x-cap .x-sub { color: var(--ink2); font-size: 14px; line-height: 1.4; }\n.vw .x-seg { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.vw .x-seg li { border-top: 4px solid var(--div); padding-top: 7px; color: var(--ink2); font-size: 12px; font-weight: 500; line-height: 1.25; }\n.vw .x-seg li.on { border-color: var(--brand); color: var(--ink); }\n.vw .x-spot { display: flex; justify-content: center; padding-top: 4px; }\n.vw .x-spot svg { width: 100%; max-width: 210px; height: auto; }\n.vw .x-s0 { fill: var(--soft); }\n.vw .x-s1 { fill: #fff; stroke: var(--tint); stroke-width: 2; }\n.vw .x-s2 { fill: var(--brand); opacity: 0.35; }\n.vw .x-s3 { fill: var(--brand); }\n.vw .x-s4 { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }"
+  },
   "service": { "name": "סיוע בשכר דירה", "agent": "נוגה", "owner": "גוף ממשלתי לדוגמה", "mark": "ס", "address": "siyua.example" },
   "actors": [
     { "id": "A", "name": "מגישת הבקשה", "device": "iphone" },
@@ -615,7 +648,8 @@
         { "t": "user", "text": "מעולה. כמה זמן זה לוקח?", "time": "10:03" },
         { "t": "agent", "text": "בדרך כלל [X] דקות. קודם נוודא שהפרטים שיש לנו נכונים, ואז נעבור למסמכים.", "time": "10:03" },
         { "t": "quick", "items": [ { "text": "בואי נתחיל", "to": "A3" }, { "text": "למה צריך את כל זה?" }, { "text": "לדבר עם נציג", "to": "A8" } ] }
-      ]
+      ],
+      "footer": [ { "t": "composer", "text": "שאלו את נוגה כל דבר, או ספרו במילים שלכם…" } ]
     },
     {
       "code": "A3", "actor": "A", "name": "אישור הפרטים", "step": "2",
@@ -683,7 +717,7 @@
       "components": ["כרטיס הצעד הבא", "סטטוס הסוכן", "פנייה לנציג"],
       "header": { "title": "המסמכים שלך", "subtitle": "שלב 2 מתוך 4", "back": "A4", "avatar": "agent" },
       "body": [
-        { "t": "hero", "kicker": "כמעט סיימנו", "title": "3 מתוך 4 מסמכים התקבלו", "text": "נשאר רק אישור הכנסה. את השאר כבר בדקתי.", "ring": { "value": 3, "max": 4 } },
+        { "t": "html", "html": "<div class=\"x-count\" role=\"img\" aria-label=\"3 מתוך 4 מסמכים התקבלו\"><div class=\"x-num\">3<span>/4</span></div><div class=\"x-cap\"><span class=\"x-kick\">כמעט סיימנו</span><strong>מסמכים התקבלו</strong><span class=\"x-sub\">נשאר רק אישור הכנסה. את השאר כבר בדקתי.</span></div></div><ol class=\"x-seg\" aria-label=\"המסמכים\"><li class=\"on\">תעודת זהות</li><li class=\"on\">חוזה שכירות</li><li class=\"on\">דפי חשבון</li><li>אישור הכנסה</li></ol>" },
         { "t": "upload", "title": "ספטמבר 2026", "file": "דף-חשבון-ספטמבר.pdf", "size": "3 עמודים · 1.3MB", "state": "ok", "message": "תקין: 3 עמודים מתוך 3. תודה!" },
         { "t": "card", "icon": "file", "title": "הצעד הבא: אישור הכנסה", "text": "מבקשים מהמעסיק. הכנתי נוסח מוכן לשליחה.", "badge": { "text": "הבא", "tone": "info" } },
         { "t": "status", "text": "התיק מתקדם לפי הזמנים", "meta": "צפי: [X] ימי עבודה", "tone": "success" }
@@ -696,6 +730,7 @@
       "components": ["פנייה לנציג", "באנר העברה"],
       "header": { "title": "שיחה עם רכזת", "subtitle": "העברה לאדם", "back": "A7", "avatar": "agent" },
       "body": [
+        { "t": "html", "html": "<div class=\"x-spot\"><svg viewBox=\"0 0 200 112\" role=\"img\" aria-label=\"השיחה עברה מהסוכנת לרכזת\"><circle class=\"x-s0\" cx=\"100\" cy=\"56\" r=\"52\"/><rect class=\"x-s1\" x=\"38\" y=\"26\" width=\"74\" height=\"40\" rx=\"14\"/><path class=\"x-s1\" d=\"M56 64l-8 14 20-12z\"/><circle class=\"x-s2\" cx=\"60\" cy=\"46\" r=\"4\"/><circle class=\"x-s2\" cx=\"75\" cy=\"46\" r=\"4\"/><circle class=\"x-s2\" cx=\"90\" cy=\"46\" r=\"4\"/><rect class=\"x-s3\" x=\"92\" y=\"48\" width=\"72\" height=\"40\" rx=\"14\"/><path class=\"x-s3\" d=\"M146 86l8 14-20-12z\"/><path class=\"x-s4\" d=\"M114 68l9 9 17-18\"/></svg></div>" },
         { "t": "status", "text": "הועבר לרכזת הטיפול", "meta": "מענה תוך [X] שעות", "tone": "info", "pulse": true },
         { "t": "agent", "text": "העברתי את הפנייה שלך לרכזת, יחד עם כל מה שכבר עשינו. לא תצטרכי להסביר שוב." },
         { "t": "notice", "tone": "success", "title": "הפנייה הועברה", "text": "מיכל, רכזת הטיפול, תחזור אלייך. התיק והשיחה כבר אצלה." },
@@ -869,6 +904,8 @@
       eye: ["M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z", C(12, 12, 3)],
       flash: ["M9 3.5h6l-1 5h3.5L10 20.5l1.5-8.5H8z"],
       plus: ["M12 5v14", "M5 12h14"],
+      mic: ["M12 3.5a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.5a3 3 0 0 0-3-3z", "M6 11a6 6 0 0 0 12 0", "M12 17v3.5"],
+      send: ["M12 18.5V6", "M6.5 11.5L12 6l5.5 5.5"],
       share: ["M12 15V4", "M8 8l4-4 4 4", "M6.5 11H5v9h14v-9h-1.5"],
       sidebar: [R(3.5, 5, 17, 14, 2), "M9.5 5v14"],
       mobile: [R(7, 3, 10, 18, 2.5), "M11 17.5h2"],
@@ -1199,7 +1236,37 @@
       },
       divider: function (b) { var d = el("div", "dv" + (b.text ? " lab" : "")); if (b.text) d.appendChild(T("span", null, b.text)); return d; },
       spacer: function () { return el("div", "spc"); },
-      split: function (b, ctx) { var g = el("div", "split"); var m = el("div", "spm"), s = el("div", "sps"); renderBlocks(b.main, m, ctx); renderBlocks(b.side, s, ctx); g.appendChild(m); g.appendChild(s); return g; }
+      split: function (b, ctx) { var g = el("div", "split"); var m = el("div", "spm"), s = el("div", "sps"); renderBlocks(b.main, m, ctx); renderBlocks(b.side, s, ctx); g.appendChild(m); g.appendChild(s); return g; },
+      // רכיב או איור שהסוכן מעצב בעצמו — HTML ו-SVG, בלי script ובלי אירועים מוטמעים. data-to / data-back — ניווט
+      html: function (b) {
+        var d = el("div", "x-html");
+        d.innerHTML = String(b.html || "").replace(/<script[\s\S]*?<\/script\s*>/gi, "");
+        Array.prototype.forEach.call(d.querySelectorAll("script, iframe, object, embed"), function (n) { n.remove(); });
+        Array.prototype.forEach.call(d.querySelectorAll("*"), function (n) {
+          Array.prototype.slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name); });
+        });
+        Array.prototype.forEach.call(d.querySelectorAll("[data-to]"), function (n) { var to = n.getAttribute("data-to"); n.removeAttribute("data-to"); hot(n, to); });
+        Array.prototype.forEach.call(d.querySelectorAll("[data-back]"), function (n) { n.classList.add("hot"); });
+        return hot(d, b.to);
+      },
+      // שורת השיחה — "שאלו כל דבר": הקלדה חופשית, קול וצירוף. לחיצה — המסך שבו ההודעה נשלחה (to)
+      composer: function (b) {
+        var w = el("div", "chatbar");
+        if (b.attach !== false) { var a = el("span", "chatbar-ic"); a.appendChild(icon("plus", 20, 2)); w.appendChild(a); }
+        w.appendChild(T("span", "chatbar-tx", b.text || b.placeholder || "שאלו כל דבר, או ספרו במילים שלכם…"));
+        if (b.voice !== false) { var m = el("span", "chatbar-ic"); m.appendChild(icon("mic", 20, 1.9)); w.appendChild(m); }
+        var sd = el("span", "chatbar-send"); sd.appendChild(icon("send", 18, 2.2)); w.appendChild(sd);
+        w.setAttribute("aria-label", "שורת השיחה");
+        return hot(w, b.to);
+      },
+      // תמונה או איור: src — קובץ שהועלה לדף (asset) או נתיב יחסי; alt — חובה למה שמעביר מידע
+      image: function (b) {
+        var f = el("figure", "pimg" + (b.round ? " round" : ""));
+        var im = document.createElement("img"); im.loading = "lazy"; im.alt = b.alt || ""; im.src = /^(https:\/\/|\.?\/|[\w-]+\/)/.test(b.src || "") ? b.src : "";
+        if (b.ratio) im.style.aspectRatio = String(b.ratio);
+        f.appendChild(im); if (b.caption) f.appendChild(T("figcaption", null, b.caption));
+        return hot(f, b.to);
+      }
     };
     // אבני הבניין של screens.html — מתורגמות
     var ALIAS = {
@@ -1408,7 +1475,8 @@
         if (Array.isArray(o)) { o.forEach(function (x) { walk(x, where); }); return; }
         if (!o || typeof o !== "object") return;
         Object.keys(o).forEach(function (k) {
-          if (k === "to" && typeof o[k] === "string" && o[k] && !S[o[k]]) dead.push(o[k] + " (מ-" + where + ")");
+          if (k === "html" && typeof o[k] === "string") { var re = /data-to\s*=\s*["']([^"']+)["']/g, m; while ((m = re.exec(o[k]))) if (!S[m[1]]) dead.push(m[1] + " (מ-" + where + ")"); }
+          else if (k === "to" && typeof o[k] === "string" && o[k] && !S[o[k]]) dead.push(o[k] + " (מ-" + where + ")");
           else if (k === "back" && typeof o[k] === "string" && !S[o[k]]) dead.push(o[k] + " (מ-" + where + ")");
           else walk(o[k], where);
         });
@@ -1426,6 +1494,9 @@
     // ---------- init ----------
     if (D.example) $("example").hidden = false;
     document.title = SV_NAME + " · Prototype";
+    var DESIGN = D.design && typeof D.design === "object" ? D.design : {};
+    if (DESIGN.css) { var dcss = document.createElement("style"); dcss.id = "design-css"; dcss.textContent = String(DESIGN.css).replace(/<\/?style[^>]*>/gi, ""); document.head.appendChild(dcss); }
+    if (DESIGN.concept) { $("conceptp").textContent = String(DESIGN.concept); $("concept").hidden = false; }
     $("tmark").textContent = MARK; $("tsvc").textContent = SV_NAME;
     $("town").textContent = [SVC.owner, D.venture].filter(Boolean).join(" · ");
     $("tkind").textContent = "Prototype" + (D.kind === "בריף" ? " · לפי בריף המסכים" : D.kind ? " · לפי בריף " + D.kind : "");

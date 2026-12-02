@@ -9,25 +9,31 @@
 <!--
   תבנית דף התרחישים — נשמר במיזם כ-מפרט-MVP-תרחיש.html, ליד מפרט-MVP.md, ונגזר מסעיף 4 שלו.
   הסוכן ממלא את בלוק הנתונים (id="data") ומחליף את כולו — הנתונים כאן הם דוגמה — ואת <title>: "תרחישי השימוש: <שם המיזם>". העיצוב קבוע. Light theme בלבד.
-  כמה תרחישים — כל אחד רגע אחד במסע החדש, בשימוש במערכת: מה קורה, ולא הנוסח. הם נבנים אחרי טבלת הרכיבים, ולכן כאן — הקשר רכיב ← תרחיש.
+  כמה תרחישים — כל אחד רגע אחד במסע החדש, בשימוש במערכת: מה קורה, ולא הנוסח.
+  הם נבנים לפני שהצוות בוחר רכיבים: הסוכן מכין ברקע את טבלת הרכיבים, והתרחישים מפנים לרכיבים שלה — זה עוזר להבין כל תרחיש. אחרי שהצוות שמר, הסוכן מעדכן את הרכיבים לפי התרחישים.
+
+  שם התרחיש (title) — שם פשוט שאומר מה קורה, כמו שאומרים אותו בחדר: שם פעולה, 1–3 מילים. "העלאת מסמכים", "צ'ק-אין", "תזכורת", "העברה לפקיד".
+    לא סלוגן, לא משחק מילים, לא משפט ולא נקודתיים ("ההודעה: הסוכן פונה ראשון" ✗ → "הודעה על מסמך חסר" ✓). מה מיוחד בתרחיש — בצעדים, לא בשם. הדף מעיר על שם ארוך או עם נקודתיים.
 
   example: true רק בדוגמה · venture: שם המיזם · org: שורת המיזם (הגורם המזמין והשירות) · range: מה הדף מכסה במסע, למשל "מהשיוך למסלול ועד תיק שלם (תחנות 3–7)"
   updated: "dd.mm.yyyy" — הדף מעדכן בכל "שמירה לכולם"
   handoff: משפט — איך פונים לאדם בכל תרחיש, ומה עוד פתוח בזה ("בכל אחד מהם ... יכול לבקש לדבר עם אדם, ו... יכול להעביר ביוזמתו. איפה בדיוק ואיך, עוד פתוח.")
   links: [{ text, href }] — קישורים מלאים (https) לשאלת ה-MVP ולטבלת הרכיבים
-  values: [{ id, name }] — ערכי המוצר · components: [{ id, name, value }] — הרכיבים שב-MVP בטבלת הרכיבים (בפנים / מינימלי), בשמות שלהם שם
+  values: [{ id, name }] — ערכי המוצר
+  components: [{ id, name, value, mvp }] — הרכיבים מטבלת הרכיבים שהסוכן הכין ברקע, בשמות שלהם שם · mvp — ההצעה שלה ("בפנים" / "מינימלי" / "בחוץ"; חסר — "בפנים")
   scenarios: לכל תרחיש, לפי הסדר במסע:
-    id · title — שם התרחיש, מה קורה בו · station — איפה במסע ("תחנה 3", "תחנות 4–7") · mvp — "בפנים" / "מינימלי" / "בחוץ" (הצעה, לפי שאלת ה-MVP וטבלת הרכיבים)
+    id · title — שם התרחיש, שם פשוט (ראה למעלה) · station — איפה במסע ("תחנה 3", "תחנות 4–7") · mvp — "בפנים" / "מינימלי" / "בחוץ" (הצעה, לפי שאלת ה-MVP)
     kind — "core" (הרגע שבמרכז: ההתנהגות ששאלת ה-MVP בודקת — אחד), "extension" (הרחבה שעוד לא נדונה), "ongoing" (לאורך כמה תחנות); בלי — תרחיש רגיל
     tag — תגית קצרה (רשות): "הרגע שבמרכז", "הרחבה שלא נדונה", "לאורך כל האיסוף"
     when — מתי · who — מי מול מי (הפרסונה, הסוכן, איש צוות) · steps — מה קורה, צעד אחרי צעד: מי עושה מה, AI או אדם. לא הנוסח
     field — רשות: "דוגמאות מהשטח" — ציטוט או מקרה מהמחקר · input / output — קלט ופלט, במשפט
     values — מזהי ערכים שמתבטאים כאן · components — מזהי רכיבים שמופיעים כאן · open — שאלות פתוחות: מה הסוכן החליט לבד, ומה עוד לא הוכרע
-  כל רכיב שב-MVP — בתרחיש אחד לפחות. הדף מראה כמה תרחישים לכל רכיב, ומזהיר על רכיב שלא מופיע.
+  הדף מראה כמה תרחישים לכל רכיב, ומזהיר על רכיב שמוצע ל-MVP ולא מופיע באף תרחיש ב-MVP.
 
   עריכה ושמירה: כפתור "עריכה" נכנס למצב עריכה, ואותו כפתור — "סיום עריכה" — יוצא ממנו. בעריכה: כל שדה, ב-MVP, סוג, ערכים ורכיבים, צעדים ושאלות, הוספה, הזזה והסרה של תרחישים.
   "שמירה לכולם" מפרסמת את הדף מחדש עם הנתונים החדשים (יכולת artifact). מפרסמים עם capabilities: { artifact: {} }.
-  בלי היכולת, או בלי הרשאת עריכה — העריכה נשמרת רק בדפדפן, ו"העתקת סיכום" מחזירה Markdown.
+  בלי היכולת, או בלי הרשאת עריכה — העריכה נשמרת רק בדפדפן.
+  "העתקה" — תמיד בסרגל: מעתיקה את כל הדף כמו שהוא עכשיו, כ-Markdown, כולל שינויים שעוד לא נשמרו. מדביקים לסוכן, והוא מעדכן ממנו את ה-MD ואת ה-HTML ב-repo.
   הסוכן קורא את השמירה מהדף המפורסם (בלוק הנתונים). לפני כל פרסום מחדש מה-repo — קוראים את הגרסה החיה, כדי לא לדרוס את מה שהקבוצה שמרה.
   לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון לאותו קישור.
 -->
@@ -182,15 +188,16 @@
     { "id": "v3", "name": "ליווי" }
   ],
   "components": [
-    { "id": "c1", "name": "התראה עם פעולה", "value": "v1" },
-    { "id": "c2", "name": "העלאת קובץ", "value": "v1" },
-    { "id": "c3", "name": "תווית מקור", "value": "v2" },
-    { "id": "c4", "name": "תוצאת בדיקה מיידית", "value": "v2" },
-    { "id": "c5", "name": "תזכורת עם פעולת עזרה", "value": "v3" }
+    { "id": "c1", "name": "התראה עם פעולה", "value": "v1", "mvp": "בפנים" },
+    { "id": "c2", "name": "העלאת קובץ", "value": "v1", "mvp": "בפנים" },
+    { "id": "c3", "name": "תווית מקור", "value": "v2", "mvp": "בפנים" },
+    { "id": "c4", "name": "תוצאת בדיקה מיידית", "value": "v2", "mvp": "בפנים" },
+    { "id": "c5", "name": "תזכורת עם פעולת עזרה", "value": "v3", "mvp": "מינימלי" },
+    { "id": "c6", "name": "צ'אט עם הסוכן", "value": "v3", "mvp": "בחוץ" }
   ],
   "scenarios": [
     {
-      "id": "s1", "title": "ההודעה: הסוכן פונה ראשון", "station": "שלב 1 במסע", "mvp": "בפנים",
+      "id": "s1", "title": "הודעה על מסמך חסר", "station": "שלב 1 במסע", "mvp": "בפנים",
       "when": "כשחסר מסמך בבקשה.", "who": "הסוכן מול התושב.",
       "steps": ["הסוכן שולח התראה: מה חסר, ועד מתי.", "ההתראה פותחת ישר את מסך ההעלאה.", "מתחת להודעה כתוב מי ניסח אותה, ומי אישר."],
       "input": "הבקשה, והמסמכים שכבר התקבלו.", "output": "התושב יודע מה חסר, ונמצא במסך ההעלאה.",
@@ -198,7 +205,7 @@
       "open": ["ערוץ הפנייה הראשונה: SMS או אפליקציה.", "שולחים מיד, או בשעה קבועה ביום."]
     },
     {
-      "id": "s2", "title": "העלאה ובדיקה ברגע ההעלאה", "station": "שלב 2 במסע", "kind": "core", "tag": "הרגע שבמרכז", "mvp": "בפנים",
+      "id": "s2", "title": "העלאת מסמך", "station": "שלב 2 במסע", "kind": "core", "tag": "הרגע שבמרכז", "mvp": "בפנים",
       "when": "התושב מעלה מסמך.", "who": "התושב מול הסוכן.",
       "steps": ["התושב מצלם את המסמך, או בוחר קובץ.", "הסוכן בודק מיד: האם זה המסמך שביקשנו, והאם הוא קריא ועדכני.", "מסמך תקין מסומן כהתקבל, והסוכן אומר מה הצעד הבא.", "כשמסמך לא תקין, הסוכן מסביר מה חסר, למה, ואיך מתקנים. בלי להאשים.", "כשהסוכן לא בטוח, הוא אומר את זה ומעביר לפקיד. הוא לא מנחש."],
       "field": "דוגמאות מהשטח: אישור תושבות שהגיע כצילום מסך של אתר אחר. \"שלחתי שלוש פעמים ואף אחד לא אמר לי מה לא בסדר\" (תושב).",
@@ -207,7 +214,7 @@
       "open": ["מה הסוכן בודק לבד, ומה רק פקיד.", "כמה ניסיונות לפני שמעבירים לפקיד: [X]."]
     },
     {
-      "id": "s3", "title": "תזכורת לפני המועד", "station": "שלב 2 במסע", "mvp": "מינימלי",
+      "id": "s3", "title": "תזכורת", "station": "שלב 2 במסע", "mvp": "מינימלי",
       "when": "יום לפני המועד, למי שעוד לא העלה.", "who": "הסוכן מול התושב.",
       "steps": ["תזכורת אחת, בטון רך.", "התזכורת מציעה עזרה: הסבר על המסמך, או פקיד."],
       "input": "המועד, והמסמכים שעוד חסרים.", "output": "התושב מעלה, או מבקש עזרה.",
@@ -215,15 +222,15 @@
       "open": ["מינון: תזכורת אחת או שתיים."]
     },
     {
-      "id": "s4", "title": "שאלה חופשית לסוכן", "station": "לאורך כל התהליך", "kind": "extension", "tag": "הרחבה שלא נדונה", "mvp": "בחוץ",
+      "id": "s4", "title": "שאלה לסוכן", "station": "לאורך כל התהליך", "kind": "extension", "tag": "הרחבה שלא נדונה", "mvp": "בחוץ",
       "when": "כשהתושב לא מבין מה מבקשים ממנו.", "who": "התושב מול הסוכן.",
       "steps": ["התושב שואל, במילים שלו.", "הסוכן עונה מיד, ומחזיר למסך ההעלאה."],
       "input": "השאלה, והבקשה.", "output": "תשובה, וצעד הבא.",
-      "values": ["v3", "v1"], "components": [],
+      "values": ["v3", "v1"], "components": ["c6"],
       "open": ["הרחבה שעוד לא נדונה בצוות.", "על אילו שאלות הסוכן לא עונה, ומעביר לפקיד."]
     },
     {
-      "id": "s5", "title": "הבקשה שלמה: מעבר לפקיד", "station": "סוף התהליך", "mvp": "בפנים",
+      "id": "s5", "title": "העברה לפקיד", "station": "סוף התהליך", "mvp": "בפנים",
       "when": "כל המסמכים התקבלו.", "who": "הסוכן והפקיד.",
       "steps": ["הבקשה עוברת לפקיד עם סיכום: מה נבדק, ומה סומן כלא ודאי.", "הפקיד מאשר, או מחזיר לתושב עם הערה."],
       "input": "כל המסמכים, ותוצאות הבדיקה.", "output": "בקשה מוכנה להחלטה.",
@@ -257,6 +264,7 @@
   function norm(d) {
     d.values = (d.values || []).filter(function (v) { return v && v.name; });
     d.components = (d.components || []).filter(function (c) { return c && c.name; });
+    d.components.forEach(function (c) { if (MVP.indexOf(c.mvp) === -1) c.mvp = "בפנים"; });
     d.links = (d.links || []).filter(function (l) { return l && l.text && /^https:\/\//.test(l.href || ""); });
     d.scenarios = (d.scenarios || []).filter(Boolean);
     d.scenarios.forEach(function (s, i) {
@@ -310,8 +318,9 @@
     var n = state.scenarios.length;
     var intro = el("div", "box intro");
     var p1 = el("p"); p1.append(el("b", null, n + " תרחישים לעבודה ביום. "), "הם מתארים מה קורה בכל שיחה, ולא את הנוסח שלה." + (state.handoff ? " " + state.handoff : ""));
-    var p2 = el("p"); p2.append(el("b", null, "הסימון \"ב-MVP\" והערכים בכל תרחיש הם הצעה, "), "לפי שאלת ה-MVP וטבלת הרכיבים. לוחצים \"עריכה\" כדי לשנות כל שדה, ואותו כפתור, \"סיום עריכה\", יוצא ממצב עריכה. \"שמירה לכולם\" — כדי לפרסם.");
-    intro.append(p1, p2);
+    var p2 = el("p"); p2.append(el("b", null, "הסימון \"ב-MVP\" והערכים בכל תרחיש הם הצעה, "), "לפי שאלת ה-MVP. הרכיבים בכל תרחיש הם הצעה מטבלת הרכיבים, שתתעדכן לפי התרחישים אחרי השמירה. לוחצים \"עריכה\" כדי לשנות כל שדה, ואותו כפתור, \"סיום עריכה\", יוצא ממצב עריכה. \"שמירה לכולם\" — כדי לפרסם. \"העתקה\" — כדי להדביק לסוכן.");
+    var p3 = el("p"); p3.append(el("b", null, "שם התרחיש — שם פשוט שאומר מה קורה: "), "\"העלאת מסמכים\", \"צ'ק-אין\", \"תזכורת\". לא סלוגן, ובלי נקודתיים.");
+    intro.append(p1, p2, p3);
     if (state.links.length) { var ls = el("div", "links"); state.links.forEach(function (l) { var a = el("a", null, l.text); a.href = l.href; a.target = "_blank"; a.rel = "noopener"; ls.append(a); }); intro.append(ls); }
     w.append(intro);
 
@@ -360,19 +369,18 @@
     var left = el("div", "left");
     var eb = el("button", "btn" + (editing ? " on" : ""), editing ? "סיום עריכה" : "עריכה"); eb.type = "button"; eb.id = "editBtn";
     eb.setAttribute("aria-pressed", editing ? "true" : "false");
-    eb.addEventListener("click", function () { editing = !editing; render(); if (!editing && dirty()) toast(canSave === false ? "יצאתם ממצב עריכה. השינויים נשמרו בדפדפן — \"העתקת סיכום\" כדי להעביר אותם." : "יצאתם ממצב עריכה. השינויים עוד לא נשמרו לכולם."); });
+    eb.addEventListener("click", function () { editing = !editing; render(); if (!editing && dirty()) toast(canSave === false ? "יצאתם ממצב עריכה. השינויים נשמרו בדפדפן — \"העתקה\" כדי להעביר אותם לסוכן." : "יצאתם ממצב עריכה. השינויים עוד לא נשמרו לכולם."); });
     var sb = el("button", "btn save", "שמירה לכולם"); sb.type = "button"; sb.id = "saveBtn"; sb.addEventListener("click", save);
-    var cb = el("button", "btn", "העתקת סיכום"); cb.type = "button"; cb.id = "copyBtn"; cb.addEventListener("click", copySummary);
+    var cb = el("button", "btn", "העתקה"); cb.type = "button"; cb.id = "copyBtn"; cb.title = "מעתיק את כל התרחישים כמו שהם עכשיו, להדבקה לסוכן"; cb.addEventListener("click", copySummary);
     left.append(eb, sb, cb);
     b.append(right, left);
     setTimeout(updateBar, 0);
     return b;
   }
   function updateBar() {
-    var d = dirty(), sb = document.getElementById("saveBtn"), cb = document.getElementById("copyBtn"), st = document.getElementById("stateMsg"), undo = document.getElementById("undo");
+    var d = dirty(), sb = document.getElementById("saveBtn"), st = document.getElementById("stateMsg"), undo = document.getElementById("undo");
     if (!sb) return;
     sb.hidden = canSave === false;
-    cb.hidden = canSave !== false;
     sb.disabled = !d || saving || canSave !== true;
     sb.classList.toggle("ready", d && canSave === true && !saving);
     sb.textContent = saving ? "שומר…" : "שמירה לכולם";
@@ -389,20 +397,27 @@
 
   function coverage() {
     var box = el("div", "box"); box.id = "cov";
-    box.append(el("h3", null, "הרכיבים בתרחישים: בכמה תרחישים כל רכיב מופיע"));
+    box.append(el("h3", null, "הרכיבים בתרחישים: בכמה תרחישים ב-MVP כל רכיב מופיע · הרכיבים הם הצעה, והצוות בוחר אותם אחרי התרחישים"));
     var ch = el("div", "chips"), miss = [];
     state.components.forEach(function (c) {
       var k = state.scenarios.filter(function (s) { return s.mvp !== "בחוץ" && s.components.indexOf(c.id) !== -1; }).length;
-      var e = el("span", "chip" + (k ? "" : " miss")); e.append(c.name + " · " + k);
-      ch.append(e); if (!k) miss.push(c.name);
+      var any = state.scenarios.some(function (s) { return s.components.indexOf(c.id) !== -1; });
+      if (c.mvp === "בחוץ" && !any) return;
+      var lack = !k && c.mvp !== "בחוץ";
+      var e = el("span", "chip" + (lack ? " miss" : "")); e.append(c.name + " · " + k);
+      ch.append(e); if (lack) miss.push(c.name);
     });
-    if (!state.components.length) ch.append(el("span", "none", "אין רכיבים בנתונים."));
+    if (!ch.childNodes.length) ch.append(el("span", "none", "אין רכיבים בנתונים."));
     box.append(ch);
-    if (miss.length) box.append(el("div", "warnline", "⚠ " + miss.map(function (m) { return "\"" + m + "\""; }).join(", ") + " — לא מופיע באף תרחיש ב-MVP. איפה המשתמש פוגש אותו? אם לא — למה הוא ב-MVP?"));
+    if (miss.length) box.append(el("div", "warnline", "⚠ " + miss.map(function (m) { return "\"" + m + "\""; }).join(", ") + " — מוצע ל-MVP, ולא מופיע באף תרחיש ב-MVP. איפה המשתמש פוגש אותו? אם אין — בעדכון הרכיבים הוא יוצע מחוץ ל-MVP."));
     var cores = state.scenarios.filter(function (s) { return s.kind === "core"; }).length;
     if (cores === 0) box.append(el("div", "warnline", "⚠ אין תרחיש שמסומן \"הרגע שבמרכז\" — איפה קורית ההתנהגות ששאלת ה-MVP בודקת?"));
+    var longs = [];
+    state.scenarios.forEach(function (s, i) { if (badTitle(s.title)) longs.push(i + 1); });
+    if (longs.length) box.append(el("div", "warnline", "⚠ שם התרחיש — שם פשוט שאומר מה קורה, עד 3–4 מילים ובלי נקודתיים (\"העלאת מסמכים\", \"צ'ק-אין\"). לבדוק: תרחיש " + longs.join(", ") + "."));
     return box;
   }
+  function badTitle(t) { t = String(t || "").trim(); return !!t && (/[:：]/.test(t) || t.split(/\s+/).length > 4); }
   function refreshCoverage() { var o = document.getElementById("cov"); if (o) o.replaceWith(coverage()); }
 
   function edText(tag, cls, obj, key, ph, after) {
@@ -440,7 +455,7 @@
     row.append(el("div", "num", String(i + 1)));
     var c = el("div", "card");
     var head = el("div", "head");
-    var h2 = el("h2"); h2.append(edText("span", "", s, "title", "שם התרחיש: מה קורה בו", function () { var ov = document.querySelectorAll(".ov .t")[i]; if (ov) ov.textContent = s.title || "[תרחיש]"; }));
+    var h2 = el("h2"); h2.append(edText("span", "", s, "title", "שם פשוט — מה קורה (\"העלאת מסמכים\")", function () { var ov = document.querySelectorAll(".ov .t")[i]; if (ov) ov.textContent = s.title || "[תרחיש]"; }));
     var meta = el("div", "meta");
     meta.append(edText("span", "station", s, "station", "איפה במסע"));
     if (editing) {
@@ -520,9 +535,12 @@
 
   function summary() {
     var L = [];
+    var KN = {}; KINDS.forEach(function (k) { KN[k[0]] = k[1]; });
     L.push("## תרחישי השימוש — " + (state.venture || "") + " · עדכון אחרון: " + (state.updated || "—") + (dirty() ? " (עם שינויים שלא נשמרו)" : ""));
+    if (state.range) L.push("**מה הדף מכסה:** " + state.range);
+    if (state.handoff) L.push("**פנייה לאדם:** " + state.handoff);
     state.scenarios.forEach(function (s, i) {
-      L.push("", "### תרחיש " + (i + 1) + ": " + (s.title || "") + " · " + (s.station || "") + (s.tag ? " · " + s.tag : "") + " · MVP: " + s.mvp + (s.team ? " (הצוות)" : ""));
+      L.push("", "### תרחיש " + (i + 1) + ": " + (s.title || "") + " · " + (s.station || "") + (s.tag ? " · " + s.tag : s.kind ? " · " + KN[s.kind] : "") + " · MVP: " + s.mvp + (s.team ? " (הצוות)" : ""));
       L.push("**מתי:** " + (s.when || "") + " · **מי:** " + (s.who || ""));
       s.steps.forEach(function (t, j) { L.push((j + 1) + ". " + t); });
       if (s.field) L.push("", s.field);
@@ -536,7 +554,7 @@
   function copySummary() {
     var txt = summary();
     function fallback() { var d = document.getElementById("out"); d.open = true; var pre = d.querySelector("pre"); pre.textContent = txt; var rg = document.createRange(); rg.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); d.scrollIntoView({ block: "center" }); toast("הסיכום מסומן למטה — Ctrl/⌘+C להעתקה."); }
-    try { navigator.clipboard.writeText(txt).then(function () { toast("הסיכום הועתק. מדביקים לסוכן."); }, fallback); } catch (e) { fallback(); }
+    try { navigator.clipboard.writeText(txt).then(function () { toast("הועתק — כל התרחישים, כמו שהם עכשיו. מדביקים לסוכן."); }, fallback); } catch (e) { fallback(); }
   }
 
   function save() {
@@ -554,9 +572,9 @@
         saving = false;
         if (c === "conflict") { toast("מישהו שמר גרסה אחרת לפני רגע. הדף נטען מחדש — השינויים שלכם נשמרו בדפדפן, ואפשר לשחזר אותם."); return; }
         if (["not_writer", "not_granted", "consent_required", "capability_disabled", "capability_removed", "not_declared"].indexOf(c) !== -1) {
-          canSave = false; notice = "אין כאן הרשאה לשמור לכולם. השינויים נשמרו בדפדפן — \"העתקת סיכום\" ושולחים למנטור הטכנולוגי.";
+          canSave = false; notice = "אין כאן הרשאה לשמור לכולם. השינויים נשמרו בדפדפן — \"העתקה\" ושולחים למנטור הטכנולוגי.";
         } else if (c === "rate_limited") notice = "שומרים מהר מדי. נסו שוב בעוד דקה.";
-        else if (c === "too_large" || c === "invalid_content" || c === "transform_error") notice = "השמירה נכשלה: הדף לא נשמר. \"העתקת סיכום\" ושולחים לסוכן.";
+        else if (c === "too_large" || c === "invalid_content" || c === "transform_error") notice = "השמירה נכשלה: הדף לא נשמר. \"העתקה\" ומדביקים לסוכן.";
         else notice = "השמירה נכשלה. נסו שוב בעוד רגע.";
         state.updated = base.updated; updateBar();
       });
