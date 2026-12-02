@@ -9,7 +9,8 @@
   תבנית ה-Prototype — דף נפרד מהבריף, ברמת גימור גבוהה: איך המערכת העתידית תיראה ותרגיש, בתוך מכשיר אמיתי.
     נשמר במיזם כ-01-ימים/05-Design-Sprint/תוצרים/Prototype.html. נוצר יחד עם בריף Draft 0 (kind: "Draft 0"), ומתעדכן יחד עם בריף המסכים (kind: "בריף"):
     באותה ריצה, מאותם מסכים ומאותו מסלול. הבריף נשאר בנאמנות נמוכה. כאן עיצוב סופי, ברמת סטודיו — מה שהצוות ייקח ויממש.
-  IGDS 3.0 (מערכת העיצוב הממשלתית) — הבסיס: הטוקנים, הגופן ואבני הבניין של התבנית. מעליו — חופש: לכל מיזם שפה משלו, לפי הפרומפט
+  IGDS 3.0 (מערכת העיצוב הממשלתית — הרפרנס: 03-ידע/סטנדרטים/מערכת-העיצוב-הממשלתית-IGDS.md) — הבסיס: הטוקנים, הגופן, אבני הבניין של התבנית, והרכיבים הסטנדרטיים שלה.
+    ממשק שיחה קודם: שורת השיחה (composer) בכל מסך שיחה, ורכיבים עשירים בתוך השיחה. איורים בטעם טוב — SVG באבן html; תמונות — image. מעליו — חופש: לכל מיזם שפה משלו, לפי הפרומפט
     04-AI/פרומפטים/עיצוב-ה-Prototype.md — נטען ונקרא במלואו לפני כל ריצה.
   הסוכן ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. המסגרת, הפאנל למציג, המכשירים והניווט — קבועים, ולא נוגעים בהם.
     העיצוב של המיזם — רק דרך design ודרך אבן הבניין html (למטה). לא עורכים את ה-CSS ואת ה-JS של התבנית.
@@ -54,6 +55,8 @@
     html { html, to } — רכיב או איור שהסוכן מעצב בעצמו, לרגעים שאבני הבניין לא מספיקות להם: HTML ו-SVG בלבד, בלי script, בלי תמונות מבחוץ.
       data-to="A3" על אלמנט — לחיצה עוברת ל-A3 · data-back — חזרה. מחלקות עם התחילית x- (x-hero, x-timeline), והעיצוב שלהן — ב-design.css.
       אבני הבניין קודם: הן נושאות את הנגישות ואת ההתנהגות. html — לרגעים הנועזים, לא לכל מסך.
+    composer { text, to, voice, attach } — שורת השיחה: "שאלו כל דבר", קול וצירוף. ממשק שיחה — שורת השיחה תמיד בתחתית (footer). to — המסך שבו ההודעה נשלחה
+    image { src, alt, ratio, caption, round, to } — תמונה או איור: קובץ שהועלה לדף (asset), עם רישיון. איור שהסוכן מצייר — ב-html, כ-SVG
     tone: info · success · warning · error · neutral · brand
     icon: check clock alert info upload file chat person people lock shield star phone globe bell edit search home sparkle calendar camera headset eye refresh plus
     גם אבני הבניין של screens.html — title, bubble, chips, note, input, list — עובדות, ומתורגמות לרכיבים המקבילים.
@@ -148,6 +151,14 @@
   .ri .code { font-size: 12px; padding: 1px 7px; }
   .rn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .keys { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+  .chatbar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 6px; box-shadow: var(--sh1); }
+  .chatbar-ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink2); background: var(--nh); }
+  .chatbar-tx { flex: 1; min-width: 0; color: var(--dis); font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 4px; }
+  .chatbar-send { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--brand); }
+  .pimg { margin: 0; }
+  .pimg img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 16px; }
+  .pimg.round img { border-radius: 50%; }
+  .pimg figcaption { margin-top: 6px; font-size: 13px; color: var(--ink2); }
   .concept { background: #fff; border-radius: 16px; box-shadow: var(--sh1); padding: 12px 14px; }
   .concept p { margin: 0; font-size: 14.5px; line-height: 1.5; }
   .x-html { min-width: 0; }
@@ -607,7 +618,7 @@
   "frame": "blue",
   "design": {
     "concept": "תיק מסודר, לא טופס: שקט ורשמי, חם בשיחה — והמספר שחשוב למגישה הוא תמיד הדבר הכי גדול במסך.",
-    "css": ".vw .x-count { display: flex; align-items: flex-end; gap: 14px; background: #fff; border-radius: 20px; box-shadow: var(--sh1); padding: 18px 18px 16px; }\n.vw .x-num { display: flex; align-items: baseline; direction: ltr; color: var(--brand); font-size: 78px; font-weight: 700; line-height: 0.82; letter-spacing: -0.03em; }\n.vw .x-num span { color: var(--ink2); font-size: 30px; font-weight: 500; letter-spacing: 0; }\n.vw .x-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.vw .x-kick { color: var(--brand-p); font-size: 13px; font-weight: 600; }\n.vw .x-cap strong { font-size: 19px; line-height: 1.25; }\n.vw .x-cap .x-sub { color: var(--ink2); font-size: 14px; line-height: 1.4; }\n.vw .x-seg { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.vw .x-seg li { border-top: 4px solid var(--div); padding-top: 7px; color: var(--ink2); font-size: 12px; font-weight: 500; line-height: 1.25; }\n.vw .x-seg li.on { border-color: var(--brand); color: var(--ink); }"
+    "css": ".vw .x-count { display: flex; align-items: flex-end; gap: 14px; background: #fff; border-radius: 20px; box-shadow: var(--sh1); padding: 18px 18px 16px; }\n.vw .x-num { display: flex; align-items: baseline; direction: ltr; color: var(--brand); font-size: 78px; font-weight: 700; line-height: 0.82; letter-spacing: -0.03em; }\n.vw .x-num span { color: var(--ink2); font-size: 30px; font-weight: 500; letter-spacing: 0; }\n.vw .x-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }\n.vw .x-kick { color: var(--brand-p); font-size: 13px; font-weight: 600; }\n.vw .x-cap strong { font-size: 19px; line-height: 1.25; }\n.vw .x-cap .x-sub { color: var(--ink2); font-size: 14px; line-height: 1.4; }\n.vw .x-seg { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }\n.vw .x-seg li { border-top: 4px solid var(--div); padding-top: 7px; color: var(--ink2); font-size: 12px; font-weight: 500; line-height: 1.25; }\n.vw .x-seg li.on { border-color: var(--brand); color: var(--ink); }\n.vw .x-spot { display: flex; justify-content: center; padding-top: 4px; }\n.vw .x-spot svg { width: 100%; max-width: 210px; height: auto; }\n.vw .x-s0 { fill: var(--soft); }\n.vw .x-s1 { fill: #fff; stroke: var(--tint); stroke-width: 2; }\n.vw .x-s2 { fill: var(--brand); opacity: 0.35; }\n.vw .x-s3 { fill: var(--brand); }\n.vw .x-s4 { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }"
   },
   "service": { "name": "סיוע בשכר דירה", "agent": "נוגה", "owner": "גוף ממשלתי לדוגמה", "mark": "ס", "address": "siyua.example" },
   "actors": [
@@ -637,7 +648,8 @@
         { "t": "user", "text": "מעולה. כמה זמן זה לוקח?", "time": "10:03" },
         { "t": "agent", "text": "בדרך כלל [X] דקות. קודם נוודא שהפרטים שיש לנו נכונים, ואז נעבור למסמכים.", "time": "10:03" },
         { "t": "quick", "items": [ { "text": "בואי נתחיל", "to": "A3" }, { "text": "למה צריך את כל זה?" }, { "text": "לדבר עם נציג", "to": "A8" } ] }
-      ]
+      ],
+      "footer": [ { "t": "composer", "text": "שאלו את נוגה כל דבר, או ספרו במילים שלכם…" } ]
     },
     {
       "code": "A3", "actor": "A", "name": "אישור הפרטים", "step": "2",
@@ -718,6 +730,7 @@
       "components": ["פנייה לנציג", "באנר העברה"],
       "header": { "title": "שיחה עם רכזת", "subtitle": "העברה לאדם", "back": "A7", "avatar": "agent" },
       "body": [
+        { "t": "html", "html": "<div class=\"x-spot\"><svg viewBox=\"0 0 200 112\" role=\"img\" aria-label=\"השיחה עברה מהסוכנת לרכזת\"><circle class=\"x-s0\" cx=\"100\" cy=\"56\" r=\"52\"/><rect class=\"x-s1\" x=\"38\" y=\"26\" width=\"74\" height=\"40\" rx=\"14\"/><path class=\"x-s1\" d=\"M56 64l-8 14 20-12z\"/><circle class=\"x-s2\" cx=\"60\" cy=\"46\" r=\"4\"/><circle class=\"x-s2\" cx=\"75\" cy=\"46\" r=\"4\"/><circle class=\"x-s2\" cx=\"90\" cy=\"46\" r=\"4\"/><rect class=\"x-s3\" x=\"92\" y=\"48\" width=\"72\" height=\"40\" rx=\"14\"/><path class=\"x-s3\" d=\"M146 86l8 14-20-12z\"/><path class=\"x-s4\" d=\"M114 68l9 9 17-18\"/></svg></div>" },
         { "t": "status", "text": "הועבר לרכזת הטיפול", "meta": "מענה תוך [X] שעות", "tone": "info", "pulse": true },
         { "t": "agent", "text": "העברתי את הפנייה שלך לרכזת, יחד עם כל מה שכבר עשינו. לא תצטרכי להסביר שוב." },
         { "t": "notice", "tone": "success", "title": "הפנייה הועברה", "text": "מיכל, רכזת הטיפול, תחזור אלייך. התיק והשיחה כבר אצלה." },
@@ -891,6 +904,8 @@
       eye: ["M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z", C(12, 12, 3)],
       flash: ["M9 3.5h6l-1 5h3.5L10 20.5l1.5-8.5H8z"],
       plus: ["M12 5v14", "M5 12h14"],
+      mic: ["M12 3.5a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.5a3 3 0 0 0-3-3z", "M6 11a6 6 0 0 0 12 0", "M12 17v3.5"],
+      send: ["M12 18.5V6", "M6.5 11.5L12 6l5.5 5.5"],
       share: ["M12 15V4", "M8 8l4-4 4 4", "M6.5 11H5v9h14v-9h-1.5"],
       sidebar: [R(3.5, 5, 17, 14, 2), "M9.5 5v14"],
       mobile: [R(7, 3, 10, 18, 2.5), "M11 17.5h2"],
@@ -1233,6 +1248,24 @@
         Array.prototype.forEach.call(d.querySelectorAll("[data-to]"), function (n) { var to = n.getAttribute("data-to"); n.removeAttribute("data-to"); hot(n, to); });
         Array.prototype.forEach.call(d.querySelectorAll("[data-back]"), function (n) { n.classList.add("hot"); });
         return hot(d, b.to);
+      },
+      // שורת השיחה — "שאלו כל דבר": הקלדה חופשית, קול וצירוף. לחיצה — המסך שבו ההודעה נשלחה (to)
+      composer: function (b) {
+        var w = el("div", "chatbar");
+        if (b.attach !== false) { var a = el("span", "chatbar-ic"); a.appendChild(icon("plus", 20, 2)); w.appendChild(a); }
+        w.appendChild(T("span", "chatbar-tx", b.text || b.placeholder || "שאלו כל דבר, או ספרו במילים שלכם…"));
+        if (b.voice !== false) { var m = el("span", "chatbar-ic"); m.appendChild(icon("mic", 20, 1.9)); w.appendChild(m); }
+        var sd = el("span", "chatbar-send"); sd.appendChild(icon("send", 18, 2.2)); w.appendChild(sd);
+        w.setAttribute("aria-label", "שורת השיחה");
+        return hot(w, b.to);
+      },
+      // תמונה או איור: src — קובץ שהועלה לדף (asset) או נתיב יחסי; alt — חובה למה שמעביר מידע
+      image: function (b) {
+        var f = el("figure", "pimg" + (b.round ? " round" : ""));
+        var im = document.createElement("img"); im.loading = "lazy"; im.alt = b.alt || ""; im.src = /^(https:\/\/|\.?\/|[\w-]+\/)/.test(b.src || "") ? b.src : "";
+        if (b.ratio) im.style.aspectRatio = String(b.ratio);
+        f.appendChild(im); if (b.caption) f.appendChild(T("figcaption", null, b.caption));
+        return hot(f, b.to);
       }
     };
     // אבני הבניין של screens.html — מתורגמות
