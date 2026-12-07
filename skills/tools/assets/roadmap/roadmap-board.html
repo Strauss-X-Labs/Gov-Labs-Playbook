@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>מפת הדרכים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  תבנית דף התיקוף של מפת הדרכים — יום 7, תהליך 3. נשמר במיזם כ-01-ימים/07-Roadmap/תוצרים/מפת-דרכים.html, ליד מפת-דרכים-תקציב-וסיכונים.md, ונגזר ממנו.
+  מחולל Roadmap ממלא את בלוק הנתונים (id="data") ומחליף את כולו — הנתונים כאן הם דוגמה — ואת <title>: "מפת הדרכים: <שם המיזם>". העיצוב קבוע. Light theme בלבד.
+
+  איך משתמשים: הקבוצה מתחלקת לתתי-קבוצות, וכל תת-קבוצה מקבלת שלב או שניים. כל תת-קבוצה פותחת את הדף במחשב שלה,
+  מסמנת "השלבים שלנו", עורכת את השלבים שלה, ובסוף לוחצת "העתקת סיכום" ושולחת את הטקסט למנטור הטכנולוגי.
+  המנטור הטכנולוגי מדביק את כל הסיכומים למוח, והמוח מאחד אותם ל-MD ומפרסם את הדף מחדש, לאותו קישור.
+  **אין "שמירה לכולם"** — בכוונה: כמה תתי-קבוצות עורכות בו-זמנית, ושמירה של אחת הייתה דורסת את האחרת. העריכה נשמרת בדפדפן בלבד (טיוטה),
+  וההחלטה עוברת למוח רק דרך "העתקת סיכום". מפרסמים בלי capabilities.
+
+  example: true רק בדוגמה (מציג פס "דוגמה") · venture: שם המיזם · org: שורת המיזם — הגורם המזמין והשירות
+  updated: תאריך העדכון האחרון, "dd.mm.yyyy" · status: "טיוטה לתיקוף" / "תיקוף מאוחד" / "נעול"
+  stages: עד 5 שלבים, בסדר — לכל שלב:
+    id · cells — 13 השורות, לפי המפתחות:
+      שלד:     name (שם השלב) · duration (משך) · trigger (טריגר למעבר לשלב) · goal (מטרת השלב) · scope (תכולת המוצר) · people (בעלי עניין וכמויות)
+      נגזרות:  success (איך תיראה הצלחה) · value (הצעת הערך) · challenges (אתגרים וחסמים) · marketing (שיווק וערוצים) · tech (טכנולוגיה) · ops (תפעול ומודל הפעלה) · metrics (מדדים ומדידה)
+    proposals — מפתחות השלד שהמחולל השלים כהצעה ועוד לא אושרו (מתוך duration, trigger, scope, people). בלי הקידומת "הצעה:" בטקסט — הדף מסמן לבד.
+    notes — הערות של תת-הקבוצה וטיפים שאומצו (ריק בפרסום)
+  הדף מסמן לבד: שורה ששונתה מהטיוטה ("שונה") · הצעה שלא אושרה · שם או מטרה ריקים.
+
+  "העתקת סיכום" מעתיקה, כ-Markdown, רק את השלבים שתת-הקבוצה סימנה: לכל שלב — 13 השורות אחרי התיקוף, מה שונה (לפני ← אחרי), הצעות שאושרו, הצעות שלא אושרו, וההערות.
+  לא סומנו שלבים — הדף מבקש לסמן קודם. "העתקת הכול" — בתחתית, כל השלבים, למנטור.
+  לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון — לאותו קישור.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style id="css">
+  /* Layout: one reading column — eyebrow, title, how-to, a sticky bar (our stages, edit, finish-copy), then one section per stage with its 13 rows (skeleton, then derived). Stages that aren't ours are collapsed. Light theme only. */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff; --paper: #ffffff; --soft: #f6f8f7; --ink: #1b2422; --muted: #5b6764; --line: #d8dedc; --line2: #e9edeb;
+    --teal: #1f5f5a; --teal-ink: #174c48; --teal-soft: #e9f2f0;
+    --brown: #8f5617; --brown-soft: #fbf3e8; --brown-line: #ecd3b0;
+    --ok: #23704a; --warn: #a3361c; --warn-bg: #fcefea; --focus: #1a5fd0;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: "Assistant", "Heebo", "Arial Hebrew", Arial, sans-serif; font-size: clamp(15px, 0.95vw, 19px); line-height: 1.55; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  button { font: inherit; }
+  .wrap { max-width: 70em; margin-inline: auto; padding-block: 1.6em 4em; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .example { background: var(--brown-soft); border: 1px dashed var(--brown); color: var(--brown); font-weight: 700; border-radius: 8px; padding: 0.3em 0.8em; margin-bottom: 1em; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; font-weight: 700; font-size: 0.9em; }
+  .eyebrow .crumb { color: var(--teal); }
+  .eyebrow .draft { color: var(--brown); }
+  h1 { margin: 0.35em 0 0; font-size: clamp(30px, 2.7vw, 46px); font-weight: 800; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+  .sub { margin: 0.4em 0 0; color: var(--muted); font-size: 1.08em; overflow-wrap: anywhere; }
+  .box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0.9em 1.2em; margin-top: 1.1em; min-width: 0; }
+  .box h3 { margin: 0 0 0.45em; font-size: 0.92em; font-weight: 800; }
+  .how ul { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 0.25em; }
+  .how li { overflow-wrap: anywhere; }
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; margin-top: 1.4em; background: rgba(255, 255, 255, 0.97); border-block: 1px solid var(--line); padding-block: 0.7em; display: grid; gap: 0.55em; }
+  .bar .row1 { display: flex; align-items: center; justify-content: space-between; gap: 0.6em 1em; flex-wrap: wrap; }
+  .bar .ours { display: flex; align-items: center; gap: 0.4em; flex-wrap: wrap; }
+  .bar .ours .lbl { font-weight: 800; }
+  .bar .btns { display: flex; gap: 0.5em; flex-wrap: wrap; align-items: center; }
+  .bar .meta { display: flex; gap: 0.3em 1em; flex-wrap: wrap; align-items: center; color: var(--muted); }
+  .state { font-weight: 700; color: var(--brown); }
+  .linkbtn { background: none; border: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-weight: 600; }
+  .btn { background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink); border-radius: 10px; padding: 0.4em 1.15em; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: var(--soft); }
+  .btn.on { background: var(--ink); color: #fff; }
+  .btn.fin { border-color: var(--teal); background: var(--teal); color: #fff; }
+  .btn.fin:hover { background: var(--teal-ink); }
+  .tog { background: var(--paper); border: 1.5px dashed #b9c6c3; border-radius: 999px; padding: 0.1em 0.8em; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .tog[aria-pressed="true"] { border-style: solid; border-color: var(--teal); color: #fff; background: var(--teal); }
+  .bar.need .ours .lbl { color: var(--warn); }
+  /* השלבים */
+  .stage { margin-top: 1.6em; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; border-top: 6px solid var(--teal); min-width: 0; }
+  .stage.other { border-top-color: var(--line); }
+  .stage > summary { list-style: none; cursor: pointer; padding: 0.9em 1.2em; display: flex; align-items: baseline; gap: 0.3em 1em; flex-wrap: wrap; }
+  .stage > summary::-webkit-details-marker { display: none; }
+  .stage > summary::before { content: "◂"; color: var(--muted); font-size: 0.9em; }
+  .stage[open] > summary::before { content: "▾"; }
+  .stage .sn { font-size: 1.35em; font-weight: 800; overflow-wrap: anywhere; }
+  .stage .sn .n { color: var(--teal); margin-inline-end: 0.25em; }
+  .stage .sg { color: var(--muted); overflow-wrap: anywhere; }
+  .stage .flags { display: flex; gap: 0.4em; flex-wrap: wrap; margin-inline-start: auto; }
+  .badge { display: inline-block; font-weight: 800; font-size: 0.8em; border-radius: 999px; padding: 0.05em 0.65em; white-space: nowrap; }
+  .badge.ours { background: var(--teal); color: #fff; }
+  .badge.prop { background: var(--brown-soft); color: var(--brown); border: 1px solid var(--brown-line); }
+  .badge.chg { background: var(--teal-soft); color: var(--teal-ink); }
+  .badge.miss { background: var(--warn-bg); color: var(--warn); }
+  .body { padding: 0 1.2em 1.1em; }
+  .part { margin: 0.9em 0 0.4em; font-size: 0.86em; font-weight: 800; color: var(--muted); }
+  .rows { border: 1px solid var(--line2); border-radius: 10px; }
+  .r { display: grid; grid-template-columns: 13em 1fr; gap: 0.2em 1em; padding: 0.7em 0.9em; border-bottom: 1px solid var(--line2); min-width: 0; }
+  .r:last-child { border-bottom: none; }
+  .r .k { font-weight: 800; }
+  .r .k .num { color: var(--muted); font-weight: 700; margin-inline-end: 0.3em; }
+  .r .k .tags { display: flex; gap: 0.3em; flex-wrap: wrap; margin-top: 0.25em; }
+  .r .v { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+  .r.isprop { background: var(--brown-soft); }
+  .r.ischg .v { color: var(--teal-ink); }
+  .r .was { margin-top: 0.35em; font-size: 0.88em; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .r .was b { font-weight: 700; }
+  .approve { margin-top: 0.35em; background: var(--paper); border: 1.5px solid var(--brown); color: var(--brown); border-radius: 8px; padding: 0.05em 0.7em; font-weight: 800; cursor: pointer; font-size: 0.88em; }
+  .notes { margin-top: 0.9em; }
+  .notes .k { font-weight: 800; font-size: 0.92em; }
+  .notes .v { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); margin-top: 0.2em; }
+  .empty { color: var(--muted); font-style: italic; }
+  /* עריכה */
+  .ed { border-radius: 6px; }
+  .editing .ed { outline: 1.5px dashed #b9c6c3; outline-offset: 2px; background: #fbfcfb; cursor: text; min-height: 1.5em; display: block; }
+  .editing .ed:hover { outline-color: var(--teal); }
+  .editing .ed:focus { outline: 2px solid var(--teal); background: #fff; }
+  .editing .ed:empty::before { content: attr(data-ph); color: var(--muted); font-weight: 400; }
+  .toast { position: fixed; inset-inline: 0; bottom: calc(1.2em + env(safe-area-inset-bottom, 0px)); margin: auto; width: max-content; max-width: calc(100% - 2em); background: var(--ink); color: #fff; border-radius: 10px; padding: 0.55em 0.9em; display: flex; gap: 0.8em; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.2); z-index: 20; }
+  .toast button { background: none; border: 1px solid rgba(255,255,255,.55); color: #fff; border-radius: 6px; padding: 0.1em 0.6em; font-weight: 700; cursor: pointer; }
+  details.out { margin-top: 2.4em; }
+  details.out summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+  details.out pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 0.8em; font-family: inherit; margin: 0.5em 0 0; }
+  .allcopy { margin-top: 0.6em; }
+  @media (max-width: 760px) {
+    .r { grid-template-columns: 1fr; }
+    .stage .flags { margin-inline-start: 0; }
+  }
+  @media print { .bar, .toast, details.out, .approve { display: none !important; } .stage { break-inside: avoid; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div id="app" dir="rtl" lang="he"></div>
+
+<script type="application/json" id="data">
+{
+  "example": true,
+  "venture": "מיזם לדוגמה",
+  "org": "הנחה בארנונה, רשות מקומית לדוגמה",
+  "updated": "07.12.2026",
+  "status": "טיוטה לתיקוף",
+  "stages": [
+    {
+      "id": "st1",
+      "cells": {
+        "name": "פיילוט במחלקת הנחות אחת",
+        "duration": "3 חודשים",
+        "trigger": "נקודת הפתיחה: ה-MVP מוכן ועבר בדיקת משתמשים",
+        "goal": "להוכיח שתושבים מעלים מסמך חסר לפני המועד כשההודעה מגיעה מהסוכן",
+        "scope": "הודעה על מסמך חסר · העלאת מסמך · בדיקה מיידית · תווית מקור",
+        "people": "כ-300 מבקשי הנחה בחודש · 4 פקידים",
+        "success": "רוב המסמכים החסרים מגיעים לפני המועד, והפקידים לא מתקשרים לתושבים.",
+        "value": "התושב יודע בדיוק מה חסר ומעלה אותו בדקה, בלי לחכות לטלפון.",
+        "challenges": "חשש של הפקידים שהסוכן ינסח לא נכון (מנהלת המחלקה) — אישור פקיד לפני שליחה.",
+        "marketing": "הודעה ראשונה ב-SMS מהרשות, עם הסבר קצר מי שולח.",
+        "tech": "חיבור למערכת הארנונה לקריאה בלבד · אחסון מסמכים בענן הממשלתי.",
+        "ops": "פקיד אחד מאשר הודעות בכל משמרת · מנהל מוצר בחצי משרה.",
+        "metrics": "אחוז המסמכים שמגיעים לפני המועד · זמן טיפול בתיק · שביעות רצון בסקר קצר."
+      },
+      "proposals": ["duration", "people"],
+      "notes": ""
+    },
+    {
+      "id": "st2",
+      "cells": {
+        "name": "הרחבה לכל סוגי ההנחות",
+        "duration": "6 חודשים",
+        "trigger": "70% מהמסמכים מגיעים לפני המועד בפיילוט, ומנהלת המחלקה מאשרת הרחבה",
+        "goal": "להפעיל את הסוכן בכל בקשות ההנחה בארנונה",
+        "scope": "תזכורת לפני המועד · הסבר נפתח לכל מסמך · תור אישורים לפקיד",
+        "people": "כ-1,500 מבקשים בחודש · 12 פקידים",
+        "success": "",
+        "value": "",
+        "challenges": "",
+        "marketing": "",
+        "tech": "",
+        "ops": "",
+        "metrics": ""
+      },
+      "proposals": ["trigger", "scope"],
+      "notes": ""
+    },
+    {
+      "id": "st3",
+      "cells": {
+        "name": "שירות לרשויות נוספות",
+        "duration": "12 חודשים",
+        "trigger": "הרחבה יציבה חצי שנה, ותקציב מאושר לרשות שנייה",
+        "goal": "להעביר את השירות לרשויות מקומיות נוספות",
+        "scope": "צ'אט עם הסוכן · התאמה לכללי ההנחה של כל רשות",
+        "people": "3 רשויות · כ-5,000 מבקשים בחודש",
+        "success": "",
+        "value": "",
+        "challenges": "",
+        "marketing": "",
+        "tech": "",
+        "ops": "",
+        "metrics": ""
+      },
+      "proposals": ["duration", "trigger", "scope", "people"],
+      "notes": ""
+    }
+  ]
+}
+</script>
+<script id="app-js">
+(function () {
+  "use strict";
+  var ROWS = [
+    { k: "name", t: "שם השלב", sk: true },
+    { k: "duration", t: "משך השלב", sk: true },
+    { k: "trigger", t: "טריגר למעבר לשלב", sk: true },
+    { k: "goal", t: "מטרת השלב", sk: true },
+    { k: "scope", t: "תכולת המוצר", sk: true },
+    { k: "people", t: "בעלי עניין וכמויות", sk: true },
+    { k: "success", t: "איך תיראה הצלחה" },
+    { k: "value", t: "הצעת הערך" },
+    { k: "challenges", t: "אתגרים וחסמים" },
+    { k: "marketing", t: "שיווק וערוצים" },
+    { k: "tech", t: "טכנולוגיה" },
+    { k: "ops", t: "תפעול ומודל הפעלה" },
+    { k: "metrics", t: "מדדים ומדידה" }
+  ];
+  var PROPOSABLE = ["duration", "trigger", "scope", "people"];
+  var raw = document.getElementById("data").textContent;
+  var base = norm(JSON.parse(raw));
+  var BASE_JSON = JSON.stringify(base);
+  var state = clone(base);
+  var KEY = "roadmap-board:" + (base.venture || "");
+  var DKEY = KEY + ":draft", OKEY = KEY + ":ours";
+  var editing = false, toastTimer = null, notice = "", needOurs = false;
+  var ours = readOurs();
+
+  document.documentElement.lang = "he"; document.documentElement.dir = "rtl";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  function norm(d) {
+    d.stages = (d.stages || []).filter(Boolean).slice(0, 5);
+    d.stages.forEach(function (s, i) {
+      s.id = s.id || "st" + (i + 1);
+      var c = s.cells = s.cells || {};
+      ROWS.forEach(function (r) { c[r.k] = typeof c[r.k] === "string" ? c[r.k].replace(/^\s*הצעה:\s*/, "") : ""; });
+      s.proposals = (Array.isArray(s.proposals) ? s.proposals : []).filter(function (k) { return PROPOSABLE.indexOf(k) !== -1; });
+      s.notes = typeof s.notes === "string" ? s.notes : "";
+    });
+    return d;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function dirty() { return JSON.stringify(state) !== BASE_JSON; }
+  function baseStage(id) { for (var i = 0; i < base.stages.length; i++) if (base.stages[i].id === id) return base.stages[i]; return null; }
+  function stageIdx(id) { for (var i = 0; i < state.stages.length; i++) if (state.stages[i].id === id) return i; return -1; }
+  function isProp(s, k) { return s.proposals.indexOf(k) !== -1; }
+  function changedCell(s, k) { var b = baseStage(s.id); return !!b && (b.cells[k] || "").trim() !== (s.cells[k] || "").trim(); }
+  function approvedNow(s, k) { var b = baseStage(s.id); return !!b && b.proposals.indexOf(k) !== -1 && !isProp(s, k); }
+  function title(d) { return "מפת הדרכים" + (d.venture ? ": " + d.venture : ""); }
+  function now() { var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+
+  // טיוטה בדפדפן — העריכה של תת-הקבוצה, והשלבים שלה. אין שמירה לכולם.
+  function readOurs() { try { var o = JSON.parse(localStorage.getItem(OKEY) || "[]"); return Array.isArray(o) ? o : []; } catch (e) { return []; } }
+  function writeOurs() { try { localStorage.setItem(OKEY, JSON.stringify(ours)); } catch (e) {} }
+  function writeDraft() { try { if (dirty()) localStorage.setItem(DKEY, JSON.stringify({ base: hash(BASE_JSON), data: state })); else localStorage.removeItem(DKEY); } catch (e) {} }
+  function clearDraft() { try { localStorage.removeItem(DKEY); } catch (e) {} }
+  var pendingDraft = null;
+  (function () {
+    var dr = null; try { dr = JSON.parse(localStorage.getItem(DKEY) || "null"); } catch (e) {}
+    if (!dr || !dr.data) return;
+    var nd = norm(dr.data);
+    if (JSON.stringify(nd) === BASE_JSON) { clearDraft(); return; }
+    if (dr.base === hash(BASE_JSON)) { state = nd; notice = "המשכתם מאיפה שעצרתם."; }
+    else pendingDraft = nd;
+  })();
+  ours = ours.filter(function (id) { return stageIdx(id) !== -1; });
+
+  var app = document.getElementById("app");
+  function render() {
+    var keepY = window.scrollY;
+    app.textContent = "";
+    var w = el("div", "wrap" + (editing ? " editing" : ""));
+    if (state.example) w.append(el("div", "example", "דוגמה — מיזם לדוגמה, לא מיזם אמיתי. המוח מחליף את כל הנתונים."));
+    var eb = el("div", "eyebrow");
+    eb.append(el("span", "crumb", "יום 7 · Roadmap · תיקוף מלא"), el("span", "draft", state.status || "טיוטה לתיקוף"));
+    w.append(eb, el("h1", null, title(state)));
+    w.append(el("p", "sub", (state.org ? state.org + " · " : "") + state.stages.length + " שלבים · 13 שורות בכל שלב"));
+
+    var how = el("div", "box how"); how.append(el("h3", null, "איך מתקפים בתת-קבוצה"));
+    var ul = el("ul");
+    [["מסמנים למעלה את ", ["השלבים שלנו"], " — השלב או השלבים שהמנטור/ית הקצה לכם. שאר השלבים נשארים סגורים, להקשר."],
+     [["עריכה"], " — משנים כל שורה ישירות. שורה ששונתה מסומנת \"שונה\", והטיוטה המקורית מופיעה מתחתיה."],
+     ["שורה מסומנת ", ["הצעה"], " — המוח השלים אותה. מאשרים (", ["מאשרים"], ") או מתקנים. אף הצעה לא נשארת בלי החלטה."],
+     ["בכל שלב שואלים: \"מה מתוך זה נכון, ומה צריך לתקן?\" ו\"האם בעל העניין הזה באמת היה מקבל את זה?\". טיפים שאומצו — בהערות של השלב."],
+     ["בסוף: ", ["העתקת סיכום"], ", ושולחים את הטקסט למנטור הטכנולוגי. הוא מאחד את כל תתי-הקבוצות למפת הדרכים. העריכה כאן נשמרת רק במחשב הזה."]].forEach(function (parts) {
+      var li = el("li"); parts.forEach(function (p) { li.append(typeof p === "string" ? p : el("b", null, p[0])); }); ul.append(li);
+    });
+    how.append(ul); w.append(how);
+
+    w.append(bar());
+    state.stages.forEach(function (s, i) { w.append(stage(s, i)); });
+    if (!state.stages.length) w.append(el("p", "empty", "אין שלבים בנתונים."));
+
+    var det = el("details", "out"); det.id = "out";
+    det.append(el("summary", null, "הטקסט של העתקת הסיכום"), el("pre", null, summary(ours.length ? ours : null)));
+    var all = el("button", "btn allcopy", "העתקת הכול — כל השלבים"); all.type = "button";
+    all.addEventListener("click", function () { copyText(summary(state.stages.map(function (s) { return s.id; })), "הועתק — כל השלבים."); });
+    det.append(all);
+    w.append(det);
+    app.append(w);
+    document.title = title(state);
+    window.scrollTo(0, keepY);
+  }
+
+  function bar() {
+    var b = el("div", "bar" + (needOurs ? " need" : "")); b.id = "bar";
+    var r1 = el("div", "row1");
+    var o = el("div", "ours"); o.append(el("span", "lbl", "השלבים שלנו:"));
+    state.stages.forEach(function (s, i) {
+      var on = ours.indexOf(s.id) !== -1;
+      var t = el("button", "tog", (i + 1) + " · " + (s.cells.name || "[שלב]")); t.type = "button"; t.setAttribute("aria-pressed", on ? "true" : "false");
+      t.addEventListener("click", function () { var j = ours.indexOf(s.id); if (j === -1) ours.push(s.id); else ours.splice(j, 1); ours.sort(function (a, c) { return stageIdx(a) - stageIdx(c); }); needOurs = false; writeOurs(); render(); });
+      o.append(t);
+    });
+    var bt = el("div", "btns");
+    var ebtn = el("button", "btn" + (editing ? " on" : ""), editing ? "סיום עריכה" : "עריכה"); ebtn.type = "button"; ebtn.setAttribute("aria-pressed", editing ? "true" : "false");
+    ebtn.addEventListener("click", function () { editing = !editing; render(); });
+    var fin = el("button", "btn fin", "העתקת סיכום"); fin.type = "button"; fin.title = "מעתיק את השלבים שלכם, עם מה ששיניתם, לשליחה למנטור הטכנולוגי";
+    fin.addEventListener("click", finishCopy);
+    bt.append(ebtn, fin);
+    r1.append(o, bt);
+    var meta = el("div", "meta");
+    meta.append(el("span", null, "עדכון אחרון של הטיוטה: " + (state.updated || "—") + "."));
+    var st = el("span", "state", notice || (dirty() ? "יש שינויים — נשמרים במחשב הזה בלבד." : "")); st.id = "stateMsg"; meta.append(st);
+    if (dirty()) {
+      var undo = el("button", "linkbtn", "ביטול השינויים"); undo.type = "button";
+      undo.addEventListener("click", function () { var keep = state; state = clone(base); clearDraft(); editing = false; render(); toast("השינויים בוטלו.", "החזרה", function () { state = keep; writeDraft(); render(); }); });
+      meta.append(undo);
+    }
+    b.append(r1, meta);
+    return b;
+  }
+  function refreshMeta() {
+    var st = document.getElementById("stateMsg"); if (st) st.textContent = notice || (dirty() ? "יש שינויים — נשמרים במחשב הזה בלבד." : "");
+    var pre = document.querySelector("#out pre"); if (pre) pre.textContent = summary(ours.length ? ours : null);
+  }
+  function changed() { writeDraft(); notice = ""; refreshMeta(); }
+
+  function edText(tag, cls, obj, key, ph, after) {
+    var e = el(tag, "ed " + (cls || ""), obj[key] || "");
+    e.dataset.ph = ph;
+    if (editing) {
+      try { e.contentEditable = "plaintext-only"; } catch (x) { e.contentEditable = "true"; }
+      if (e.contentEditable !== "plaintext-only") e.contentEditable = "true";
+      e.spellcheck = true;
+      e.addEventListener("input", function () { obj[key] = e.innerText.replace(/ /g, " ").replace(/\n{3,}/g, "\n\n").trim(); changed(); if (after) after(); });
+      e.addEventListener("paste", function (ev) { var t = ((ev.clipboardData || window.clipboardData).getData("text") || ""); ev.preventDefault(); document.execCommand("insertText", false, t); });
+    }
+    return e;
+  }
+
+  function flags(s) {
+    var f = el("span", "flags");
+    if (ours.indexOf(s.id) !== -1) f.append(el("span", "badge ours", "שלנו"));
+    if (s.proposals.length) f.append(el("span", "badge prop", s.proposals.length + " הצעות לאישור"));
+    var ch = ROWS.filter(function (r) { return changedCell(s, r.k); }).length;
+    if (ch) f.append(el("span", "badge chg", ch + " שונו"));
+    if (!s.cells.name.trim() || !s.cells.goal.trim()) f.append(el("span", "badge miss", "⚠ חסר שם או מטרה"));
+    return f;
+  }
+
+  function stage(s, i) {
+    var mine = ours.indexOf(s.id) !== -1;
+    var d = el("details", "stage" + (mine || !ours.length ? "" : " other")); d.id = "stage-" + s.id;
+    d.open = mine || !ours.length;
+    var sm = el("summary");
+    var sn = el("span", "sn"); sn.append(el("span", "n", "שלב " + (i + 1) + " —"), s.cells.name || "[שם השלב]");
+    sm.append(sn, el("span", "sg", s.cells.goal || ""), flags(s));
+    d.append(sm);
+    var body = el("div", "body");
+    body.append(el("div", "part", "השלד — שם ומטרה מהלוח; מה שמסומן \"הצעה\" — המוח השלים"));
+    body.append(rows(s, ROWS.filter(function (r) { return r.sk; })));
+    body.append(el("div", "part", "השורות הנגזרות — המוח ניסח, אתם שופטים"));
+    body.append(rows(s, ROWS.filter(function (r) { return !r.sk; })));
+    var n = el("div", "notes"); n.append(el("div", "k", "הערות שלנו וטיפים שאומצו"));
+    if (editing) n.append(edText("div", "v", s, "notes", "טיפ שאומץ ומה שינה, סתירה עם שלב אחר, שאלה פתוחה"));
+    else n.append(el("div", "v" + (s.notes ? "" : " empty"), s.notes || "—"));
+    body.append(n);
+    d.append(body);
+    return d;
+  }
+
+  function rows(s, list) {
+    var box = el("div", "rows");
+    list.forEach(function (r) {
+      var n = ROWS.indexOf(r) + 1, prop = isProp(s, r.k), chg = changedCell(s, r.k);
+      var row = el("div", "r" + (prop ? " isprop" : "") + (chg ? " ischg" : ""));
+      var k = el("div", "k"); k.append(el("span", "num", n + "."), r.t);
+      var tags = el("div", "tags");
+      if (prop) tags.append(el("span", "badge prop", "הצעה"));
+      else if (approvedNow(s, r.k) && !chg) tags.append(el("span", "badge chg", "הצעה שאושרה"));
+      if (chg) tags.append(el("span", "badge chg", "שונה"));
+      if (tags.childNodes.length) k.append(tags);
+      var v = el("div", "vcell");
+      if (editing) v.append(edText("div", "v", s.cells, r.k, "[" + r.t + "]", function () {
+        if (isProp(s, r.k)) { s.proposals.splice(s.proposals.indexOf(r.k), 1); row.classList.remove("isprop"); }
+        row.classList.toggle("ischg", changedCell(s, r.k));
+      }));
+      else v.append(el("div", "v" + (s.cells[r.k] ? "" : " empty"), s.cells[r.k] || "— ריק"));
+      if (chg) { var b = baseStage(s.id), was = el("div", "was"); was.append(el("b", null, "בטיוטה: "), (b.cells[r.k] || "ריק")); v.append(was); }
+      if (prop) {
+        var ap = el("button", "approve", "מאשרים"); ap.type = "button";
+        ap.addEventListener("click", function () { s.proposals.splice(s.proposals.indexOf(r.k), 1); changed(); render(); });
+        v.append(ap);
+      }
+      row.append(k, v); box.append(row);
+    });
+    return box;
+  }
+
+  function summary(ids) {
+    var L = [];
+    var list = (ids || []).map(function (id) { return state.stages[stageIdx(id)]; }).filter(Boolean);
+    L.push("## סיכום תיקוף — " + (state.venture || "") + " · " + now());
+    if (!list.length) { L.push("לא סומנו שלבים. מסמנים למעלה את \"השלבים שלנו\"."); return L.join("\n"); }
+    L.push("**השלבים שתיקפנו:** " + list.map(function (s) { return (stageIdx(s.id) + 1) + " · " + (s.cells.name || ""); }).join(" · ") + " · **טיוטה מ:** " + (state.updated || "—"));
+    list.forEach(function (s) {
+      var i = stageIdx(s.id), b = baseStage(s.id) || s;
+      L.push("", "### שלב " + (i + 1) + " — " + (s.cells.name || ""), "", "| # | שורה | אחרי התיקוף | מצב |", "|---|---|---|---|");
+      ROWS.forEach(function (r, j) {
+        var st = isProp(s, r.k) ? "הצעה — לא אושרה" : changedCell(s, r.k) ? "שונה" : approvedNow(s, r.k) ? "הצעה — אושרה" : "בלי שינוי";
+        L.push("| " + (j + 1) + " | " + r.t + " | " + c(s.cells[r.k] || "—") + " | " + st + " |");
+      });
+      var ch = ROWS.filter(function (r) { return changedCell(s, r.k); });
+      L.push("", "**מה שינינו (" + ch.length + "):**" + (ch.length ? "" : " —"));
+      ch.forEach(function (r) { L.push("- " + r.t + ": " + one(b.cells[r.k] || "ריק") + " ← " + one(s.cells[r.k] || "ריק")); });
+      var ok = PROPOSABLE.filter(function (k) { return approvedNow(s, k); }).map(rowName);
+      var left = s.proposals.map(rowName);
+      L.push("**הצעות שאושרו:** " + (ok.join(" · ") || "—"));
+      L.push("**הצעות שלא אושרו:** " + (left.join(" · ") || "—"));
+      L.push("**הערות וטיפים שאומצו:** " + (one(s.notes) || "—"));
+    });
+    return L.join("\n");
+  }
+  function rowName(k) { for (var i = 0; i < ROWS.length; i++) if (ROWS[i].k === k) return ROWS[i].t; return k; }
+  function c(s) { return one(s).replace(/\|/g, "\\|"); }
+  function one(s) { return String(s || "").replace(/\s*\n+\s*/g, " / ").trim(); }
+
+  function finishCopy() {
+    if (!ours.length) { needOurs = true; render(); var bb = document.getElementById("bar"); if (bb) bb.scrollIntoView({ block: "start" }); toast("קודם מסמנים את \"השלבים שלנו\" — רק הם נכנסים להעתקה."); return; }
+    var left = ours.map(function (id) { return state.stages[stageIdx(id)]; }).filter(function (s) { return s && s.proposals.length; });
+    var txt = summary(ours);
+    copyText(txt, left.length ? "הועתק. שימו לב: נשארו הצעות שלא אושרו — הן מסומנות בטקסט." : "הועתק — שולחים למנטור הטכנולוגי.");
+  }
+  function copyText(txt, msg) {
+    function fallback() { var d = document.getElementById("out"); d.open = true; var pre = d.querySelector("pre"); pre.textContent = txt; var rg = document.createRange(); rg.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); d.scrollIntoView({ block: "center" }); toast("הטקסט מסומן למטה — Ctrl/⌘+C להעתקה."); }
+    try { navigator.clipboard.writeText(txt).then(function () { toast(msg); }, fallback); } catch (e) { fallback(); }
+  }
+
+  function toast(msg, action, fn) {
+    var t = document.getElementById("toast");
+    if (!t) { t = el("div", "toast"); t.id = "toast"; t.setAttribute("role", "status"); t.append(el("span"), el("button")); document.body.append(t); }
+    t.firstChild.textContent = msg;
+    var b = t.lastChild; b.type = "button"; b.hidden = !action; b.textContent = action || "";
+    b.onclick = function () { t.hidden = true; if (fn) fn(); };
+    t.hidden = false; clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, action ? 9000 : 6000);
+  }
+
+  render();
+  if (pendingDraft) {
+    toast("יש לכם שינויים מגרסה קודמת של הדף.", "שחזור השינויים שלי", function () { state = pendingDraft; pendingDraft = null; editing = true; writeDraft(); render(); });
+  }
+})();
+</script>
+</body>
+</html>
