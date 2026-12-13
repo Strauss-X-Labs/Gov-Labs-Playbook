@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלות אתגור · מרחב האתגר: [שם המיזם]</title>
+<!--
+  תבנית דף שאלות האתגור — יום 1 · Unboxing · אבן 6, שלב 3 (תהליך 2). העיצוב זהה לדף של אביבית (2026-12-13); ה-<style> והמבנה נשארים כמו שהם.
+  נשמר במיזם כ-01-ימים/01-Unboxing/תוצרים/מרחב-האתגר-שאלות-אתגור.html. דף לקריאה, בלי עריכה ובלי סקריפטים.
+  הסוכן (פריזמת האתגר) מחליף כל [מציין מקום] בתוכן מהתמלול, ומסיר את הערות ה-HTML בדף הסופי.
+  def — מרחב האתגר כפי שהצוות הגדיר: המשפט במרכאות, במילים של הצוות, ו-3–5 טענות מרכזיות מהשיח.
+  qs — כרטיס article.q לכל טענה שנבחנת, לפי הסדר שבו עלו. בדוגמה של אביבית: 8. אין מספר קבוע; לא ממלאים מכסה.
+    claim: מספר · "הטענה שנבחנת" (או "מה חסר בהגדרה", לנושא שלא עלה, למשל עלות אי-הפעולה) · הטענה בקצרה, בניסוח הצוות.
+    ask: "שאלת האתגור" — שאלה אחת · "מה זה פותח:" — משפט אחד או שניים: מה עשוי להשתנות אם התשובה לא כמו שהצוות מניח.
+  עלות אי-הפעולה לא עלתה בשיח → הכרטיס האחרון: "מה חסר בהגדרה" · "עלות אי-הפעולה לא נדונה".
+  פרסום: Claude Artifact, ובכל עדכון לאותו קישור. הקישור — גם בראש מרחב-האתגר.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ECEBE7;--paper:#FFFFFF;--ink:#1C2024;--ink2:#2B3036;--muted:#60666D;--line:#DBD8D0;--accent:#F2C230;--claim:#FFF1A8;--purple:#7030A0;
+  --font:"IBM Plex Sans Hebrew",-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181B;--paper:#1F2327;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;--claim:#4A4115;--purple:#C9A0F0}}
+:root[data-theme="dark"]{--bg:#15181B;--paper:#1F2327;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;--claim:#4A4115;--purple:#C9A0F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;direction:rtl}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px) 64px}
+.kicker{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:8px}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.15;margin-bottom:22px}
+.def{background:var(--paper);border-inline-start:6px solid var(--accent);border-radius:8px;padding:22px 26px}
+.def .lbl{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.def p{font-size:clamp(20px,2.2vw,28px);font-weight:600;line-height:1.35}
+.def ul{margin-top:14px;padding-inline-start:20px;font-size:17px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.note{margin:18px 0 30px;font-size:15px;color:var(--muted)}
+.qs{display:flex;flex-direction:column;gap:18px}
+.q{display:grid;grid-template-columns:minmax(220px,1fr) 2.2fr;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.claim{background:var(--claim);padding:20px 22px}
+.claim .n{font-size:40px;font-weight:700;opacity:.35;line-height:1}
+.claim .lbl,.ask .lbl{font-size:13px;font-weight:600;color:var(--muted);margin:6px 0}
+.claim p{font-size:18px;font-weight:600;line-height:1.35}
+.ask{padding:20px 24px}
+.ask p{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.4}
+.ask .why{margin-top:12px;font-size:15px;color:var(--ink2)}
+.ask .why b{color:var(--purple);font-weight:600}
+.foot{margin-top:30px;background:#1C2024;color:#fff;border-radius:10px;padding:18px 22px;font-size:17px}
+.foot b{color:var(--accent)}
+@media (max-width:760px){.q{grid-template-columns:1fr}}
+@media print{body{background:#fff}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Gov-Labs מחזור [NN] · [שם המיזם] · יום 1 · פריזמת האתגר</div>
+  <h1>שאלות שמאתגרות את מרחב האתגר</h1>
+
+  <section class="def">
+    <div class="lbl">מרחב האתגר כפי שהצוות הגדיר</div>
+    <p>"[ניסוח האתגר של הצוות, במשפט אחד, במילים שלהם]"</p>
+    <ul>
+      <!-- 3–5 טענות מרכזיות מהשיח, כל אחת בשורה -->
+      <li>[טענה מרכזית 1]</li>
+      <li>[טענה מרכזית 2]</li>
+      <li>[טענה מרכזית 3]</li>
+    </ul>
+  </section>
+  <p class="note">השאלות הן של סוכן פריזמת האתגר. הן הצעות לבחינה, לא עמדת הצוות ולא עובדות.</p>
+
+  <section class="qs">
+    <!-- כרטיס לכל טענה שנבחנת. מעתיקים את ה-article כמו שהוא, וממספרים ברצף. -->
+    <article class="q">
+      <div class="claim"><div class="n">1</div><div class="lbl">הטענה שנבחנת</div><p>[הטענה בקצרה, בניסוח הצוות]</p></div>
+      <div class="ask"><div class="lbl">שאלת האתגור</div>
+        <p>[שאלת האתגור — שאלה אחת]</p>
+        <div class="why"><b>מה זה פותח:</b> [מה עשוי להשתנות אם התשובה לא כמו שהצוות מניח]</div></div>
+    </article>
+    <article class="q">
+      <div class="claim"><div class="n">2</div><div class="lbl">הטענה שנבחנת</div><p>[הטענה בקצרה]</p></div>
+      <div class="ask"><div class="lbl">שאלת האתגור</div>
+        <p>[שאלת האתגור]</p>
+        <div class="why"><b>מה זה פותח:</b> [מה זה פותח]</div></div>
+    </article>
+    <!-- נושא שלא עלה בשיח — "מה חסר בהגדרה". עלות אי-הפעולה, אם לא נדונה: -->
+    <article class="q">
+      <div class="claim"><div class="n">[N]</div><div class="lbl">מה חסר בהגדרה</div><p>עלות אי-הפעולה לא נדונה</p></div>
+      <div class="ask"><div class="lbl">שאלת האתגור</div>
+        <p>מה יקרה בעוד שנתיים אם שום דבר לא ישתנה? [מי ייפגע ראשון — לפי מי שהצוות הזכיר]</p>
+        <div class="why"><b>מה זה פותח:</b> [מה ההגדרה עוד לא מכסה]</div></div>
+    </article>
+  </section>
+
+  <div class="foot"><b>חוק ברזל:</b> הצוות רשאי לדחות שאלה של הסוכן, אך ורק עם נימוק מקצועי ענייני.</div>
+</main>
+</body>
+</html>

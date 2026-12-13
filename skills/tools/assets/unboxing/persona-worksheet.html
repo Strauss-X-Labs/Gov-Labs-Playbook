@@ -1,0 +1,518 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>פרסונה א</title>
+<!--
+  תבנית דף העבודה לפרסונה — יום 1 · Unboxing · אבן 8 (תהליך 3). הקוד והעיצוב זהים לדף של אביבית (2026-12-13); לא משנים אותם.
+  שני עותקים לכל מיזם, אחד לכל תת-צוות: 01-ימים/01-Unboxing/תוצרים/דף-עבודה-פרסונה-א.html ו-דף-עבודה-פרסונה-ב.html.
+  הסוכן (פרסונה דיגיטלית) ממלא רק את בלוק הנתונים (id="data"). מה משתנה בין העותקים:
+    id: "persona-a" / "persona-b" · title: "פרסונה א" / "פרסונה ב" · crumb: "יום 1 · Unboxing · אבן 8 · תת-צוות 1" / "· תת-צוות 2"
+    ph של השדה "הזווית": "לדוגמה: מקבל השירות" / "לדוגמה: נותן השירות" · venture: שם המיזם (הכותרת נהיית "פרסונה א: <שם המיזם>")
+  כל השאר כמו כאן: chips, intro, banner, הסעיפים והשדות, footer. כל value ו-text — ריקים: הצוות כותב. updated — ריק; הדף ממלא אותו בשמירה.
+  <title> — כמו הכותרת: "פרסונה א: <שם המיזם>". הדף בונה את עצמו מחדש בשמירה (buildDoc), ולכן ההערה הזו לא נשמרת בגרסה המפורסמת. זה בסדר.
+  פרסום: Claude Artifact, ואז declare_capabilities עם { artifact: {} }. זה מה שמפעיל את "שמירה לכולם"; בלעדיו הדף שומר רק בדפדפן.
+  "העתקת סיכום" נותנת Markdown שהמנטור הטכנולוגי מדביק לסוכן. מה שהודבק, או הגרסה ששמרו, הוא ההחלטה.
+-->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style id="css">
+/* Layout: one working column — eyebrow, title, chips, a sticky save bar, then one section per step of the activity. Light theme only, like the day 5 boards. */
+:root{
+  color-scheme:light;
+  --bg:#F6F7F5; --paper:#FFFFFF; --soft:#F0F3F1; --ink:#1B2422; --muted:#5B6764; --line:#D8DEDC; --line2:#E9EDEB;
+  --accent:#1D5E8C; --accent-soft:#E3EEF6; --ai:#8A4B0F; --ai-soft:#FBEFDF; --ok:#2F6B3F; --ok-soft:#E4F1E6; --flag:#A3271F; --flag-soft:#FBE9E7;
+  --f-display:"Rubik","Assistant",system-ui,sans-serif; --f-body:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.25}
+h1{font-size:1.85rem} h2{font-size:1.15rem}
+p{margin:0}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
+.draft{background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip.ai{background:var(--ai-soft);color:var(--ai)}
+.intro{color:var(--muted);max-width:72ch}
+.banner{background:var(--ai-soft);color:var(--ai);border-radius:8px;padding:10px 14px;font-weight:600;font-size:.95rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.status{font-size:.88rem;color:var(--muted);flex:1 1 220px;min-width:0}
+.status.dirty{color:var(--ai);font-weight:700}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 14px;font-weight:700;font-size:.92rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,textarea:focus-visible,select:focus-visible,.x:focus-visible,.add:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notice{font-size:.88rem;color:var(--flag);flex-basis:100%}
+section.sec{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:12px;min-width:0}
+.shead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.step{font-size:.8rem;font-weight:700;color:var(--accent)}
+.tag{font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--ai-soft);color:var(--ai)}
+.hint{font-size:.9rem;color:var(--muted)}
+.fields{display:grid;gap:12px}
+.fields.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-weight:700;font-size:.95rem}
+.field .fh{font-size:.82rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line2);border-radius:6px;padding:7px 10px;resize:none;overflow:hidden;line-height:1.5;min-height:38px}
+textarea::placeholder{color:#8B9592}
+textarea:hover{border-color:var(--line)}
+.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:16px}
+.x{border:0;background:transparent;color:var(--muted);font-size:1.15rem;line-height:1;padding:8px 6px;border-radius:6px}
+.x:hover{color:var(--flag);background:var(--flag-soft)}
+.add{justify-self:start;border:1px dashed var(--line);background:transparent;color:var(--accent);border-radius:8px;padding:5px 12px;font-weight:700;font-size:.88rem}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border:1px solid var(--line2);border-radius:8px;padding:12px;display:grid;gap:8px;align-content:start;min-width:0;background:var(--paper)}
+.box h3{margin:0;font-size:1rem;font-family:var(--f-display)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{font-size:.82rem;text-align:right;color:var(--muted);background:var(--soft);padding:8px;border-bottom:1px solid var(--line2);font-weight:700;vertical-align:bottom}
+td{padding:6px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td textarea{background:var(--soft);border-color:transparent}
+td textarea:hover,td textarea:focus{background:var(--soft);border-color:var(--line2)}
+select{font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+td.rmc{width:36px}
+.checks{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:18px;height:18px;margin-top:3px;accent-color:var(--ok)}
+.checks .done span{color:var(--ok)}
+.flag{background:var(--flag-soft);color:var(--flag);border-radius:8px;padding:8px 12px;font-size:.9rem}
+details.out{font-size:.9rem}
+details.out pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;direction:rtl}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px);font-size:.92rem}
+.toast button{background:transparent;border:1px solid #fff6;color:#fff;border-radius:6px;padding:3px 10px}
+footer{font-size:.82rem;color:var(--muted)}
+@media (max-width:700px){.fields.c2,.quad{grid-template-columns:1fr} h1{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id="app" dir="rtl" lang="he"></div>
+<script type="application/json" id="data">
+{
+  "id": "persona-a",
+  "title": "פרסונה א",
+  "crumb": "יום 1 · Unboxing · אבן 8 · תת-צוות 1",
+  "chips": [
+    {
+      "text": "תת-צוות"
+    },
+    {
+      "text": "40 דק׳+"
+    },
+    {
+      "text": "פרסונה דיגיטלית",
+      "ai": true
+    }
+  ],
+  "intro": "הסוכן מתשאל, והצוות עונה. מה שהצוות אומר נכתב כאן, והמנטור הטכנולוגי מזין אותו לסוכן.",
+  "banner": "כל שדה בדף הוא השערה, לא עובדה. אל תקבעו שזו הפרסונה. הטילו ספק.",
+  "sections": [
+    {
+      "id": "basic",
+      "type": "fields",
+      "cols": 2,
+      "step": "שלב ב׳ · פתיחה",
+      "title": "מי הפרסונה",
+      "fields": [
+        {
+          "id": "angle",
+          "label": "הזווית",
+          "hint": "",
+          "ph": "לדוגמה: מקבל השירות",
+          "value": ""
+        },
+        {
+          "id": "name",
+          "label": "שם",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        },
+        {
+          "id": "age",
+          "label": "גיל",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        },
+        {
+          "id": "area",
+          "label": "אזור מגורים",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        },
+        {
+          "id": "status",
+          "label": "מצב אישי",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        },
+        {
+          "id": "traits",
+          "label": "איזה אדם או תפקיד אתם רואים מולכם?",
+          "hint": "המאפיינים הבסיסיים",
+          "ph": "",
+          "value": ""
+        },
+        {
+          "id": "more",
+          "label": "מה חשוב לו? תחביבים ומידע נוסף",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "jtbd",
+      "type": "fields",
+      "title": "מה הוא מנסה להשיג באמת?",
+      "fields": [
+        {
+          "id": "goal",
+          "label": "היעד המרכזי (Job To Be Done)",
+          "hint": "",
+          "ph": "",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "empathy",
+      "type": "quad",
+      "step": "שלב ב׳ · ארבע שאלות הליבה",
+      "title": "מפת אמפתיה",
+      "boxes": [
+        {
+          "id": "says",
+          "label": "אומרת",
+          "hint": "ציטוטים, טענות שנשמעות",
+          "items": [
+            {
+              "id": "i1",
+              "text": ""
+            },
+            {
+              "id": "i2",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "thinks",
+          "label": "חושבת",
+          "hint": "חששות כמוסים, שיקולי אמון, מה שלא נאמר בקול",
+          "items": [
+            {
+              "id": "i1",
+              "text": ""
+            },
+            {
+              "id": "i2",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "feels",
+          "label": "מרגישה",
+          "hint": "תסכול, חוסר אונים, עומס, בלבול, פחד מטעויות",
+          "items": [
+            {
+              "id": "i1",
+              "text": ""
+            },
+            {
+              "id": "i2",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "id": "does",
+          "label": "עושה בפועל",
+          "hint": "התנהגויות עוקפות, נטישת טפסים, הגעה פיזית",
+          "items": [
+            {
+              "id": "i1",
+              "text": ""
+            },
+            {
+              "id": "i2",
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pains",
+      "type": "list",
+      "title": "נקודות כאב מרכזיות",
+      "items": [
+        {
+          "id": "i1",
+          "text": ""
+        },
+        {
+          "id": "i2",
+          "text": ""
+        },
+        {
+          "id": "i3",
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "venture": "",
+  "updated": "",
+  "footer": "דף עבודה לפעילות ביום 1. השאלות וההנחיות לקוחות מתהליכי הפלייבוק. \"שמירה לכולם\" שומרת לכל מי שהקישור אצלו. \"העתקת סיכום\" נותנת טקסט שהמנטור הטכנולוגי מזין לסוכן."
+}
+</script>
+<script id="app-js">
+(function () {
+  "use strict";
+  var SRC = (document.currentScript && document.currentScript.textContent) || "";
+  var cssEl = document.getElementById("css");
+  var CSS = cssEl ? cssEl.textContent : "";
+  var FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">';
+  var RESET = ":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
+  var base = JSON.parse(document.getElementById("data").textContent);
+  var BASE_JSON = JSON.stringify(base);
+  var state = clone(base);
+  var DKEY = "day1-board-draft:" + (base.id || "") + ":" + (base.venture || "");
+  var art = null, canSave = null, saving = false, toastTimer = null, notice = "";
+  document.documentElement.lang = "he"; document.documentElement.dir = "rtl";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function dirty() { return JSON.stringify(state) !== BASE_JSON; }
+  function today() { var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear(); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function title(d) { return d.title + (d.venture ? ": " + d.venture : ""); }
+  function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  function readDraft() { try { return JSON.parse(localStorage.getItem(DKEY) || "null"); } catch (e) { return null; } }
+  function writeDraft() { try { if (dirty()) localStorage.setItem(DKEY, JSON.stringify({ base: hash(BASE_JSON), data: state })); else localStorage.removeItem(DKEY); } catch (e) {} }
+  function clearDraft() { try { localStorage.removeItem(DKEY); } catch (e) {} }
+  var pendingDraft = null;
+  (function () {
+    var dr = readDraft(); if (!dr || !dr.data) return;
+    if (JSON.stringify(dr.data) === BASE_JSON) { clearDraft(); return; }
+    if (dr.base === hash(BASE_JSON)) { state = dr.data; notice = "המשכתם מאיפה שעצרתם. יש שינויים שעוד לא נשמרו לכולם."; }
+    else pendingDraft = dr.data;
+  })();
+
+  function buildDoc(d) {
+    var json = JSON.stringify(d, null, 2).replace(/</g, "\\u003c");
+    var end = "</" + "script>";
+    return "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><style>" + RESET + "</style></head><body>\n" +
+      "<title>" + esc(title(d)) + "</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + FONTS + "\n" +
+      "<style id=\"css\">" + CSS + "</style>\n<div id=\"app\" dir=\"rtl\" lang=\"he\"></div>\n" +
+      "<script type=\"application/json\" id=\"data\">\n" + json + "\n" + end + "\n<script id=\"app-js\">" + SRC + end + "\n</body></html>";
+  }
+
+  function grow(t) { t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+  function onEdit() { writeDraft(); updateBar(); }
+  function ta(obj, key, ph, label) {
+    var t = el("textarea"); t.rows = 1; t.value = obj[key] || ""; if (ph) t.placeholder = ph; if (label) t.setAttribute("aria-label", label);
+    t.addEventListener("input", function () { obj[key] = t.value; grow(t); onEdit(); });
+    return t;
+  }
+  function rerender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function removeWithUndo(arr, item, what) {
+    var idx = arr.indexOf(item); if (idx < 0) return;
+    arr.splice(idx, 1); onEdit(); rerender();
+    toast(what + " הוסר", "ביטול", function () { arr.splice(idx, 0, item); onEdit(); rerender(); });
+  }
+  function xbtn(label, fn) { var b = el("button", "x", "×"); b.type = "button"; b.setAttribute("aria-label", label); b.addEventListener("click", fn); return b; }
+  function addbtn(label, fn) { var b = el("button", "add", label); b.type = "button"; b.addEventListener("click", fn); return b; }
+
+  function listEl(items, ph, addLabel, secTitle) {
+    var w = el("div"); w.style.display = "grid"; w.style.gap = "8px";
+    var ul = el("ul", "list");
+    items.forEach(function (it) {
+      var li = el("li", "li"); li.append(el("span", "dot"), ta(it, "text", ph, secTitle), xbtn("הסרת שורה", function () { removeWithUndo(items, it, "הפריט"); }));
+      ul.append(li);
+    });
+    w.append(ul, addbtn(addLabel || "+ הוספה", function () { items.push({ id: uid(), text: "" }); onEdit(); rerender(); var all = ul.parentNode && document.querySelectorAll("[data-sec]"); focusLast(w); }));
+    w.dataset.list = "1";
+    return w;
+  }
+  function focusLast(w) { setTimeout(function () { var id = w.closest("section") && w.closest("section").id; var sec = id ? document.getElementById(id) : null; if (!sec) return; var tas = sec.querySelectorAll("textarea"); if (tas.length) tas[tas.length - 1].focus(); }, 0); }
+
+  function secFields(s) {
+    var g = el("div", "fields" + (s.cols === 2 ? " c2" : ""));
+    s.fields.forEach(function (f) {
+      var w = el("div", "field"); var id = "f-" + state.id + "-" + s.id + "-" + f.id;
+      var lb = el("label", null, f.label); lb.htmlFor = id; w.append(lb);
+      if (f.hint) w.append(el("span", "fh", f.hint));
+      var t = ta(f, "value", f.ph || ""); t.id = id; w.append(t); g.append(w);
+    });
+    return g;
+  }
+  function secTable(s) {
+    var w = el("div"); w.style.display = "grid"; w.style.gap = "8px";
+    var tw = el("div", "tblwrap"), t = el("table"), th = el("thead"), hr = el("tr");
+    s.columns.forEach(function (c) { var h = el("th", null, c.label); h.scope = "col"; if (c.w) h.style.width = c.w; hr.append(h); });
+    hr.append(el("th")); th.append(hr); t.append(th);
+    var tb = el("tbody");
+    s.rows.forEach(function (r, ri) {
+      r.c = r.c || {};
+      var tr = el("tr");
+      s.columns.forEach(function (c) {
+        var td = el("td");
+        if (c.options) {
+          var sel = el("select"); sel.setAttribute("aria-label", c.label + " · שורה " + (ri + 1));
+          c.options.forEach(function (o) { var op = el("option", null, o); op.value = o; if (o === (r.c[c.id] || c.options[0])) op.selected = true; sel.append(op); });
+          sel.addEventListener("change", function () { r.c[c.id] = sel.value; onEdit(); });
+          td.append(sel);
+        } else td.append(ta(r.c, c.id, c.ph || "", c.label + " · שורה " + (ri + 1)));
+        tr.append(td);
+      });
+      var rm = el("td", "rmc"); rm.append(xbtn("הסרת שורה " + (ri + 1), function () { removeWithUndo(s.rows, r, "השורה"); })); tr.append(rm);
+      tb.append(tr);
+    });
+    t.append(tb); tw.append(t); w.append(tw);
+    w.append(addbtn(s.add || "+ הוספת שורה", function () { var c = {}; s.columns.forEach(function (col) { if (col.options) c[col.id] = col.options[0]; }); s.rows.push({ id: uid(), c: c }); onEdit(); rerender(); }));
+    return w;
+  }
+  function secQuad(s) {
+    var g = el("div", "quad");
+    s.boxes.forEach(function (b) {
+      var bx = el("div", "box"); bx.append(el("h3", null, b.label)); if (b.hint) bx.append(el("p", "hint", b.hint));
+      bx.append(listEl(b.items, b.ph || "", "+ הוספה", b.label)); g.append(bx);
+    });
+    return g;
+  }
+  function secChecks(s) {
+    var ul = el("ul", "checks");
+    s.items.forEach(function (it, i) {
+      var li = el("li", it.done ? "done" : ""), lb = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!it.done; cb.id = "c-" + state.id + "-" + s.id + "-" + i;
+      cb.addEventListener("change", function () { it.done = cb.checked; li.className = it.done ? "done" : ""; onEdit(); });
+      lb.append(cb, el("span", null, it.text)); li.append(lb); ul.append(li);
+    });
+    return ul;
+  }
+
+  var app = document.getElementById("app");
+  var barStatus, barSave, barRevert, barNotice;
+  function render() {
+    app.textContent = "";
+    var w = el("div", "wrap");
+    var eb = el("div", "eyebrow"); eb.append(el("span", null, state.crumb), el("span", "draft", "דף עבודה של הצוות. הצוות מחליט")); w.append(eb);
+    w.append(el("h1", null, title(state)));
+    var ch = el("div", "chips"); (state.chips || []).forEach(function (c) { ch.append(el("span", "chip" + (c.ai ? " ai" : ""), c.text)); }); w.append(ch);
+    if (state.intro) w.append(el("p", "intro", state.intro));
+    if (state.banner) w.append(el("div", "banner", state.banner));
+
+    var bar = el("div", "bar");
+    barStatus = el("span", "status"); barSave = el("button", "btn primary", "שמירה לכולם"); barSave.type = "button"; barSave.addEventListener("click", save);
+    var cp = el("button", "btn", "העתקת סיכום"); cp.type = "button"; cp.addEventListener("click", copySummary);
+    barRevert = el("button", "btn", "ביטול השינויים"); barRevert.type = "button";
+    barRevert.addEventListener("click", function () { var prev = state; state = clone(base); clearDraft(); rerender(); toast("השינויים בוטלו", "החזרה", function () { state = prev; writeDraft(); rerender(); }); });
+    barNotice = el("span", "notice");
+    bar.append(barStatus, barSave, cp, barRevert, barNotice); w.append(bar);
+
+    state.sections.forEach(function (s) {
+      var sec = el("section", "sec"); sec.id = "s-" + s.id;
+      var sh = el("div", "shead"); if (s.step) sh.append(el("span", "step", s.step)); sh.append(el("h2", null, s.title)); if (s.tag) sh.append(el("span", "tag", s.tag)); sec.append(sh);
+      if (s.hint) sec.append(el("p", "hint", s.hint));
+      if (s.type === "fields") sec.append(secFields(s));
+      else if (s.type === "list") sec.append(listEl(s.items, s.ph || "", s.add, s.title));
+      else if (s.type === "table") sec.append(secTable(s));
+      else if (s.type === "quad") sec.append(secQuad(s));
+      else if (s.type === "checks") sec.append(secChecks(s));
+      if (s.flag) sec.append(el("p", "flag", s.flag));
+      w.append(sec);
+    });
+    var out = el("details", "out"); out.id = "out"; out.append(el("summary", null, "הסיכום כטקסט"), el("pre")); w.append(out);
+    if (state.footer) w.append(el("footer", null, state.footer));
+    app.append(w);
+    requestAnimationFrame(function () { app.querySelectorAll("textarea").forEach(grow); });
+    updateBar();
+  }
+  function updateBar() {
+    if (!barStatus) return;
+    var d = dirty();
+    barStatus.className = "status" + (d ? " dirty" : "");
+    barStatus.textContent = d ? "יש שינויים שעוד לא נשמרו לכולם" : (state.updated ? "נשמר לכולם · " + state.updated : "עוד לא נשמר. כותבים ישר בתיבות");
+    barSave.disabled = !d || saving || canSave === false;
+    barSave.textContent = saving ? "שומר…" : "שמירה לכולם";
+    barRevert.disabled = !d;
+    barNotice.textContent = notice || (canSave === false ? "השמירה לכולם לא זמינה כאן. השינויים נשמרים בדפדפן הזה. \"העתקת סיכום\" ושולחים למנטור הטכנולוגי." : "");
+  }
+
+  function summary() {
+    var L = ["## " + title(state) + " · " + (state.crumb || ""), "עדכון אחרון: " + (state.updated || "—") + (dirty() ? " (עם שינויים שלא נשמרו)" : "")];
+    if (state.banner) L.push("", "> " + state.banner);
+    function c(s) { return String(s || "").replace(/\|/g, "\\|").replace(/\n/g, " "); }
+    state.sections.forEach(function (s) {
+      L.push("", "### " + s.title + (s.step ? " (" + s.step + ")" : ""));
+      if (s.type === "fields") s.fields.forEach(function (f) { L.push("- **" + f.label + ":** " + (f.value || "—")); });
+      else if (s.type === "list") { var it = s.items.filter(function (x) { return x.text; }); if (!it.length) L.push("—"); it.forEach(function (x) { L.push("- " + x.text); }); }
+      else if (s.type === "quad") s.boxes.forEach(function (b) { L.push("", "**" + b.label + "**"); var it = b.items.filter(function (x) { return x.text; }); if (!it.length) L.push("—"); it.forEach(function (x) { L.push("- " + x.text); }); });
+      else if (s.type === "checks") s.items.forEach(function (x) { L.push("- [" + (x.done ? "x" : " ") + "] " + x.text); });
+      else if (s.type === "table") {
+        L.push("| " + s.columns.map(function (x) { return c(x.label); }).join(" | ") + " |", "|" + s.columns.map(function () { return "---"; }).join("|") + "|");
+        s.rows.forEach(function (r) { var cells = s.columns.map(function (x) { return c((r.c || {})[x.id]); }); if (cells.join("").trim()) L.push("| " + cells.join(" | ") + " |"); });
+      }
+    });
+    return L.join("\n");
+  }
+  function copySummary() {
+    var txt = summary();
+    function fallback() { var d = document.getElementById("out"); d.open = true; var pre = d.querySelector("pre"); pre.textContent = txt; var rg = document.createRange(); rg.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); d.scrollIntoView({ block: "center" }); toast("הסיכום מסומן למטה. Ctrl/⌘+C להעתקה."); }
+    try { navigator.clipboard.writeText(txt).then(function () { toast("הסיכום הועתק."); }, fallback); } catch (e) { fallback(); }
+  }
+
+  function save() {
+    if (!dirty() || saving || !art) return;
+    saving = true; notice = ""; updateBar();
+    var next = clone(state); next.updated = today(); state.updated = next.updated;
+    try { localStorage.setItem(DKEY, JSON.stringify({ base: hash(BASE_JSON), data: next })); } catch (e) {}
+    var tries = 0;
+    (function go() {
+      art.publish(buildDoc(next)).then(function () { toast("נשמר לכולם. הדף נטען מחדש עם הגרסה החדשה."); }, function (e) {
+        var c = (e && e.code) || "upstream_error";
+        if (c === "upstream_error" && tries++ < 1) { setTimeout(go, 900 + Math.random() * 900); return; }
+        saving = false;
+        if (c === "conflict") { toast("מישהו שמר גרסה אחרת לפני רגע. הדף נטען מחדש, והשינויים שלכם נשמרו בדפדפן."); return; }
+        if (["not_writer", "not_granted", "consent_required", "capability_disabled", "capability_removed", "not_declared"].indexOf(c) !== -1) { canSave = false; notice = ""; }
+        else if (c === "rate_limited") notice = "שומרים מהר מדי. נסו שוב בעוד דקה.";
+        else notice = "השמירה נכשלה. נסו שוב בעוד רגע, או \"העתקת סיכום\".";
+        state.updated = base.updated; updateBar();
+      });
+    })();
+  }
+
+  function toast(msg, action, fn) {
+    var t = document.getElementById("toast");
+    if (!t) { t = el("div", "toast"); t.id = "toast"; t.setAttribute("role", "status"); t.append(el("span"), el("button")); document.body.append(t); }
+    t.firstChild.textContent = msg;
+    var b = t.lastChild; b.type = "button"; b.hidden = !action; b.textContent = action || "";
+    b.onclick = function () { t.hidden = true; if (fn) fn(); };
+    t.hidden = false; clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, action ? 9000 : 6000);
+  }
+
+  render();
+  if (pendingDraft) toast("יש לכם שינויים שלא נשמרו, ובינתיים נשמרה גרסה חדשה.", "שחזור השינויים שלי", function () { state = pendingDraft; pendingDraft = null; rerender(); writeDraft(); });
+
+  function initSave() {
+    var c = window.claude;
+    if (!c || typeof c.use !== "function") { canSave = false; updateBar(); return; }
+    var t = setTimeout(function () { if (canSave === null) { canSave = false; updateBar(); } }, 10000);
+    c.use("artifact").then(function (a) { clearTimeout(t); art = a || null; canSave = !!a; updateBar(); }, function () { clearTimeout(t); canSave = false; updateBar(); });
+  }
+  if (window.claude) initSave(); else if (document.readyState === "complete") setTimeout(initSave, 60); else window.addEventListener("load", function () { setTimeout(initSave, 60); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>לוז מנטור · Unboxing</title>
+<meta name="description" content="יום ה-Unboxing של Gov-Labs 2.0: הלוז, אבן אחרי אבן, ומה עושים בכל אבן המנטור וה-AI.">
+<!--
+  מדריך למנטור ליום 1 — מקור הדף. הדף של אביבית, מובילת היום, 2026-12-13: "יום 1 · Unboxing: הלוז, תפקיד המנטור ומה עושה ה-AI".
+  המקור, כפי שיוצא: חומרי-מקור/מסמכים/אביבית/יום-1-לוז-מנטור-2026-12-13.html. הדוגמאות שהדף מקשר אליהן: חומרי-מקור/מסמכים/אביבית/יום-1-דוגמאות-2026-12-13/.
+  הפלייבוק עודכן לפי הדף (הנחיית אריאל, 2026-12-13). שינויים בדף עצמו: נמחקו שלוש הערות שהשוו לפלייבוק הישן ("בפלייבוק ההרצאה 30 דק׳" ×2, "הצגה באמצע היום לא מופיעה בסקירה");
+  מדריך הראיונות — קובץ לכל פרסונה (מדריך-ראיונות-שטח-<כינוי>.md); ומה מתעדכן מהשאלון המכויל. הזמנים, התפקידים והקישורים לדוגמאות — בלי שינוי.
+  הדף המפורסם (לשיתוף): טרם פורסם. מפרסמים אחרי המיזוג ל-main.
+  עדכון: עורכים את הקובץ הזה, ואז מבקשים מסוכן ה-AI לפרסם את מדריך-למנטור-יום-1.html לקישור המפורסם. פרסום בלי הלינק יוצר דף חדש בכתובת אחרת.
+  אחרי כל עדכון — קומיט ו-PR כמו כל שינוי בפלייבוק.
+-->
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: run-of-show — a numbered rail of blocks; each block splits into "what happens / the mentor / the AI" */
+:root{
+  --bg:#F7F8F6; --surface:#FFFFFF; --fg:#1C232B; --muted:#5B6570; --line:#DCE1DE;
+  --accent:#1D5E8C; --accent-soft:#E3EEF6;
+  --ai:#8A4B0F; --ai-soft:#FBEFDF;
+  --none:#5B6570; --none-soft:#ECEEEC;
+  --flag:#A3271F; --flag-soft:#FBE9E7;
+  --f-display:"Rubik","Assistant",system-ui,sans-serif;
+  --f-body:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171C; --surface:#1A2128; --fg:#E7ECEF; --muted:#9AA6B0; --line:#2C363F;
+  --accent:#7DB6E0; --accent-soft:#1D2E3C; --ai:#F0B46E; --ai-soft:#3A2A17;
+  --none:#9AA6B0; --none-soft:#252D34; --flag:#F08A80; --flag-soft:#3A1F1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171C; --surface:#1A2128; --fg:#E7ECEF; --muted:#9AA6B0; --line:#2C363F;
+  --accent:#7DB6E0; --accent-soft:#1D2E3C; --ai:#F0B46E; --ai-soft:#3A2A17;
+  --none:#9AA6B0; --none-soft:#252D34; --flag:#F08A80; --flag-soft:#3A1F1C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:2rem}
+h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+p{margin:0}
+ul,ol{margin:0;padding-inline-start:1.2em;display:grid;gap:4px}
+code{font-family:var(--f-mono);font-size:.82em;background:var(--none-soft);padding:1px 5px;border-radius:4px;word-break:break-all;direction:rtl;unicode-bidi:plaintext}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:700}
+header{display:grid;gap:10px}
+.lede{color:var(--muted);max-width:70ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.badge.mentor{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.panel h3{font-size:1rem}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.ai{background:var(--ai-soft);color:var(--ai)}
+.chip.none{background:var(--none-soft);color:var(--none)}
+.chip.room{background:var(--accent-soft);color:var(--accent)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* timeline */
+.timeline{display:grid;gap:0}
+.block{display:grid;grid-template-columns:76px 1fr;gap:20px;position:relative;padding-block:18px}
+.block + .block{border-top:1px dashed var(--line)}
+.rail{display:grid;gap:4px;align-content:start;justify-items:center;text-align:center}
+.num{font-family:var(--f-display);font-weight:700;font-size:1.5rem;color:var(--accent);line-height:1}
+.dur{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.dur.unset{font-family:var(--f-body);font-size:.75rem;color:var(--muted);line-height:1.3}
+.body{display:grid;gap:12px;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ref{font-size:.82rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0;font-size:.95rem}
+.col h4{margin:0;font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-family:var(--f-body);font-weight:700}
+.col.m{border-top:3px solid var(--accent)}
+.col.a{border-top:3px solid var(--ai)}
+.col.a.off{border-top-color:var(--line)}
+.quote{border-inline-start:3px solid var(--accent);padding-inline-start:10px;color:var(--fg);font-style:normal}
+.sub{display:grid;gap:10px;margin-top:4px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.step .dur{min-width:52px;padding-top:2px}
+.flags{background:var(--flag-soft);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.flags h4{margin:0;color:var(--flag);font-size:.85rem}
+.flag{display:grid;grid-template-columns:minmax(130px,.8fr) 1fr 1.4fr;gap:10px;font-size:.92rem}
+.flag b{color:var(--flag)}
+.note{font-size:.88rem;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.9rem}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;min-width:0}
+.gate{background:var(--accent-soft);border-radius:10px;padding:16px 20px;display:grid;gap:6px}
+.ws{font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:1px 10px}
+.ws:hover{background:var(--accent-soft)}
+.ws:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slot{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin-top:22px}
+.slot .time{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.slot .slotdur{font-size:.85rem;color:var(--muted)}
+.slotnote{flex-basis:100%;font-size:.85rem;color:var(--ai)}
+.slot.break{background:var(--none-soft)}
+.slot.break .time{color:var(--muted)}
+footer{font-size:.85rem;color:var(--muted);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .cols{grid-template-columns:1fr}
+  .flag{grid-template-columns:1fr;gap:2px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--flag) 20%,transparent)}
+  .flag:last-child{border-bottom:0}
+}
+@media (max-width:520px){
+  .block{grid-template-columns:1fr;gap:10px}
+  .rail{display:flex;gap:12px;justify-items:start;align-items:baseline}
+  h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Gov-Labs 2.0 · מפגש 1 מתוך 8</span>
+  <h1>יום 1 · Unboxing: הלוז, תפקיד המנטור ומה עושה ה-AI</h1>
+  <p class="lede">לוז מסודר של היום, אבן אחרי אבן. לכל אבן מופיע מה קורה בה, מה עושה המנטור, ומה קורה ב-AI: מי מפעיל, איזה סוכן, מה הסוכן מקבל, מה הוא מוציא ולאן התוצר נשמר. כל התוכן לקוח מהפלייבוק. משך שהפלייבוק לא קובע מסומן "לא נקבע".</p>
+  <div class="badges">
+    <span class="badge mentor">למנטורים, לא לצוות</span>
+    <span class="badge">פלייבוק <code>acae7c5</code> · 29.11.2026</span>
+    <span class="badge"><bdi dir="ltr">9:30–16:30</bdi></span>
+    <span class="badge">אין שיעורי בית לפני היום</span>
+    <span class="badge">דפי עבודה לעריכה לבניית הפרסונות</span>
+  </div>
+</header>
+
+<section class="summary" aria-label="סיכום היום">
+  <div class="panel">
+    <h3>מטרות היום</h3>
+    <ol>
+      <li>לגבש את הצוות סביב האתגר</li>
+      <li>להקנות AI Mindset (הרצאה של 20 דק׳)</li>
+      <li>לפתוח את פריזמת האתגר</li>
+      <li>להגדיר שתי פרסונות היפותטיות</li>
+      <li>לחלץ הנחות יסוד ולגזור מהן שאלון ראיונות</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>מה יוצא מהיום</h3>
+    <ul>
+      <li><b>מרחב האתגר</b>: סעיפים 1–3 ו-6</li>
+      <li><b>שני כרטיסי פרסונה</b> ומפות אמפתיה, וכל שדה בהם מסומן כהשערה</li>
+      <li><b>מדריך ראיונות שטח</b>, איתו יוצאים לשטח</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>המנטור ביום הזה</h3>
+    <p>קברניט. <b>המנטור לא פרויקטור ולא מזכיר.</b> הוא מתווך את השיחה מול הסוכן, ושומר שהצוות לא מבטל שאלות קשות ולא מעתיק את מה שהסוכן כתב.</p>
+  </div>
+</section>
+
+<div class="legend" aria-label="מקרא">
+  <span><span class="chip ai">סוכן פעיל</span> סוכן מופעל באבן הזו</span>
+  <span><span class="chip none">ללא AI</span> עבודה אנושית בלבד</span>
+  <span><span class="chip room">מליאה / חדר צוות</span> איפה האבן מתקיימת</span>
+</div>
+
+<section class="panel" aria-labelledby="prep">
+  <h2 id="prep">לפני היום: היערכות המנטור</h2>
+  <div class="cols">
+    <div class="col">
+      <h4>ציוד</h4>
+      <ul>
+        <li>מחשב נייד לכל צוות, להזנת תוכן ל-MD</li>
+        <li>גישה ל-repo של המיזם (המוח השני)</li>
+      </ul>
+    </div>
+    <div class="col m">
+      <h4>המנטור עושה</h4>
+      <ul>
+        <li>שיחת תיאום עם מובילי המיזם: היכרות ובירור ציפיות</li>
+        <li>מכין את המוח השני: תיקיית המיזם ב-MD</li>
+        <li>מתנסה בעצמו בסוכן פריזמת האתגר ובסוכן הפרסונה</li>
+        <li>מכין לוח Canva לשיח "למה זה אתגר?"</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>המנטור מכיר</h4>
+      <ul>
+        <li>את ארבעת התהליכים, ובעיקר את תהליך 2 (חמשת השלבים ושאלות ה-Sparring) ואת תהליך 4 (כללי ניסוח שאלות)</li>
+        <li>את הטמפלטים, כדי לדעת מה אמור להיות מלא בסוף היום</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tl" style="display:grid;gap:12px">
+  <h2 id="tl">הלוז</h2>
+  <p class="note">השעות הן הלוז של המחזור (<bdi dir="ltr">9:30–16:30</bdi>). בכל משבצת מופיע משך הזמן שהוקצה לכל אבן. איפה שהפלייבוק מקצה יותר זמן ממה שיש במשבצת, זה מסומן בכתום.</p>
+
+  <div class="timeline">
+
+    <div class="slot"><span class="time">9:30–10:10</span><b>היכרות, פתיחה והרצאה</b><span class="slotdur">40 דק׳</span><span class="slotnote">פתיחה 20 דק׳ והרצאה 20 דק׳ ממלאות את המשבצת. להתכנסות לא נשאר זמן, אז מתחילים בדיוק ב-9:30.</span></div>
+    <!-- 1 -->
+    <article class="block">
+      <div class="rail"><span class="num">1</span><span class="dur unset">לא נקבע</span></div>
+      <div class="body">
+        <div class="head"><h3>התכנסות</h3><span class="chip room">כולם</span><span class="chip none">ללא AI</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>היכרות, קפה ומאפה.</p></div>
+          <div class="col m"><h4>המנטור</h4><p>מוודא שהציוד מההיערכות זמין: מחשב לכל צוות וגישה ל-repo.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אין.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="block">
+      <div class="rail"><span class="num">2</span><span class="dur">20 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>פתיחה חגיגית</h3><span class="chip room">מליאה</span><span class="chip none">ללא AI</span><span class="ref">תהליך 1 · שלב א׳</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>הצגת החזון של Gov-Labs 2.0: פיתוח מואץ של מוצרים חדשניים וברי-קיימא במגזר הציבורי. שלושת רובדי התוכנית: אימפקט ממשלתי, AI Mindset, ושיטות עבודה של גופי Product מתקדמים.</p></div>
+          <div class="col m"><h4>המנטור</h4><p>צוות ההנחיה מציג. הפלייבוק לא מגדיר תפקיד למנטור באבן הזו.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אין.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="block">
+      <div class="rail"><span class="num">3</span><span class="dur">20 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>הרצאה: יזמות בעידן הבינה, מה זה AI Mindset</h3><span class="chip room">מליאה</span><span class="chip none">AI מוצג, לא מופעל</span><span class="ref">תהליך 1 · שלב ג׳</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <ul>
+              <li>AI Mindset: מתחילים מהכאב ומיכולות הבינה, ולא מתהליך ישן שמדביקים עליו צ'אטבוט ("סוסים מהירים")</li>
+              <li>מקרים אמיתיים מהארץ ומהעולם</li>
+              <li>ארבעת תפקידי ה-AI: יוצר, מסנתז, מאתגר, מתשאל</li>
+              <li>נורות האזהרה</li>
+            </ul>
+          </div>
+          <div class="col m"><h4>המנטור</h4><p>ההרצאה ניתנת על ידי הצוות המוביל.</p></div>
+          <div class="col a off"><h4>AI</h4><p>רק מוצג. ההפעלה הראשונה של סוכן היא באבן 6.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">10:10–11:10</span><b>גיבוש בקבוצות</b><span class="slotdur">60 דק׳</span></div>
+    <!-- 4 -->
+    <article class="block">
+      <div class="rail"><span class="num">4</span><span class="dur">30 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>היכרות וגיבוש בקבוצה</h3><span class="chip room">חדר צוות</span><span class="chip none">בלי מחשבים, בלי AI</span><span class="ref">תהליך 1 · שלב ב׳</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <p>סבב היכרות אישי של חברי הצוות והמנטורים, סביב שלוש שאלות:</p>
+            <ul>
+              <li>מי אני ומה מביא אותי למיזם?</li>
+              <li>למה האתגר הזה בוער בי ובמשרד שלי?</li>
+              <li>מה ייחשב לנו הצלחה משותפת בסוף התוכנית?</li>
+            </ul>
+            <p>בסוף בוחרים שם צוות או מוטו.</p>
+          </div>
+          <div class="col m"><h4>המנטור</h4><p>משתתף בסבב כחבר, ומחזק בעלות (Ownership) של הצוות על המיזם. דואג שהמחשבים סגורים.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אסור באבן הזו. קודם גיבוש, אחר כך AI.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="block">
+      <div class="rail"><span class="num">5</span><span class="dur">20 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>מודל ההפעלה והמוח השני</h3><span class="chip room">חדר צוות</span><span class="chip none">ללא AI</span><span class="ref">תהליך 1 · שלב ד׳</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <ul>
+              <li><b>המוח השני:</b> כל ראיון, תובנה, החלטה ומתודה נשמרים במאגר ידע חי ב-MD</li>
+            </ul>
+          </div>
+          <div class="col m"><h4>המנטור</h4>
+            <p>מציג את התפקיד שלו כמנווט, מאתגר וחונך, ולא כמזכיר או כמתפעל טכני.</p>
+          </div>
+          <div class="col a off"><h4>AI</h4><p>אין.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">11:10–12:10</span><b>מרחב האתגר</b><span class="slotdur">60 דק׳</span><span class="slotnote">בפלייבוק: 80 דק׳ לפחות (30 שיח, 10 תיעוד, 25 Sparring, 15 אינטגרציה, ועוד הפעלת הסוכן). צריך להחליט מראש איזה שלב מקצרים.</span></div>
+    <!-- 6 -->
+    <article class="block">
+      <div class="rail"><span class="num">6</span><span class="dur">60 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>שיח על האתגר וחקר מרחב האתגר</h3><span class="chip room">חדר צוות</span><span class="chip ai">פריזמת האתגר</span><span class="ref">תהליך 2 · חמישה שלבים</span><a class="ws" href="https://claude.ai/artifact/5uEhKWYkvn2QxJSrfexCZx" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <div class="sub">
+              <div class="step"><span class="dur">30 דק׳</span><p><b>1. "למה זה אתגר?"</b> ב-Canva, עם פתקים, <b>בלי AI</b>. מה הופך את זה לאתגר מהותי? איפה זה פוגש אותנו ואת האזרחים? למה זה לא נפתר עד היום? מה יקרה בעוד שנתיים אם לא נעשה דבר?</p></div>
+              <div class="step"><span class="dur">10 דק׳</span><p><b>2. תמלול.</b> אחרי השיח, המנטור הטכנולוגי מכניס את תמלול השיחה למוח השני. מהתמלול מוזן הטמפלט של מרחב האתגר.</p></div>
+              <div class="step"><span class="dur unset">לא נקבע</span><p><b>3. הפעלת הסוכן</b> על התמלול.</p></div>
+              <div class="step"><span class="dur">25 דק׳</span><p><b>4. Sparring.</b> המנטור העסקי עובר על האתגור עם הצוות ומחדדים את מרחב האתגר.</p></div>
+              <div class="step"><span class="dur">15 דק׳</span><p><b>5. אינטגרציה.</b> שאלות האתגור מוצגות לצוות במסך: <a href="https://claude.ai/artifact/8JfPa9yKUbcqZ5nM9Xr89W" target="_blank" rel="noopener">שאלות שמאתגרות את מרחב האתגר</a>. הסוכן מעדכן את הקנבס, ושומר רק אחרי שהצוות מאשר.</p></div>
+            </div>
+          </div>
+          <div class="col m"><h4>המנטור</h4>
+            <p><b>שלב 1:</b> המנטור העסקי מנהל את השיח ב-Canva, עם פתקים: כל שאלה באזור משלה בלוח, וכל טיעון על פתק. לא נותן להפעיל את הסוכן לפני שהצוות סיים לדון (Human First).</p>
+            <p><b>שלב 4:</b> מתווך את השיחה, עוצר התגוננות ומעודד חשיבה ביקורתית:</p>
+            <p class="quote">"איפה השאלות של הסוכן פגשו אתכם בבטן?"</p>
+            <p class="quote">"על איזו שאלה קשה שלו אין לנו כרגע תשובה מבוססת נתונים?"</p>
+            <p class="quote">"אילו הנחות יסוד שהיו לנו לפני חצי שעה התערערו כעת?"</p>
+            <p><b>חוק ברזל:</b> מותר לדחות הערה של הסוכן רק עם נימוק מקצועי ענייני.</p>
+          </div>
+          <div class="col a"><h4>AI: פריזמת האתגר</h4>
+            <dl class="kv">
+              <dt>מפעיל</dt><dd>המנטור הטכנולוגי</dd>
+              <dt>סקיל</dt><dd><code>gov-labs-challenge-space</code></dd>
+              <dt>תפקיד</dt><dd>מאתגר ומשבש. לא מסכם את דברי הצוות</dd>
+              <dt>קלט</dt><dd>תמלול השיח (חובה; בלעדיו הסוכן לא מתחיל) · הקשר משרדי · קנבס קודם, אם יש</dd>
+              <dt>מה עושה</dt><dd>משקף ("כך הבנתי…": הסכמות, מחלוקות, מה לא ידוע), ואז מציע שאלות אתגור. אם עלות אי-הפעולה לא עלתה, הוא מוסיף שאלה עליה</dd>
+              <dt>פלט</dt><dd>מרחב האתגר, סעיפים 1–3 ו-6: למה זה אתגר, ועלות אי-הפעולה, אימפקט, אקו-סיסטם (רק ממה שהצוות הביא, עם מקור), ופערים לחקירה</dd>
+              <dt>נשמר ב</dt><dd><code>01-ימים/01-Unboxing/תוצרים/מרחב-האתגר.md</code></dd>
+            </dl>
+            <p class="note"><b>דוגמה לתוצר:</b> <a href="https://claude.ai/artifact/5uEhKWYkvn2QxJSrfexCZx" target="_blank" rel="noopener">מרחב האתגר בסוף יום 1</a>. סעיפים 1, 2, 3 ו-6 מלאים, עם מקור לכל פריט; 4 ו-5 מצייני מקום.</p>
+            <p class="note">הסוכן לא מחפש מידע חיצוני ולא ממציא עובדות. הסטטוס בפלייבוק: "טרם נבדק בהרצה".</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">12:10–12:30</span><b>הצגה במליאה</b><span class="slotdur">20 דק׳</span></div>
+    <!-- 6א -->
+    <article class="block">
+      <div class="rail"><span class="num">6א</span><span class="dur">20 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>הצגה במליאה: מרחב האתגר</h3><span class="chip room">מליאה</span><span class="chip none">ללא AI</span><span class="ref">נוסף בלוז המחזור</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>הצוותים מציגים את מרחב האתגר כפי שהתגבש בבוקר.</p></div>
+          <div class="col m"><h4>המנטור</h4><p>הערות מהמליאה ("Friendly Tips") נרשמות במאגר ה-Friendly Tips של הצוות, ולא בתוצרים. הצוות מחליט מה הוא מאמץ.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אין. מציגים את מה שנשמר ב-<code>תוצרים/מרחב-האתגר.md</code>.</p></div>
+        </div>
+        <p class="note">מה בדיוק מציגים בה, מעבר למרחב האתגר, עוד לא נכתב.</p>
+      </div>
+    </article>
+
+    <div class="slot break"><span class="time">12:30–13:15</span><b>הפסקת צהריים</b><span class="slotdur">45 דק׳</span></div>
+
+    <div class="slot"><span class="time">13:15–13:35</span><b>מבוא לחשיבה עיצובית</b><span class="slotdur">20 דק׳</span></div>
+    <!-- 7 -->
+    <article class="block">
+      <div class="rail"><span class="num">7</span><span class="dur">20 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>מבוא לחשיבה עיצובית</h3><span class="chip room">מליאה</span><span class="chip none">ללא AI</span><span class="ref">מתודה: חשיבה עיצובית</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>אותו מבוא שניתן במחזורים קודמים, עם דגשים לחשיבה בעידן הבינה: Human First, Casting Doubt, Reality Wins.</p></div>
+          <div class="col m"><h4>המנטור</h4><p>הפלייבוק לא מגדיר תפקיד למנטור באבן הזו.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אין.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">13:35–14:35</span><b>פרסונות</b><span class="slotdur">60 דק׳</span></div>
+    <!-- 8 -->
+    <article class="block">
+      <div class="rail"><span class="num">8</span><span class="dur">60 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>בניית שתי פרסונות</h3><span class="chip room">שני תתי-צוותים</span><span class="chip ai">פרסונה דיגיטלית</span><span class="ref">תהליך 3</span><a class="ws" href="https://claude.ai/artifact/M9PYmAtTdhVXKxvsQHyVJH" target="_blank" rel="noopener">דוגמה לתוצר ↗</a><a class="ws" href="https://claude.ai/artifact/AaK8tmjKjSAC4NeY7tRFEf" target="_blank" rel="noopener">פרסונה א ←</a><a class="ws" href="https://claude.ai/artifact/XMK4cQEu5RucztoSbvouYo" target="_blank" rel="noopener">פרסונה ב ←</a></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <div class="sub">
+              <div class="step"><span class="dur">10 דק׳</span><p><b>א. חלוקה.</b> שני תתי-צוותים, ולכל אחד זווית אחרת. לדוגמה: מקבל השירות, ונותן השירות.</p></div>
+              <div class="step"><span class="dur">30 דק׳</span><p><b>ב. תשאול מול הסוכן.</b> קודם מאפיינים ("מה הוא מנסה להשיג באמת?"), ואז ארבע השאלות: מה הפרסונה אומרת, חושבת, מרגישה ועושה בפועל.</p></div>
+              <div class="step"><span class="dur unset">לא נקבע</span><p><b>ג. הפקת הכרטיס.</b> הצוות בודק שהכרטיס משקף את מה שנאמר.</p></div>
+            </div>
+          </div>
+          <div class="col m"><h4>המנטור</h4>
+            <p>מחלק את המשתתפים לשני תתי-צוותים.</p>
+            <p>חוזר על המסר: <b>"אל תקבע שזו הפרסונה, הטל ספק."</b> הפרסונה היא מודל עבודה זמני, וכל שדה בה הוא השערה.</p>
+          </div>
+          <div class="col a"><h4>AI: פרסונה דיגיטלית</h4>
+            <dl class="kv">
+              <dt>מפעיל</dt><dd>המנטור הטכנולוגי, בסשן נפרד לכל תת-צוות</dd>
+              <dt>סקיל</dt><dd><code>gov-labs-persona-card</code> לכרטיס. אחרי שהצוות בדק את הכרטיס: <code>gov-labs-persona-visual</code> לתמונה ול-HTML</dd>
+              <dt>תפקיד</dt><dd>מתשאל וקולט. מראיין את הצוות ולא ממציא פרסונה. מאתגר סטריאוטיפים ("דני בן 40" — למה?)</dd>
+              <dt>קלט</dt><dd>מרחב האתגר (ראשוני) · אוכלוסיית היעד · מאפיינים, כאבים ותפקיד בשירות, מפי הצוות · התשובות לתשאול</dd>
+              <dt>פלט</dt><dd>כרטיס פרסונה ומפת אמפתיה ב-MD, וכל שדה מסומן כהשערה. לתמונה הסוכן כותב פרומפט לכלי חיצוני</dd>
+              <dt>נשמר ב</dt><dd><code>01-ימים/01-Unboxing/תוצרים/כרטיס-פרסונה-דיגיטלית-ומפת-אמפתיה-&lt;כינוי&gt;.md</code> (ולידו <code>.html</code> ו-<code>.png</code>)</dd>
+            </dl>
+            <p class="note"><b>דוגמה לתוצר:</b> <a href="https://claude.ai/artifact/M9PYmAtTdhVXKxvsQHyVJH" target="_blank" rel="noopener">כרטיס פרסונה מוכן</a>, כפי שהסוכן מפיק אותו מדף העבודה. כל שדה מסומן כהשערה.</p>
+          </div>
+        </div>
+        <p class="note">שני תתי-הצוותים עובדים במקביל, והמנטור הטכנולוגי הוא אדם אחד. כדאי להחליט מראש איך הוא מפעיל את הסוכן בשניהם.</p>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">14:35–15:35</span><b>היערכות למחקר</b><span class="slotdur">60 דק׳</span></div>
+    <!-- 9 -->
+    <article class="block">
+      <div class="rail"><span class="num">9</span><span class="dur">60 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>היערכות למחקר: הנחות יסוד ומדריך ראיונות</h3><span class="chip room">חדר צוות</span><span class="chip ai">חילוץ הנחות ומדריך ראיונות</span><span class="ref">תהליך 4 · שלבים 1–4</span><a class="ws" href="https://claude.ai/artifact/NS3HxEDfCBzCLshSA99ugR" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4>
+            <ol>
+              <li>המנטור הטכנולוגי מזין לסוכן את קובץ הפרסונה</li>
+              <li>הסוכן מציע 4–6 הנחות יסוד (כאב, חסם-אמון, התנהגות)</li>
+              <li>הסוכן מייצר את שאלון הראיון: שאלה על עבר והתנהגות לכל הנחה, ומדריך ראיונות מלא</li>
+              <li><b>כיול אנושי:</b> הצוות מוחק שאלות מובילות, פולשניות או תיאורטיות, מנסח בעברית מדוברת, ומוודא ששתי הפרסונות מכוסות. אפשר לכייל ב<a href="https://claude.ai/artifact/UuMphGptZscZ9cXdt7BWre" target="_blank" rel="noopener">שאלון לעריכה</a> ולהעתיק אותו חזרה לריפו</li>
+            </ol>
+          </div>
+          <div class="col m"><h4>המנטור</h4>
+            <p>מוביל את שלב הכיול יחד עם הצוות.</p>
+            <p><b>שומר שהשאלון ניטרלי.</b> השאלות צריכות לברר כאב ומציאות, ולא "למכור" פתרון.</p>
+            <p><b>מהות, לא כלי.</b> בראיונות לא בודקים מסכים, אלא עוצמת כאב, חסמי אמון ושיקולי בחירה.</p>
+          </div>
+          <div class="col a"><h4>AI: חילוץ הנחות ומדריך ראיונות</h4>
+            <dl class="kv">
+              <dt>מפעיל</dt><dd>המנטור הטכנולוגי</dd>
+              <dt>סקיל</dt><dd><code>gov-labs-assumptions-interview-guide</code></dd>
+              <dt>תפקיד</dt><dd>מסנתז ומאתגר</dd>
+              <dt>קלט</dt><dd>קובצי הפרסונה · מפות האמפתיה · מרחב האתגר מתחילת היום</dd>
+              <dt>פלט</dt><dd>4–6 הנחות יסוד · מדריך ראיונות: פתיחה, שאלות עומק (אחת לכל הנחה), חקר כאבים ורגשות, הנחיות למראיין</dd>
+              <dt>נשמר ב</dt><dd><code>01-ימים/01-Unboxing/תוצרים/מדריך-ראיונות-שטח-&lt;כינוי&gt;.md</code> (ולידו <code>.html</code>: השאלון לעריכה)</dd>
+            </dl>
+            <p class="note"><b>דוגמה לתוצר:</b> <a href="https://claude.ai/artifact/NS3HxEDfCBzCLshSA99ugR" target="_blank" rel="noopener">שאלון ראיון לפרסונה אחת</a>. ארבע הנחות, שאלת עבר לכל הנחה, ודוגמה לשאלה לפני הכיול ואחריו.</p>
+            <p class="note"><b>לכיול בדפדפן:</b> <a href="https://claude.ai/artifact/UuMphGptZscZ9cXdt7BWre" target="_blank" rel="noopener">השאלון לעריכה</a>. הצוות מתקן, מוסיף ומוחק שאלות, מסמן את בדיקות הכיול, ומעתיק את השאלון כ-MD חזרה ל-<code>תוצרים/מדריך-ראיונות-שטח-&lt;כינוי&gt;.md</code>. מההדבקה הסוכן מעדכן את תוצר היום: סעיף 6 במרחב האתגר, ו"הנחות יסוד שחולצו" בכרטיס הפרסונה.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">15:35–16:00</span><b>הצגה במליאה</b><span class="slotdur">25 דק׳</span></div>
+    <!-- 10 -->
+    <article class="block">
+      <div class="rail"><span class="num">10</span><span class="dur">25 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>הצגה במליאה</h3><span class="chip room">מליאה</span><span class="chip none">ללא AI</span><span class="ref">תהליך 4 · שלב 5</span></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>כל צוות מציג את האתגר, את שתי הפרסונות ואת שאלות המחקר המהותיות שהוא מתחייב לבדוק בשטח בשבועיים הקרובים.</p></div>
+          <div class="col m"><h4>המנטור</h4>
+            <p>מוודא שכל חבר צוות, כולל אנשי הטכנולוגיה והתקציב, מתחייב לראיון אחד לפחות.</p>
+            <p>הערות מהמליאה ("Friendly Tips") נרשמות במאגר ה-Friendly Tips של הצוות, ולא בתוצרים. הצוות מחליט מה הוא מאמץ.</p>
+          </div>
+          <div class="col a off"><h4>AI</h4><p>אין סוכן באבן הזו. התוצרים שמוצגים הם אלה שנכתבו ל-<code>תוצרים/</code> באבנים 6, 8 ו-9.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="slot"><span class="time">16:00–16:30</span><b>סיכום יום בקבוצות</b><span class="slotdur">30 דק׳</span></div>
+    <!-- 11 -->
+    <article class="block">
+      <div class="rail"><span class="num">11</span><span class="dur">30 דק׳</span></div>
+      <div class="body">
+        <div class="head"><h3>סיכום היום בקבוצות והיערכות להמשך</h3><span class="chip room">חדר צוות</span><span class="chip none">ללא AI</span><a class="ws" href="https://claude.ai/artifact/5uEhKWYkvn2QxJSrfexCZx" target="_blank" rel="noopener">התוצר המסכם: מרחב האתגר ↗</a></div>
+        <div class="cols">
+          <div class="col"><h4>מה קורה</h4><p>חלוקת תפקידים, היערכות למחקר השטח בשבועיים של לולאת הלמידה, והיערכות ליומיים של החשיבה העיצובית (ימים 2 ו-3).</p><p><b>התוצר המסכם של היום: מרחב האתגר.</b> הצוות עובר על הקנבס כפי שנשמר: סעיפים 1, 2, 3 ו-6 מלאים, 4 ו-5 מצייני מקום. הפערים בסעיף 6 הם מה שיוצאים לבדוק בראיונות. <a href="https://claude.ai/artifact/5uEhKWYkvn2QxJSrfexCZx" target="_blank" rel="noopener">דוגמה: מרחב האתגר בסוף יום 1</a>.</p><p><b>היערכות למחקר:</b> לצד הראיונות, הצוות מחלק ביניהם שלושה כיווני מחקר לשבועיים הקרובים:</p><ul><li><b>בנצ'מרק מהעולם:</b> איך מדינות וארגונים אחרים מתמודדים עם אתגר דומה</li><li><b>פרויקטים דומים שבוצעו בתחום:</b> מה נוסה, בארץ ובעולם, מה עבד ומה לא ולמה</li><li><b>נתונים תומכים:</b> סקרים, דוחות ביקורת, נתוני שימוש, וגם המקור לנתונים שעלו בלי מקור ביום 1</li></ul><p>לכל כיוון יש אחראי. הממצאים נכנסים לסעיף 3 במרחב האתגר, עם מקור לכל פריט.</p></div>
+          <div class="col m"><h4>המנטור</h4><p>סוגר מי מראיין את מי, ומוודא שהצוות יודע מה צריך להביא ליום 2. מוודא שיש מועד לפגישת האמצע, שבוע אחרי היום.</p><p>מזכיר שמרחב האתגר הוא ישות חיה: ממשיך להתעדכן מהראיונות ומהמחקר, ונכנס ליום 2 כשער.</p><p><b>במחקר:</b> מוודא שכל נתון ודוגמה מגיעים עם מקור שאפשר לבדוק. ממצא בלי מקור לא נכנס לקנבס.</p></div>
+          <div class="col a off"><h4>AI</h4><p>אין. הקנבס נשמר באבן 6 ב-<code>01-ימים/01-Unboxing/תוצרים/מרחב-האתגר.md</code>.</p><p>סוכן המחקר בפלייבוק עוד לא הוגדר. אם נעזרים ב-AI לחיפוש, בודקים כל מקור לפני שהוא נכנס לקנבס.</p></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="after">
+  <h2 id="after">אחרי היום: לולאת למידה של שבועיים</h2>
+  <div class="cols">
+    <div class="col"><h4>הצוות</h4>
+      <ul>
+        <li>ראיון עומק אחד לפחות לכל חבר צוות, ובסך הכול לפחות 5–6 ראיונות</li>
+        <li>הקלטה ותמלול (למשל ב-Timeless), והזנת התמלילים ל-MD במוח השני</li>
+        <li>מחקר: בנצ'מרק מהעולם, פרויקטים דומים שבוצעו בתחום ונתונים תומכים, עם מקור לכל פריט, לסעיף 3 במרחב האתגר</li>
+      </ul>
+    </div>
+    <div class="col m"><h4>המנטור</h4>
+      <ul>
+        <li>מוביל את <b>פגישת האמצע</b> (Middle Sync), שבוע אחרי היום, יחד עם המנטור הטכנולוגי</li>
+        <li>בודק בפגישה אם הצוות מוכן ליום 2</li>
+      </ul>
+    </div>
+    <div class="col a"><h4>AI</h4>
+      <ul>
+        <li><b>סוכן מחקר:</b> יסרוק מאגרי מידע ממשלתיים וגלובליים לטובת מרחב האתגר. <i>טרם הוגדר</i></li>
+        <li><b>סוכן סינתזה:</b> ישווה את הנחות היסוד למה שעלה בתמלולים ויחלץ ציטוטים. <i>טרם הוגדר</i></li>
+      </ul>
+    </div>
+  </div>
+  <div class="gate">
+    <h3>השער ליום 2</h3>
+    <p>הצוות מגיע עם <b>Challenge Space Canvas מלא ב-100% ומבוסס ראיות</b>. זה תנאי כניסה מחייב לחשיבה עיצובית א׳.</p>
+  </div>
+</section>
+
+<footer>
+  <p>מקורות בפלייבוק: <code>01-ימים/01-Unboxing/סקירה.md</code> · <code>היערכות-למפגש.md</code> · תהליכים 1–4 · <code>00-התוכנית/תפקידים.md</code> · <code>04-AI/עקרונות-רוחב.md</code> · קובצי שלושת הסוכנים.</p>
+  <p>השעות לפי הלוז של המחזור. המשכים של השלבים בתוך כל אבן לקוחים מקובצי התהליכים בפלייבוק.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
