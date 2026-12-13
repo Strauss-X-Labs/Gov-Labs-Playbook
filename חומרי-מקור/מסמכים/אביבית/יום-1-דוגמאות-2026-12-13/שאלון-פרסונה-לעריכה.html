@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלון פרסונה לעריכה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one document with three modes — view (read-only), edit (only the questions are editable), copy (Markdown for the repo). The questionnaire lives in a JSON block. */
+:root{--bg:#ECEBE7;--paper:#FFFFFF;--soft:#F4F3EF;--ink:#1C2024;--ink2:#2B3036;--muted:#60666D;--line:#DBD8D0;--accent:#F2C230;--focus:#1D58D8;
+  --pain:#C5221F;--pain-s:#FDE8E8;--bar:#1D58D8;--bar-s:#EEF3FF;--beh:#137333;--beh-s:#E6F4EA;--warn:#8A5A00;--warn-s:#FFF4DC;
+  --font:"IBM Plex Sans Hebrew",-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;--focus:#7FA6FF;
+  --pain:#FF8A80;--pain-s:#3D1F1F;--bar:#7FA6FF;--bar-s:#1C2740;--beh:#7BD69A;--beh-s:#1A3324;--warn:#F2C230;--warn-s:#3A3218}}
+:root[data-theme="dark"]{--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;--focus:#7FA6FF;
+  --pain:#FF8A80;--pain-s:#3D1F1F;--bar:#7FA6FF;--bar-s:#1C2740;--beh:#7BD69A;--beh-s:#1A3324;--warn:#F2C230;--warn-s:#3A3218}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;direction:rtl}
+.top{position:sticky;top:0;z-index:5;background:#1C2024;color:#fff;padding:10px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top b{font-size:15px;margin-inline-end:auto}
+.top .saved{font-size:13px;opacity:.75}
+.modes{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
+.modes button{font:inherit;font-size:14px;padding:6px 14px;cursor:pointer;border:0;background:transparent;color:#fff}
+.modes button + button{border-inline-start:1px solid rgba(255,255,255,.35)}
+.modes button[aria-pressed="true"]{background:var(--accent);color:#1C2024;font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(16px,4vw,44px) 64px}
+.kicker{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.2;margin-bottom:10px}
+.lead{font-size:16px;color:var(--ink2);max-width:70ch}
+.modehint{margin:16px 0 4px;background:var(--paper);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13.5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;color:var(--ink2)}
+.chip.st{font-weight:600}
+.chip.st.ok{border-color:var(--beh);color:var(--beh);background:var(--beh-s)}
+.chip.st.draft{border-color:var(--warn);color:var(--warn);background:var(--warn-s)}
+h2{font-size:21px;margin:30px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lock{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.h{border-inline-start:6px solid var(--c,var(--line))}
+.h.pain{--c:var(--pain);--cs:var(--pain-s)}.h.bar{--c:var(--bar);--cs:var(--bar-s)}.h.beh{--c:var(--beh);--cs:var(--beh-s)}
+.htop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.htop .n{font-weight:700}
+.tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--cs);color:var(--c)}
+.tag.k{background:var(--soft);color:var(--muted)}
+.h p{font-size:16.5px}
+.h small{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.secq h3{font-size:16px;margin-bottom:6px}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.ref{font-size:13px;font-weight:600;border-radius:6px;padding:4px 8px;background:var(--cs,var(--soft));color:var(--c,var(--muted));white-space:nowrap;height:fit-content}
+.ref.pain{--c:var(--pain);--cs:var(--pain-s)}.ref.bar{--c:var(--bar);--cs:var(--bar-s)}.ref.beh{--c:var(--beh);--cs:var(--beh-s)}
+.qtext{font-size:17px;font-weight:600}
+.fu{grid-column:2/3;font-size:15px;color:var(--ink2)}
+.fu b{color:var(--muted);font-weight:600}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:6px;padding:8px 10px;resize:vertical;min-height:42px;line-height:1.45}
+textarea:focus{outline:none;border-color:var(--focus);background:var(--paper)}
+.q .full{grid-column:2/3}
+.del{font:inherit;font-size:13px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer}
+.del:hover{color:var(--pain);border-color:var(--pain)}
+.add{font:inherit;font-size:14px;font-weight:600;background:transparent;border:1px dashed var(--muted);color:var(--ink2);border-radius:8px;padding:7px 14px;cursor:pointer;margin-top:8px}
+.add:hover{border-color:var(--focus);color:var(--focus)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:6px;padding:5px 8px}
+ul.plain{padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.checks{list-style:none;display:flex;flex-direction:column;gap:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;cursor:pointer}
+.checks input{margin-top:5px;width:18px;height:18px;accent-color:var(--beh)}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.status button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.warnbox{margin-top:10px;font-size:14px;color:var(--warn);background:var(--warn-s);border-radius:6px;padding:8px 12px;display:none}
+.warnbox.on{display:block}
+.copyarea textarea{min-height:420px;font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--paper);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{font:inherit;font-size:15px;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1C2024;font-weight:600}
+.btn.ghost{color:var(--muted)}
+.steps{padding-inline-start:20px;font-size:15px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+[hidden]{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1C2024;color:#fff;padding:8px 16px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (max-width:640px){.q{grid-template-columns:1fr auto}.q .full,.fu{grid-column:1/2}.ref{width:fit-content}}
+@media print{.top,.add,.del,.modehint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>שאלון פרסונה</b>
+  <span class="saved" id="saved"></span>
+  <div class="modes" role="group" aria-label="מצב">
+    <button type="button" data-mode="view">תצוגה</button>
+    <button type="button" data-mode="edit">עריכה</button>
+    <button type="button" data-mode="copy">העתקה</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="kicker">יום 1 · Unboxing · אבן 9 · היערכות למחקר</div>
+  <h1>שאלון ראיון לפרסונה</h1>
+  <p class="lead">השאלון שהסוכן הפיק. הנחות היסוד קבועות. הצוות מכייל את השאלות בלבד, ומעתיק את הגרסה המכוילת חזרה לריפו.</p>
+  <div class="meta" id="meta"></div>
+  <div class="modehint" id="hint"></div>
+
+  <div id="doc">
+    <h2>א. הנחות יסוד לבדיקה <span class="lock">לא לעריכה</span></h2>
+    <div id="hyps"></div>
+
+    <h2>ב. מבנה הראיון</h2>
+    <div class="card secq"><h3>1. פתיחה והקשר</h3><div id="warm"></div><button class="add" data-add="warm" hidden>+ שאלת פתיחה</button></div>
+    <div class="card secq"><h3>2. שאלות עומק: שאלת עבר אחת לכל הנחה</h3><div id="deep"></div><button class="add" data-add="deep" hidden>+ שאלת עומק</button></div>
+    <div class="card secq"><h3>3. חקר כאב ורגש, בתוך האירוע שסופר</h3><div id="probe"></div><button class="add" data-add="probe" hidden>+ שאלה</button></div>
+
+    <h2>ג. הנחיות למראיין <span class="lock">לא לעריכה</span></h2>
+    <div class="card"><ul class="plain" id="guide"></ul></div>
+
+    <div id="calib" hidden>
+      <h2>ד. בדיקות כיול</h2>
+      <div class="card">
+        <ul class="checks" id="checks"></ul>
+        <div class="status" id="status"></div>
+        <div class="warnbox" id="calwarn">יש בדיקות כיול שלא סומנו. השאלון יועתק כ"טיוטה".</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="copy" class="copyarea" hidden>
+    <h2>העתקה לריפו</h2>
+    <ol class="steps">
+      <li>"העתקה" מעתיקה את ה-MD. מדביקים במקום התוכן של <bdi>תוצרים/מדריך-ראיונות-שטח.md</bdi>.</li>
+      <li>או "הורדת MD", ושומרים בשם הזה בתיקיית <bdi>תוצרים/</bdi> של יום 1.</li>
+      <li>אם ההעתקה האוטומטית חסומה: מסמנים את הכל בתיבה (Ctrl/Cmd+A) ומעתיקים.</li>
+    </ol>
+    <div class="btns">
+      <button class="btn primary" id="btnCopy" type="button">העתקה</button>
+      <button class="btn" id="btnDownload" type="button">הורדת MD</button>
+      <button class="btn ghost" id="btnReset" type="button">חזרה לגרסת הסוכן</button>
+    </div>
+    <textarea id="mdtext" readonly aria-label="ה-MD להעתקה"></textarea>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="data">
+{
+  "persona": "שלומית נור — סמנכ\"לית יחידה מקצועית",
+  "side": "פרסונה 1 · נותנת שירות, היחידה המבצעת בשטח",
+  "sources": "כרטיס הפרסונה ומפת האמפתיה (גרסת יום 1), מרחב-האתגר.md",
+  "status": "draft",
+  "hyps": [
+    {"type": "pain", "text": "אנחנו מניחים שמנהלי יחידות מקצועיות חווים את תהליך התכנון כנטל בירוקרטי שמנותק מעבודת הליבה, ולא ככלי שעוזר להם להשיג את המטרות שלהם.", "basis": "מפת האמפתיה, \"חושבת\": \"מה אני צריכה את זה... מפריעים לי לעבוד\"", "kind": "מפורש"},
+    {"type": "bar", "text": "אנחנו מניחים שמנהלי יחידות נמנעים מלחשוף משאבים ויעדים שאפתניים בתוכנית הרשמית, מחשש לקיצוץ תקציב או תקנים.", "basis": "\"חושבת\": \"איך אני מונעת מהם לקחת ממני תקציב\"; \"עושה\": \"קובעת יעדים לא שאפתניים\"", "kind": "מפורש"},
+    {"type": "bar", "text": "אנחנו מניחים שבהיעדר מעקב וסנכרון מול גופי המטה (רכש, תקציב, כוח אדם), התוכנית לא יוצרת מחויבות לביצוע.", "basis": "הסקה מכרטיסי שתי הפרסונות ומסיכום חקר האתגר", "kind": "הסקה מוצלבת"},
+    {"type": "beh", "text": "אנחנו מניחים שמנהלי יחידות מנהלים את העבודה בפועל בכלי צד (למשל אקסל פנימי), והתוכנית הרשמית נבנית ברמת המינימום הנדרש.", "basis": "\"עושה\": \"עושה תכנון צד באקסל ועובדת לפיו בפועל\"", "kind": "מפורש"}
+  ],
+  "warm": [
+    {"q": "ספרי לי על תחומי האחריות של היחידה שלך. איך נראה לוח השנה שלכם ב\"קוביות גדולות\"?"}
+  ],
+  "deep": [
+    {"ref": "1", "q": "מתי בפעם האחרונה חזרת לתוכנית העבודה, והיא שירתה אותך מעבר לכתיבה ולדיווח עליה?", "fu": "אם לא קרה: איך כן נקבע אצלכם בשוטף מה דחוף ומה חשוב?"},
+    {"ref": "2", "q": "כשבניתם את התוכנית האחרונה, איך בחרתם אילו יעדים להכניס אליה?", "fu": "היו יעדים שביצעתם בפועל ולא כתבתם בתוכנית?"},
+    {"ref": "3", "q": "ספרי לי על פרויקט שנתקע לאחרונה בגלל רכש, תקציב או כוח אדם.", "fu": "מישהו מהתכנון או מהמטה ידע על העיכוב בזמן אמת?"},
+    {"ref": "4", "q": "איזה קובץ או מערכת פתחת הכי הרבה בשבוע האחרון כדי להבין את תמונת המצב?", "fu": "כמה פעמים בשנה המערכת המשרדית הרשמית מקבלת עדכון מהקובץ הזה?"}
+  ],
+  "probe": [
+    {"q": "איך הרגשת באותו רגע?"},
+    {"q": "אם היית יכולה לשנות דבר אחד בפעם האחרונה שזה קרה, מה הוא היה?"}
+  ],
+  "guide": [
+    "שאלה אחת בכל פעם. לא מציעים תשובות.",
+    "לא מציגים רעיונות לפתרון, מערכות או AI.",
+    "שמים לב לפער בין מה שהמרואיין אומר לבין מה שעשה בפועל.",
+    "מקליטים באישור המרואיין, מתמללים ומזינים למוח השני."
+  ],
+  "checks": [
+    {"t": "כל שאלה מאפשרת לענות \"זה לא קרה\"", "on": false},
+    {"t": "אין שאלות עתיד ואין שאלות על פתרון", "on": false},
+    {"t": "השאלה לא שותלת את ההנחה", "on": false},
+    {"t": "עברית מדוברת, שאלה אחת ולא שתיים בשאלה", "on": false},
+    {"t": "לא שואלים את הפרסונה על עבודה של הצד השני", "on": false},
+    {"t": "לכל הנחה יש שאלת עומק אחת לפחות", "on": false}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var ORIG = JSON.parse(document.getElementById("data").textContent);
+  var KEY = "persona-questionnaire-draft:v2";
+  var EDITABLE = ["warm","deep","probe","checks","status"];
+  var D = JSON.parse(JSON.stringify(ORIG));
+  try {
+    var s = localStorage.getItem(KEY);
+    if (s) { var saved = JSON.parse(s); EDITABLE.forEach(function(k){ if (saved[k] !== undefined) D[k] = saved[k]; }); }
+  } catch(e) {}
+  var mode = "view";
+  var TL = {pain:"כאב", bar:"חסם", beh:"התנהגות"};
+  var TLABEL = {pain:"הנחת כאב", bar:"הנחת חסם", beh:"הנחת התנהגות"};
+  var HINT = {
+    view: "מצב תצוגה. כך השאלון נראה לצוות ולמראיינים. כדי לכייל, עוברים ל\"עריכה\".",
+    edit: "מצב עריכה. רק השאלות פתוחות לעריכה: מתקנים ניסוח, מוסיפים ומוחקים. הנחות היסוד וההנחיות למראיין קבועות. בסוף מסמנים את בדיקות הכיול.",
+    copy: "מצב העתקה. זה ה-MD שחוזר לריפו, במבנה של הטמפלט בפלייבוק."
+  };
+  var savedEl = document.getElementById("saved"), timer;
+
+  function el(t, c, txt){ var n = document.createElement(t); if (c) n.className = c; if (txt != null) n.textContent = txt; return n; }
+  function save(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      var o = {}; EDITABLE.forEach(function(k){ o[k] = D[k]; });
+      try { localStorage.setItem(KEY, JSON.stringify(o)); savedEl.textContent = "נשמר בדפדפן"; } catch(e) { savedEl.textContent = "לא ניתן לשמור בדפדפן"; }
+    }, 300);
+  }
+  function auto(ta){ ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+  function area(obj, key, ph){
+    var ta = el("textarea"); ta.rows = 1; ta.value = obj[key] || ""; ta.placeholder = ph || "";
+    ta.addEventListener("input", function(){ obj[key] = ta.value; auto(ta); save(); });
+    setTimeout(function(){ auto(ta); }, 0);
+    return ta;
+  }
+  function hypType(ref){ var h = D.hyps[parseInt(ref,10)-1]; return h ? h.type : ""; }
+  function approved(){ return D.status === "approved" && !D.checks.some(function(c){ return !c.on; }); }
+
+  function renderMeta(){
+    var m = document.getElementById("meta"); m.textContent = "";
+    m.appendChild(el("span","chip", D.persona));
+    m.appendChild(el("span","chip", D.side));
+    var ok = approved();
+    m.appendChild(el("span","chip st " + (ok ? "ok" : "draft"), ok ? "כויל ואושר ע\"י הצוות" : "טיוטה"));
+  }
+  function renderHyps(){
+    var box = document.getElementById("hyps"); box.textContent = "";
+    D.hyps.forEach(function(h, i){
+      var c = el("div","card h " + h.type), top = el("div","htop");
+      top.appendChild(el("span","n","הנחה " + (i+1)));
+      top.appendChild(el("span","tag", TL[h.type]));
+      if (h.kind) top.appendChild(el("span","tag k", h.kind));
+      c.appendChild(top); c.appendChild(el("p", null, h.text));
+      if (h.basis) c.appendChild(el("small", null, "בסיס: " + h.basis));
+      box.appendChild(c);
+    });
+  }
+  function renderList(id){
+    var box = document.getElementById(id); box.textContent = "";
+    var isDeep = id === "deep", editing = mode === "edit";
+    D[id].forEach(function(item, i){
+      var r = el("div","q");
+      if (isDeep) {
+        if (editing) {
+          var sel = el("select"); sel.setAttribute("aria-label","איזו הנחה השאלה בודקת");
+          D.hyps.forEach(function(h, j){ var o = el("option", null, "הנחה " + (j+1)); o.value = String(j+1); if (item.ref === String(j+1)) o.selected = true; sel.appendChild(o); });
+          var none = el("option", null, "כללי"); none.value = ""; if (!item.ref) none.selected = true; sel.appendChild(none);
+          sel.addEventListener("change", function(){ item.ref = sel.value; save(); });
+          r.appendChild(sel);
+        } else {
+          r.appendChild(el("span","ref " + hypType(item.ref), item.ref ? "הנחה " + item.ref : "כללי"));
+        }
+      } else {
+        r.appendChild(el("span","ref", String(i+1)));
+      }
+      if (editing) {
+        r.appendChild(area(item, "q", isDeep ? "ספרי לי על הפעם האחרונה ש…" : ""));
+        var d = el("button","del","מחיקה"); d.type = "button";
+        d.addEventListener("click", function(){ D[id].splice(i,1); save(); render(); });
+        r.appendChild(d);
+        if (isDeep) { var fu = area(item, "fu", "שאלת המשך (לא חובה)"); fu.classList.add("full"); r.appendChild(fu); }
+      } else {
+        r.appendChild(el("p","qtext", item.q || ""));
+        r.appendChild(el("span"));
+        if (isDeep && (item.fu||"").trim()) { var f = el("p","fu"); f.appendChild(el("b", null, "המשך: ")); f.appendChild(document.createTextNode(item.fu)); r.appendChild(f); }
+      }
+      box.appendChild(r);
+    });
+  }
+  function renderGuide(){
+    var ul = document.getElementById("guide"); ul.textContent = "";
+    D.guide.forEach(function(g){ ul.appendChild(el("li", null, g)); });
+  }
+  function renderCalib(){
+    var box = document.getElementById("checks"); box.textContent = "";
+    D.checks.forEach(function(c){
+      var li = el("li"), lab = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!c.on;
+      cb.addEventListener("change", function(){ c.on = cb.checked; save(); calWarn(); renderMeta(); });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(c.t)); li.appendChild(lab); box.appendChild(li);
+    });
+    var st = document.getElementById("status"); st.textContent = "";
+    [["draft","טיוטה"],["approved","כויל ואושר ע\"י הצוות"]].forEach(function(o){
+      var b = el("button", null, o[1]); b.type = "button"; b.setAttribute("aria-pressed", D.status === o[0] ? "true" : "false");
+      b.addEventListener("click", function(){ D.status = o[0]; save(); renderCalib(); renderMeta(); });
+      st.appendChild(b);
+    });
+    calWarn();
+  }
+  function calWarn(){
+    var open = D.checks.some(function(c){ return !c.on; });
+    document.getElementById("calwarn").classList.toggle("on", open && D.status === "approved");
+  }
+
+  function md(){
+    var today = new Date().toISOString().slice(0,10), L = [];
+    L.push("# מדריך ראיונות שטח — " + D.persona);
+    L.push("");
+    L.push("> נוצר ע\"י: סוכן חילוץ הנחות ומדריך ראיונות · כויל ע\"י הצוות: " + today + " · מקורות: " + D.sources);
+    L.push("> **סטטוס:** " + (approved() ? "כויל ואושר ע\"י הצוות" : "טיוטה — טרם אושרה ע\"י הצוות"));
+    L.push("> **פרסונה:** " + D.side);
+    L.push("");
+    L.push("## א. הנחות יסוד לבדיקה (Core Hypotheses)");
+    D.hyps.forEach(function(h, i){
+      var meta = [];
+      if (h.basis) meta.push("*בסיס:* " + h.basis);
+      if (h.kind) meta.push("*סוג:* " + h.kind);
+      L.push((i+1) + ". **" + TLABEL[h.type] + ":** " + h.text + (meta.length ? "  " : ""));
+      if (meta.length) L.push("   " + meta.join(" · "));
+    });
+    L.push("");
+    L.push("## ב. מבנה הראיון");
+    L.push("");
+    L.push("### 1. שאלות פתיחה ויצירת קשר (Warm-up & Context)");
+    D.warm.forEach(function(x){ if ((x.q||"").trim()) L.push("* " + x.q.trim()); });
+    L.push("");
+    L.push("### 2. שאלות עומק התנהגותיות (Deep-Dive Behavioral Questions)");
+    D.deep.forEach(function(x){
+      if (!(x.q||"").trim()) return;
+      L.push("* " + (x.ref ? "**לבדיקת הנחה " + x.ref + ":** " : "") + x.q.trim());
+      if ((x.fu||"").trim()) L.push("  * *המשך:* " + x.fu.trim());
+    });
+    L.push("");
+    L.push("### 3. שאלות חקר כאבים ורגשות (Empathy & Pain Probing)");
+    D.probe.forEach(function(x){ if ((x.q||"").trim()) L.push("* " + x.q.trim()); });
+    L.push("");
+    L.push("## ג. הנחיות למראיין בשטח");
+    D.guide.forEach(function(g){ L.push("* " + g); });
+    L.push("");
+    return L.join("\n");
+  }
+
+  function render(){
+    document.querySelectorAll(".modes button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+    document.getElementById("hint").textContent = HINT[mode];
+    document.getElementById("doc").hidden = mode === "copy";
+    document.getElementById("copy").hidden = mode !== "copy";
+    document.getElementById("calib").hidden = mode !== "edit";
+    document.querySelectorAll(".add").forEach(function(b){ b.hidden = mode !== "edit"; });
+    renderMeta();
+    if (mode === "copy") { document.getElementById("mdtext").value = md(); return; }
+    renderHyps(); renderList("warm"); renderList("deep"); renderList("probe"); renderGuide();
+    if (mode === "edit") renderCalib();
+  }
+
+  document.querySelectorAll(".modes button").forEach(function(b){
+    b.addEventListener("click", function(){ mode = b.getAttribute("data-mode"); render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    b.addEventListener("click", function(){ var k = b.getAttribute("data-add"); D[k].push(k === "deep" ? {ref:"", q:"", fu:""} : {q:""}); save(); render(); });
+  });
+
+  function toast(t){ var n = document.getElementById("toast"); n.textContent = t; n.classList.add("on"); setTimeout(function(){ n.classList.remove("on"); }, 2400); }
+  function selectText(){ var ta = document.getElementById("mdtext"); ta.focus(); ta.select(); }
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var t = md();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){ toast("הועתק. מדביקים בקובץ מדריך-ראיונות-שטח.md בריפו"); }, function(){ selectText(); toast("ההעתקה חסומה כאן. הטקסט מסומן: Ctrl/Cmd+C"); });
+    } else { selectText(); toast("הטקסט מסומן: Ctrl/Cmd+C"); }
+  });
+  var dl = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function(d){ dl = d; }, function(){});
+  }
+  document.getElementById("btnDownload").addEventListener("click", function(){
+    var t = md();
+    if (dl) { dl.save({filename:"מדריך-ראיונות-שטח.md", data:t}).then(function(){ toast("הקובץ נשמר"); }, function(){ selectText(); toast("ההורדה בוטלה. אפשר להעתיק מהתיבה"); }); return; }
+    if (window.claude) { selectText(); toast("ההורדה לא זמינה כאן. אפשר להעתיק מהתיבה"); return; }
+    try {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([t], {type:"text/markdown;charset=utf-8"}));
+      a.download = "מדריך-ראיונות-שטח.md"; document.body.appendChild(a); a.click(); a.remove();
+      toast("הקובץ ירד. שומרים אותו בתיקיית תוצרים/ של יום 1");
+    } catch(e) { selectText(); }
+  });
+  document.getElementById("btnReset").addEventListener("click", function(){
+    if (!confirm("לחזור לשאלות שהסוכן הפיק? העריכות בדפדפן הזה יימחקו.")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    D = JSON.parse(JSON.stringify(ORIG)); savedEl.textContent = ""; render(); toast("חזרנו לגרסת הסוכן");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
