@@ -4,7 +4,7 @@
 #   python canva-prep-board.py ops <page_id> [<שם המיזם> <שם הלקוח>] [--clear id1,id2,...]
 #       ← JSON של operations לקריאת edit-design הראשונה: מחיקת הרכיבים שבאו מ-create-design (--clear), הצורות והטקסטים.
 #   python canva-prep-board.py format <page_id> <id1,id2,...>
-#       ← JSON של operations לקריאה השנייה: format_text (גודל, צבע, הדגשה, יישור לימין) לכל טקסט.
+#       ← JSON של operations לקריאה השנייה: format_text (גודל, צבע, הדגשה, יישור לימין — text_align: start, ראו canva.md) לכל טקסט.
 #         המזהים — של רכיבי הטקסט ב-"document" שחזר מהקריאה הראשונה, לפי הסדר שבו הם מופיעים (= הסדר ב-texts של ה-JSON).
 #   python canva-prep-board.py map <page_id> <id1,id2,...>
 #       ← טבלת key → locator_id, ליומן של המיזם (canva/README.md). הסוכן כותב לתיבות התוכן לפיה.
@@ -56,7 +56,7 @@ def pairs(page_id, ids):
 
 def fmt(page_id, ids):
     return [{"type": "format_text", "locator_id": lid,
-             "formatting": {"font_size": t["size"], "color": t["color"], "text_align": "end",
+             "formatting": {"font_size": t["size"], "color": t["color"], "text_align": "start",
                             "font_weight": "bold" if t.get("bold") else "normal", "line_height": 1.4}}
             for t, lid in pairs(page_id, ids)]
 
