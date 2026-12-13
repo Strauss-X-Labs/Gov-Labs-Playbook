@@ -46,7 +46,7 @@
 |---|---|
 | כותרת | `LBgJcW5FvRmPSvr8` — `[שם המיזם]`, `[שם הלקוח]` |
 | **1. בעלי עניין** — יעדים אסטרטגיים | `LBlFrtXjQ1vb7Q8n` |
-| 1 — 4 כרטיסי בעל עניין: `בעל עניין (תפקיד, ואם ידוע — שם) / למה צריך את שיתוף הפעולה שלו / תועלת / חסם` | `LBtqtMCz0vl4M1TQ` · `LB6zqX7zGgXgRpcY` · `LBf0zQV0Qcf9lKB8` · `LB4sSNhDVpKdCV2z` |
+| 1 — 4 כרטיסי בעל עניין: `בעל עניין (תפקיד, ואם ידוע — שם) / למה צריך את שיתוף הפעולה שלו / תועלות 1–3 / חסמים 1–3` | `LBtqtMCz0vl4M1TQ` · `LB6zqX7zGgXgRpcY` · `LBf0zQV0Qcf9lKB8` · `LB4sSNhDVpKdCV2z` |
 | **2. שלבי ההתפתחות**: `שלב N — שם / מטרת השלב` | שלבים 1–5: `LBjX5XjHbhSs3Cf6` · `LBbh3TD90gsr9PTp` · `LBNrvkZq1Gpymwmh` · `LBVzs8VNlQWT3jmF` · `LBy7BDYtFQwwLkXx` |
 | **3. מרכיבי הוצאה**: כותרת הקטגוריה, ושורה לכל מרכיב: `• מרכיב \| קבועה / משתנה \| איך נמדד \| ידוע / הערכה / לא ידוע`. ההסבר לקבועה / משתנה ול"איך נמדד" — בטקסט שמעל הכרטיסים | כוח אדם `LBfH05NvlFyTbQW6` · פיתוח והקמה `LB5fk2VkzWcPPYVw` · AI ותשתיות ענן `LBVp5hLYJgHD6P1J` · שיווק, הטמעה והדרכה `LB2dTDdwKY4g7BgM` · תפעול ושירות `LBj1JBXrJ3BZxqNq` · אחר `LB4z0DyyKQXFrqYT` |
 | שאלות פתוחות לצוות · מקורות ה-Draft 0 | `LBjz8qVjMG6hKLRb` · `LBWPyZCZSCJLWLkg` |
