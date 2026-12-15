@@ -33,16 +33,11 @@
   .mono{font-family:var(--mono); direction:ltr; unicode-bidi:isolate}
   .wrap{max-width:1160px; margin:0 auto; padding:0 24px}
 
-  /* Warning bar */
-  .banner{background:var(--accent); color:var(--ink); font-weight:700; padding:10px 24px;
-    display:flex; align-items:center; justify-content:center; gap:10px; text-align:center; flex-wrap:wrap}
-
   /* Dark header */
   .hero{background:var(--ink); color:#F2F1ED}
   .hero .wrap{padding-top:32px; padding-bottom:48px; display:flex; flex-direction:column; gap:32px}
   .hero-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:14px;
     color:var(--muted-dark); border-bottom:1px solid var(--line-dark); padding-bottom:16px}
-  .hero-top .hl{color:var(--accent)}
   .hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:40px; align-items:center}
   .hero figure{margin:0}
   .hero img{display:block; width:100%; height:420px; object-fit:cover; object-position:50% 30%; border-radius:var(--radius); background:var(--ink-2)}
@@ -69,7 +64,7 @@
   h2{font-size:22px}
   h2 .mono{font-size:14px; color:var(--muted); font-weight:500}
 
-  /* Field-level hypothesis mark — mirrors the marks in the MD card */
+  /* Field-level note — only where the MD card has one (a disagreement, or a basis the team gave). Never "השערה". */
   .hyp{display:inline-block; font-size:12px; font-weight:500; color:var(--muted); border:1px solid var(--muted);
     border-radius:2px; padding:0 6px; margin-inline-start:6px; line-height:1.5; vertical-align:middle}
 
@@ -116,32 +111,25 @@
   @media print{
     body{background:#fff}
     .panel,.insight,.pending,.cell{break-inside:avoid}
-    .banner,.hero,.insight{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .hero,.insight{-webkit-print-color-adjust:exact; print-color-adjust:exact}
   }
 </style>
 </head>
 <body>
 
-<!-- WARNING BAR: keep while the persona is a hypothesis; remove once validated in the field. -->
-<div class="banner" role="note">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
-  <span>פרסונה השערתית — מודל עבודה לבדיקת שטח, לא ממצא מחקרי</span>
-</div>
-
 <header class="hero">
   <div class="wrap">
-    <!-- Mono ID line: persona number (P-01, P-02…) and which side of the market it represents, in English caps. Status: HYPOTHESIS / VALIDATED. -->
+    <!-- Mono ID line: persona number (P-01, P-02…) and which side of the market it represents, in English caps. No status: nothing on the page is marked "hypothesis" (Ariel, 2026-12-15). -->
     <div class="hero-top">
       <span class="mono">PERSONA SHEET · P-[XX] · [SIDE, e.g. CONSUMER SIDE / PRODUCER SIDE]</span>
-      <span class="mono">STATUS: <span class="hl">[HYPOTHESIS]</span></span>
     </div>
     <div class="hero-grid">
       <!-- Portrait: embedded as base64 from the image saved next to the MD card under the same base name (<שם>.jpg / <שם>.png, max 500KB).
            Use data:image/jpeg;base64,… for JPG and data:image/png;base64,… for PNG. Keep the image file next to the MD as its source.
            No image yet → keep the alt/caption and replace src with a visible placeholder note; report the missing image. -->
       <figure>
-        <img src="data:image/jpeg;base64,[BASE64 של <שם>.jpg]" alt="המחשה לפרסונה השערתית — אינה ממצא מחקרי">
-        <figcaption>המחשה לפרסונה השערתית — אינה ממצא מחקרי</figcaption>
+        <img src="data:image/jpeg;base64,[BASE64 של <שם>.jpg]" alt="המחשה לפרסונה — אינה ממצא מחקרי">
+        <figcaption>המחשה לפרסונה — אינה ממצא מחקרי</figcaption>
       </figure>
       <div class="hero-text">
         <!-- Eyebrow: profession + role in short English caps, prefixed with // -->
@@ -151,7 +139,7 @@
         <p class="tagline">[משפט מפתח שמתאר את הפרסונה]</p>
         <!-- Meta: exactly 4 cells. Value in Hebrew, label in English mono. -->
         <div class="meta">
-          <div><div class="k mono">STATUS</div><div class="v">[השערה / מאושש]</div></div>
+          <div><div class="k mono">UPDATED</div><div class="v">[עודכן לאחרונה — מה-MD]</div></div>
           <div><div class="k mono">CREATED</div><div class="v">[איפה/באיזה תהליך נוצרה]</div></div>
           <div><div class="k mono">SUB-TEAM</div><div class="v">[מס' תת־צוות (איזה צד)]</div></div>
           <div><div class="k mono">PLANT</div><div class="v">[ארגון / מפעל, מיקום]</div></div>
@@ -163,9 +151,9 @@
 
 <main class="wrap">
 
-  <!-- HYPOTHESIS MARKS (all sections): wherever the MD card marks a field as a hypothesis, uncertain or disputed,
-       append <span class="hyp">השערה</span> (or the MD's own wording, e.g. "לא ודאי", "במחלוקת") right after that field.
-       Mirror the MD exactly — don't add marks the MD doesn't have and don't drop any it has. -->
+  <!-- FIELD NOTES (all sections): never mark anything "השערה" — at this stage everything is a hypothesis (Ariel, 2026-12-15).
+       Only where the MD card has a note on a field — a disagreement ("במחלוקת") or a basis the team gave ("לא נמדד") —
+       append <span class="hyp">[the MD's wording]</span> right after that field. Mirror the MD exactly. -->
 
   <div class="row">
     <!-- 01 Demographics: label/value rows. Add or remove rows as needed; long values get class="normal". -->
@@ -268,7 +256,7 @@
   <!-- Footer: the MD's "מידע נוסף" (hobby, habit), plus the mono ID line. -->
   <footer>
     <span><strong>מידע נוסף:</strong> [פרט אישי — תחביב / הרגל]</span>
-    <span class="mono">P-[XX] · [HYPOTHESIS] · NOT A RESEARCH FINDING</span>
+    <span class="mono">P-[XX] · [SIDE, as in the ID line]</span>
   </footer>
 
 </main>
