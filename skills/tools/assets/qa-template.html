@@ -11,8 +11,9 @@
   הסוכן ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — מכל שורות ה-MD, לפי הסדר. הנתונים כאן הם דוגמה. העיצוב קבוע. Light theme בלבד.
   example: true רק בדוגמה · venture · updated (תאריך ומאיזה מפגש, למשל "2026-11-26 · יום 7, תהליך 5")
   items: לכל שאלה — n (#) · domain (תחום) · category (חסם שהפך לשאלה / הבהרה / הגדרה / הרחבה) · question · answer ("" = טרם נענתה)
-         owner (אחראי, "" אם טרם נקבע) · source (מקור / עודכן) · mark ("חדש" / "עודכן" / "") — מהעדכון האחרון בלבד
-  סינון: לפי קטגוריה, לפי תחום, "רק חדש ועודכן", וחיפוש חופשי. הסינון נשמר בכתובת (#), כך שאפשר לשלוח קישור לתצוגה מסוננת.
+         stakeholder (בעל עניין, "" אם טרם נקבע) · owner (אחראי, "" אם טרם נקבע) · pitch (בפיץ': "כן" / "לא" / "" לפני יום 8)
+          source (מקור / עודכן) · mark ("חדש" / "עודכן" / "") — מהעדכון האחרון בלבד
+  סינון: לפי קטגוריה, לפי תחום, לפי בעל עניין, "רק מה שבפיץ'", "רק חדש ועודכן", וחיפוש חופשי. הסינון נשמר בכתובת (#), כך שאפשר לשלוח קישור לתצוגה מסוננת.
   לקריאה בלבד — עורכים את ה-MD, לא את הדף.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +66,8 @@
   .cat { background: var(--cbg, var(--navy-soft)); color: var(--cc, var(--muted)); border-radius: 999px; padding: 0 0.65em; font-weight: 700; }
   .dom { color: var(--muted); font-weight: 700; }
   .mark { background: var(--new-bg); color: var(--new); border: 1px solid #f0d48a; border-radius: 6px; padding: 0 0.45em; font-weight: 800; }
+  .pitch { background: var(--c4-bg); color: var(--c4); border-radius: 6px; padding: 0 0.45em; font-weight: 800; }
+  .pitch.out { background: var(--navy-soft); color: var(--muted); }
   .qt { font-size: 1.12em; font-weight: 800; margin: 0 0 0.3em; text-wrap: pretty; }
   .ans { margin: 0; overflow-wrap: anywhere; }
   .ans.open { color: var(--open); font-weight: 700; }
@@ -87,8 +90,10 @@
 <div class="bar"><div class="in">
   <div class="row" id="cats" role="group" aria-label="סינון לפי קטגוריה"><span class="lbl">קטגוריה</span></div>
   <div class="row" id="doms" role="group" aria-label="סינון לפי תחום"><span class="lbl">תחום</span></div>
+  <div class="row" id="stks" role="group" aria-label="סינון לפי בעל עניין"><span class="lbl">בעל עניין</span></div>
   <div class="row">
     <input class="search" id="search" type="search" placeholder="חיפוש בשאלות ובתשובות" aria-label="חיפוש">
+    <label class="toggle" id="pitchwrap"><input type="checkbox" id="pitchonly">רק מה שבפיץ'</label>
     <label class="toggle" id="newwrap"><input type="checkbox" id="newonly">רק חדש ועודכן</label>
     <span class="status" id="status" aria-live="polite"></span>
     <button type="button" class="clear" id="clear" hidden>ניקוי הסינון</button>
@@ -101,14 +106,14 @@
 {
   "example": true,
   "venture": "מיזם לדוגמה",
-  "updated": "דוגמה · יום 7, תהליך 5",
+  "updated": "דוגמה · יום 8, תהליך 3",
   "items": [
-    { "n": 1, "domain": "משתמשים", "category": "חסם שהפך לשאלה", "question": "מה אם מפעל לא רוצה לדווח דרך המערכת?", "answer": "בשלב הראשון הדיווח בטופס הישן נשאר פתוח במקביל. המעבר לחובה רק אחרי שלב 2, כשיש מוקד שירות.", "owner": "נועה", "source": "יום 4 · Red Team", "mark": "" },
-    { "n": 2, "domain": "תקציב", "category": "הרחבה", "question": "למה עלות ה-AI לדיווח היא 1.2 ₪, ומה קורה אם היא פי 3?", "answer": "הערכה: לפי כ-20 אלף טוקנים לדיווח. בקצה הפסימי המחשוב עולה בכ-250,000 ₪ לתקופה, כ-9% מהתחזית.", "owner": "דניאל", "source": "יום 7 · CFO סקפטי", "mark": "חדש" },
-    { "n": 3, "domain": "טכנולוגיה", "category": "הגדרה", "question": "מה זה \"שלד הולך\"?", "answer": "גרסה ראשונה ודקה של המערכת שעוברת מקצה לקצה — מהמסך ועד הנתונים — לפני שמעמיקים בכל רכיב.", "owner": "", "source": "יום 6", "mark": "" },
-    { "n": 4, "domain": "בעלי עניין במשרד", "category": "הבהרה", "question": "מי מאשר את המעבר משלב הפיילוט לשלב המחוזי?", "answer": "", "owner": "", "source": "יום 7 · Roadmap", "mark": "חדש" },
-    { "n": 5, "domain": "תפעול", "category": "חסם שהפך לשאלה", "question": "איך המוקד יעמוד בשיא של תחילת שנת הדיווח?", "answer": "דורש החלטה נוספת של הקבוצה. האפשרויות: תגבור זמני ברבעון הראשון, או פריסת מועדי הדיווח.", "owner": "נועה", "source": "יום 7 · CFO סקפטי", "mark": "עודכן" },
-    { "n": 6, "domain": "משתמשים", "category": "הבהרה", "question": "מה קורה למידע שהמפעל מעלה?", "answer": "נשמר בענן הממשלתי, נגיש רק ליחידה המטפלת, ונמחק לפי מדיניות השמירה של המשרד.", "owner": "דניאל", "source": "יום 4 · PR", "mark": "" }
+    { "n": 1, "domain": "יישום", "category": "חסם שהפך לשאלה", "question": "מה אם מפעל לא רוצה לדווח דרך המערכת?", "answer": "בשלב הראשון הדיווח בטופס הישן נשאר פתוח במקביל. המעבר לחובה רק אחרי שלב 2, כשיש מוקד שירות.", "stakeholder": "ראש אגף פיקוח", "owner": "נועה", "pitch": "כן", "source": "יום 4 · Red Team", "mark": "" },
+    { "n": 2, "domain": "Roadmap ותקציב", "category": "הרחבה", "question": "למה עלות ה-AI לדיווח היא 1.2 ₪, ומה קורה אם היא פי 3?", "answer": "הערכה: לפי כ-20 אלף טוקנים לדיווח. בקצה הפסימי המחשוב עולה בכ-250,000 ₪ לתקופה, כ-9% מהתחזית.", "stakeholder": "סמנכ\"ל תקציבים", "owner": "דניאל", "pitch": "כן", "source": "יום 7 · CFO סקפטי", "mark": "חדש" },
+    { "n": 3, "domain": "טכנולוגי", "category": "הגדרה", "question": "מה זה \"שלד הולך\"?", "answer": "גרסה ראשונה ודקה של המערכת שעוברת מקצה לקצה — מהמסך ועד הנתונים — לפני שמעמיקים בכל רכיב.", "stakeholder": "מנמ\"ר המשרד", "owner": "", "pitch": "לא", "source": "יום 6", "mark": "" },
+    { "n": 4, "domain": "Roadmap ותקציב", "category": "הבהרה", "question": "מי מאשר את המעבר משלב הפיילוט לשלב המחוזי?", "answer": "", "stakeholder": "מנכ\"ל המשרד", "owner": "", "pitch": "כן", "source": "יום 7 · Roadmap", "mark": "חדש" },
+    { "n": 5, "domain": "יישום", "category": "חסם שהפך לשאלה", "question": "איך המוקד יעמוד בשיא של תחילת שנת הדיווח?", "answer": "דורש החלטה נוספת של הקבוצה. האפשרויות: תגבור זמני ברבעון הראשון, או פריסת מועדי הדיווח.", "stakeholder": "ראש אגף פיקוח", "owner": "נועה", "pitch": "לא", "source": "יום 7 · CFO סקפטי", "mark": "עודכן" },
+    { "n": 6, "domain": "טכנולוגי", "category": "הבהרה", "question": "מה קורה למידע שהמפעל מעלה?", "answer": "נשמר בענן הממשלתי, נגיש רק ליחידה המטפלת, ונמחק לפי מדיניות השמירה של המשרד.", "stakeholder": "מנמ\"ר המשרד", "owner": "דניאל", "pitch": "כן", "source": "יום 4 · PR", "mark": "" }
   ]
 }
 </script>
@@ -125,10 +130,14 @@
   var catOf = {}; CATS.forEach(function (c) { catOf[c.name] = c; });
   items.forEach(function (it) { var c = (it.category || "").trim(); if (c && !catOf[c]) { catOf[c] = { name: c, c: "var(--muted)", bg: "var(--navy-soft)" }; CATS.push(catOf[c]); } });
   var DOMS = []; items.forEach(function (it) { var m = (it.domain || "").trim() || "ללא תחום"; if (DOMS.indexOf(m) < 0) DOMS.push(m); });
-  var f = { cat: "", dom: "", q: "", nw: false };
+  var STKS = []; items.forEach(function (it) { var s = stk(it); if (STKS.indexOf(s) < 0) STKS.push(s); });
+  var hasStk = items.some(function (it) { return !!(it.stakeholder || "").trim(); });
+  var f = { cat: "", dom: "", stk: "", q: "", nw: false, pt: false };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function dom(it) { return (it.domain || "").trim() || "ללא תחום"; }
+  function stk(it) { return (it.stakeholder || "").trim() || "טרם נקבע"; }
+  function inPitch(it) { return (it.pitch || "").trim() === "כן"; }
   function isNew(it) { return !!(it.mark || "").trim(); }
   function norm(s) { return (s || "").toLowerCase(); }
 
@@ -136,24 +145,31 @@
   document.title = "שאלות ותשובות" + (d.venture ? " — " + d.venture : "");
   document.getElementById("venture").textContent = d.venture ? "— " + d.venture : "";
   var nNew = items.filter(isNew).length;
-  document.getElementById("meta").textContent = [items.length + " שאלות", nNew ? nNew + " חדשות או מעודכנות" : "", d.updated ? "עודכן: " + d.updated : ""].filter(Boolean).join(" · ");
+  var nPitch = items.filter(inPitch).length;
+  document.getElementById("meta").textContent = [items.length + " שאלות", nPitch ? nPitch + " בפיץ'" : "", nNew ? nNew + " חדשות או מעודכנות" : "", d.updated ? "עודכן: " + d.updated : ""].filter(Boolean).join(" · ");
+  if (!nPitch) document.getElementById("pitchwrap").hidden = true;
   if (!nNew) document.getElementById("newwrap").hidden = true;
 
-  // filters from the URL hash: #cat=…&dom=…&q=…&new=1
+  // filters from the URL hash: #cat=…&dom=…&stk=…&q=…&new=1&pitch=1
   try {
     var h = new URLSearchParams(location.hash.replace(/^#/, ""));
     f.cat = catOf[h.get("cat")] ? h.get("cat") : "";
     f.dom = DOMS.indexOf(h.get("dom")) >= 0 ? h.get("dom") : "";
+    f.stk = hasStk && STKS.indexOf(h.get("stk")) >= 0 ? h.get("stk") : "";
+    f.pt = h.get("pitch") === "1" && nPitch > 0;
     f.q = h.get("q") || ""; f.nw = h.get("new") === "1" && nNew > 0;
   } catch (e) {}
   document.getElementById("search").value = f.q;
   document.getElementById("newonly").checked = f.nw;
+  document.getElementById("pitchonly").checked = f.pt;
 
   function match(it, skip) {
     if (skip !== "cat" && f.cat && (it.category || "").trim() !== f.cat) return false;
     if (skip !== "dom" && f.dom && dom(it) !== f.dom) return false;
+    if (skip !== "stk" && f.stk && stk(it) !== f.stk) return false;
+    if (f.pt && !inPitch(it)) return false;
     if (f.nw && !isNew(it)) return false;
-    if (f.q) { var t = norm([it.question, it.answer, it.domain, it.category, it.owner, it.source].join(" ")); if (t.indexOf(norm(f.q)) < 0) return false; }
+    if (f.q) { var t = norm([it.question, it.answer, it.domain, it.category, it.stakeholder, it.owner, it.source].join(" ")); if (t.indexOf(norm(f.q)) < 0) return false; }
     return true;
   }
 
@@ -167,8 +183,8 @@
   }
 
   function renderChips() {
-    var cats = document.getElementById("cats"), doms = document.getElementById("doms");
-    [cats, doms].forEach(function (r) { while (r.children.length > 1) r.removeChild(r.lastChild); });
+    var cats = document.getElementById("cats"), doms = document.getElementById("doms"), stks = document.getElementById("stks");
+    [cats, doms, stks].forEach(function (r) { while (r.children.length > 1) r.removeChild(r.lastChild); });
     var pool = items.filter(function (it) { return match(it, "cat"); });
     cats.append(chip("", "הכול", pool.length, !f.cat, function () { f.cat = ""; apply(); }));
     CATS.forEach(function (c) {
@@ -182,6 +198,13 @@
       doms.append(chip("dom-chip", m, n, f.dom === m, function () { f.dom = f.dom === m ? "" : m; apply(); }));
     });
     doms.hidden = DOMS.length < 2;
+    var spool = items.filter(function (it) { return match(it, "stk"); });
+    stks.append(chip("dom-chip", "הכול", spool.length, !f.stk, function () { f.stk = ""; apply(); }));
+    STKS.forEach(function (s) {
+      var n = spool.filter(function (it) { return stk(it) === s; }).length;
+      stks.append(chip("dom-chip", s, n, f.stk === s, function () { f.stk = f.stk === s ? "" : s; apply(); }));
+    });
+    stks.hidden = !hasStk;
   }
 
   function hl(node, text) {
@@ -201,19 +224,21 @@
       m.append(el("span", "num", "#" + (it.n != null ? it.n : "")));
       if (it.category) m.append(el("span", "cat", it.category));
       m.append(el("span", "dom", dom(it)));
+      if ((it.pitch || "").trim()) m.append(el("span", "pitch" + (inPitch(it) ? "" : " out"), inPitch(it) ? "בפיץ'" : "ל-Q&A"));
       if (isNew(it)) m.append(el("span", "mark", it.mark));
       var qt = el("h2", "qt"); hl(qt, it.question || "");
       var ans = (it.answer || "").trim();
       var a = el("p", "ans" + (ans ? "" : " open")); if (ans) hl(a, ans); else a.textContent = "טרם נענתה";
       var ft = el("div", "foot");
       var ow = el("span"); ow.append(document.createTextNode("אחראי: ")); if ((it.owner || "").trim()) ow.append(el("b", null, it.owner)); else ow.append(el("span", "none", "טרם נקבע"));
+      if (hasStk) { var sk = el("span"); sk.append(document.createTextNode("בעל עניין: "), el((it.stakeholder || "").trim() ? "b" : "span", (it.stakeholder || "").trim() ? null : "none", stk(it))); ft.append(sk); }
       ft.append(ow);
       if (it.source) ft.append(el("span", null, "מקור: " + it.source));
       card.append(m, qt, a, ft);
       list.append(card);
     });
     if (!shown.length) list.append(el("div", "empty", "אין שאלות בסינון הזה."));
-    var any = f.cat || f.dom || f.q || f.nw;
+    var any = f.cat || f.dom || f.stk || f.q || f.nw || f.pt;
     document.getElementById("status").textContent = any ? "מוצגות " + shown.length + " מתוך " + items.length : "";
     document.getElementById("clear").hidden = !any;
   }
@@ -221,7 +246,7 @@
   function apply() {
     try {
       var p = new URLSearchParams();
-      if (f.cat) p.set("cat", f.cat); if (f.dom) p.set("dom", f.dom); if (f.q) p.set("q", f.q); if (f.nw) p.set("new", "1");
+      if (f.cat) p.set("cat", f.cat); if (f.dom) p.set("dom", f.dom); if (f.stk) p.set("stk", f.stk); if (f.q) p.set("q", f.q); if (f.pt) p.set("pitch", "1"); if (f.nw) p.set("new", "1");
       var s = p.toString(); history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
     } catch (e) {}
     renderChips(); renderList();
@@ -229,7 +254,8 @@
 
   document.getElementById("search").addEventListener("input", function (e) { f.q = e.target.value.trim(); apply(); });
   document.getElementById("newonly").addEventListener("change", function (e) { f.nw = e.target.checked; apply(); });
-  document.getElementById("clear").addEventListener("click", function () { f = { cat: "", dom: "", q: "", nw: false }; document.getElementById("search").value = ""; document.getElementById("newonly").checked = false; apply(); });
+  document.getElementById("pitchonly").addEventListener("change", function (e) { f.pt = e.target.checked; apply(); });
+  document.getElementById("clear").addEventListener("click", function () { f = { cat: "", dom: "", stk: "", q: "", nw: false, pt: false }; document.getElementById("search").value = ""; document.getElementById("pitchonly").checked = false; document.getElementById("newonly").checked = false; apply(); });
 
   renderChips(); renderList();
 })();
