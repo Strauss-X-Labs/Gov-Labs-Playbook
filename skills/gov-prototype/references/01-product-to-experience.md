@@ -98,7 +98,7 @@ Three skins on one layout are not three concepts.
 - two strengths and two risks;
 - how the recovery journey works in it.
 
-In compressed depth, write one row per concept: idea · core moment · strength · risk.
+In a timed step ([SKILL.md §3](../SKILL.md)), write one row per concept: idea · core moment · strength · risk.
 
 **Compare.** Score each criterion from 1 to 5, with one line of evidence or reasoning. Do not decide by sum alone; weigh the criteria the evidence says matter most.
 
@@ -125,7 +125,7 @@ In compressed depth, write one row per concept: idea · core moment · strength 
 
 Write it **before** implementation. It is the contract between planning and building, and the baseline the review checks against. Keep it tight: tables and bullets, not essays.
 
-| # | Section | Full depth | Compressed |
+| # | Section | Full | Timed step (shorter paperwork, same complete prototype) |
 |---|---|---|---|
 | 1 | **Product context** | The service and its owner (generic: "הגורם המזמין", the commissioning body), the MVP question and its parts, and what the prototype must prove | Three lines |
 | 2 | **Audience and user needs** | The personas, with situation, device, literacy and accessibility needs; the job statement; the desired outcomes | Job statement plus outcomes |

@@ -154,7 +154,7 @@ Unless real AI integrations are **explicitly required and authorized**, simulate
 
 ## §11 Accessibility of a conversational interface
 
-- **The transcript** is a log region: `role="log"`, with polite announcements of new messages. Status lines ("בודקת…", checking…) are `role="status"` (WCAG 4.1.3: status messages without moving focus).
+- **The transcript** is a log region: `role="log"`, with polite announcements of new messages. Status lines ("בודקת…", checking…) are `role="status"` (WCAG 4.1.3: status messages without moving focus). **T1:** the template does both by itself, since 2026-12-15.
 - **Focus:** after sending, focus stays in the composer. New components never steal focus. When a component needs the person's action, announce it, and make it the next element in the tab order.
 - **Keyboard:** Enter sends and Shift+Enter makes a new line. Quick replies are buttons in a labelled group. Every component is fully operable with Tab, Enter, Space, the arrow keys and Esc. No keyboard traps (2.1.2).
 - **Names and roles:** each component has an accessible name ("רשימת מסמכים, 3 מתוך 4 התקבלו", document list, 3 of 4 received). Locked components announce their submitted values.

@@ -6,7 +6,7 @@ description: "Designs, builds and reviews distinctive, high-fidelity, interactiv
 # Gov Prototype: design, build and review government web prototypes
 
 > Source: Ariel's directive, 2026-12-15, not in the repo. The kit specification covers chat-first, not chat-only; the gov.il identity; the plan, build, review and all modes; the design-quality loop; and the weighted scorecard. The kit adapts the external sources listed in [references/06-source-library.md](references/06-source-library.md). Binding playbook decisions: [עיצוב ה-Prototype](../../04-AI/פרומפטים/עיצוב-ה-Prototype.md) (Ariel, 2026-12-02), [מערכת העיצוב הממשלתית (IGDS)](../../03-ידע/סטנדרטים/מערכת-העיצוב-הממשלתית-IGDS.md), and the template [prototype.html](../tools/assets/mvp/prototype.html).
-> **Status: written 2026-12-15. Not yet run. The Day 5 flow does not invoke it yet. The proposed wiring is in [INTEGRATE.md](INTEGRATE.md).**
+> **Status: written 2026-12-15, and on the same day wired into Day 5: the [MVP agent](../../04-AI/סוכנים/MVP-שאלה-רכיבים-ומסכים.md) loads it in tasks 5 and 6. The day's flow did not change. Decisions and changes: [INTEGRATE.md](INTEGRATE.md). Not yet run.**
 
 This skill turns accelerator outputs into a distinctive, working, verified prototype of a government digital service. It is a **practice library**: how to think, design, build and check. It does **not** replace the playbook process or the agent task that invoked it. Those keep their inputs, outputs, timing, gates and chat-message format.
 
@@ -18,7 +18,7 @@ This skill turns accelerator outputs into a distinctive, working, verified proto
    - **Playbook repo:** `04-AI/` and `תבנית-מיזם/` are at the root. Playbook paths are relative to the root. Do not open a venture repo unless you were asked by name ([rule 13](../../איך-תורמים.md)).
    - **Venture repo:** the playbook is under `.playbook/`. Every playbook path in this kit gets the `.playbook/` prefix, and this kit is at `.playbook/skills/gov-prototype/`. Venture outputs go only to `01-ימים/NN-<day>/תוצרים/` or `01-ימים/NN-<day>/רפרנס-מנחה/`. Never edit `.playbook/`.
    - Paths inside this kit (`references/...`) are relative to this folder.
-2. **Pick the mode** (§2) and the **depth** (§3), and identify the **target** (§4). Tell the user all three in one line, then continue. Do not ask about them unless the request is genuinely ambiguous.
+2. **Pick the mode** (§2), note whether this is a **timed step** (§3), and identify the **target** (§4). Tell the user all three in one line, then continue. Do not ask about them unless the request is genuinely ambiguous.
 3. **Apply this precedence.** When two sources disagree, the higher one wins, and you record the conflict in the review document:
    1. The user's explicit instruction in this conversation.
    2. The invoking playbook process and agent task: inputs, output paths, time budget, whether questions are allowed, approval gates, and message format. Example: [MVP agent](../../04-AI/סוכנים/MVP-שאלה-רכיבים-ומסכים.md), tasks 5 and 6.
@@ -46,20 +46,33 @@ The first word of the request is the mode if it is one of these. Otherwise infer
 | Mode | Runs steps | Needs | Produces | Stops when |
 |---|---|---|---|---|
 | `plan` | 1–6 | Accelerator outputs (§5 step 1) | `prototype-design-brief.md` | The brief is written. No code. |
-| `build` | 7, plus a quick self-check | A design brief. If none exists, run a **compressed** `plan` first and say so. | The prototype | Every slice in the brief is built and the self-check passes. |
+| `build` | 7, plus a quick self-check | A design brief. If none exists, run `plan` first and say so. | The prototype | Every slice in the brief is built and the self-check passes. |
 | `review` | 8–9 (10 only if fixes were requested) | A runnable prototype | `prototype-review.md`, with a scorecard and a defect list | The review is written. Edit nothing unless fixes were requested. |
 | `all` | 1–10 | Accelerator outputs | Brief, prototype and review | The completion gate in §7 passes, or the budget is spent and the remaining issues are reported honestly. |
 
 **Improving an existing prototype:** read its current design first: the `design.concept` and `design.css` in the template, or the token and theme files in code. **Refinement preserves its visual language.** Redesign only if the review shows the concept itself fails, or the user asks, and record that decision.
 
-## 3. Depth
+## 3. Timed steps: the prototype is never partial
 
-| Depth | When | Budget and shape |
-|---|---|---|
-| **Compressed** | Inside a timed playbook step (example: Day 5 task 5, during the lunch break; the agent's share is about 25–30 minutes), or when the user asks for speed | Concepts as a three-row comparison table with no narrative. A short brief (the "compressed" column in [01 §6](references/01-product-to-experience.md)). At least **one** full critique-and-fix loop. Rendered checks on the main viewports only. A short review. **No questions** if the invoking task forbids them: decide, and mark the decision "פתוח" (open) for the team. |
-| **Full** | Standalone runs, venture build phase, demo preparation | Everything in this file, and up to three critique-and-fix loops or until the target score is reached. |
+**The prototype is always complete and final. Never an interim, partial or "we'll finish it later" version** (Ariel, 2026-12-15). Every journey in the brief runs end to end, every state is designed, and the core moment gets its full treatment. That holds in every context.
 
-Never drop these, at any depth: the evidence ledger, the recovery journey, the state model, browser verification (or an explicit "not verified"), the blocker check, and honest scores.
+**In a timed playbook step**, only the **paperwork** gets shorter. Example: Day 5 task 5, during the lunch break, where the agent runs with no questions and the day's flow must not change.
+- The concepts are a three-row comparison table, with no narrative.
+- The brief uses the "timed step" column in [01 §6](references/01-product-to-experience.md).
+- At least **one** full verify, critique and fix loop.
+- The review is short.
+- **No questions** if the invoking task forbids them: decide, and mark the decision "פתוח" (open) for the team.
+
+**Elsewhere** (standalone runs, the venture's build phase, demo preparation): full paperwork, and up to three critique-and-fix loops, or until the target score is reached.
+
+**Never cut, in any context:**
+- the complete prototype;
+- the evidence ledger;
+- the recovery journey;
+- the state model;
+- browser verification, or an explicit "not verified";
+- the blocker check;
+- honest scores.
 
 ## 4. Targets
 
@@ -149,15 +162,15 @@ At every step, **load the listed reference sections now and read them in full**,
 | File | Content | Where |
 |---|---|---|
 | The prototype | T1: `Prototype.html` from the template · T2: in the project's stack | The path the invoking process sets (Day 5: `01-ימים/05-Design-Sprint/תוצרים/Prototype.html`) |
-| `prototype-design-brief.md` | The design brief ([01 §6](references/01-product-to-experience.md)) | The invoking process decides. If none: in a venture, the day's `רפרנס-מנחה/`; standalone, next to the prototype. A proposed Hebrew name is in [INTEGRATE.md](INTEGRATE.md). |
-| `prototype-review.md` | Verification, critique, scorecard, limitations ([05 §8](references/05-build-and-polish.md)) | Same as the brief |
+| The design brief | [01 §6](references/01-product-to-experience.md) | **Day 5:** `01-ימים/05-Design-Sprint/רפרנס-מנחה/Prototype-בריף-עיצוב.md`. Elsewhere: the path the invoking process sets; if none, `prototype-design-brief.md` (in a venture, in the day's `רפרנס-מנחה/`; standalone, next to the prototype). |
+| The review | Verification, critique, scorecard, limitations ([05 §8](references/05-build-and-polish.md)) | **Day 5:** `01-ימים/05-Design-Sprint/רפרנס-מנחה/Prototype-סקירה.md`. Elsewhere: as for the brief, `prototype-review.md`. |
 | Screenshots | Evidence for the review | A temporary or scratch folder. **Never commit them.** The review cites them by file name. |
 
-Every `.md` file starts with the line `> נוצר ע"י: gov-prototype — <mode> · <date> · מקורות: <files read>`, which records the creator, the mode, the date and the files read. In the playbook flow, the invoking agent's rules on HTML, sharing and publishing also apply.
+Every `.md` file starts with the line `> נוצר ע"י: gov-prototype — <mode> · <date> · מקורות: <files read>`, which records the creator, the mode, the date and the files read. **The brief and the review are working files: Markdown only, with no HTML and no publishing.** The MVP agent states this exception explicitly. The prototype itself follows the invoking agent's rules on sharing and publishing.
 
 ## 7. Completion gate
 
-**These blockers override any score.** Do not call the prototype complete, ready or "מוכן" (ready) while any of them holds:
+**These blockers override any score.** Do not call the prototype complete, ready or "מוכן" (ready) while any of them holds. **In a timed step, fix them in the same run.** A prototype is not handed over with a blocker. If one truly cannot be fixed in the run, report it under "חסר" (missing), never as ready.
 
 1. The primary journey is broken: a dead end, an unwired step, or a crash.
 2. A misleading government claim: an official emblem, a gov.il logo or URL, an implied real submission, approval or decision, or a claim of formal compliance without evidence.
@@ -165,7 +178,7 @@ Every `.md` file starts with the line `> נוצר ע"י: gov-prototype — <mode
 4. A privacy violation: real personal data, or data collected beyond the scenario's need.
 5. A placeholder or invented fact presented as real.
 
-**Then the target:** an overall score of at least 85/100 **and** at least 4/5 in every category ([05 §7](references/05-build-and-polish.md)). This is an internal quality target, not an official standard.
+**Then the target:** an overall score of at least 85/100 **and** at least 4/5 in every category ([05 §7](references/05-build-and-polish.md)). This is an internal quality target, not an official standard. **A score below the target does not block** the playbook's "מוכן לעיצוב" (ready for design); it is reported under "חסר / להכרעה" (missing or to decide). Only blockers block.
 
 **Honesty:**
 - Every score cites evidence.

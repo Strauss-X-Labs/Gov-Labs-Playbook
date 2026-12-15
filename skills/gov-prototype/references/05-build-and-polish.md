@@ -22,9 +22,9 @@ Used at steps 6–10 of [SKILL.md](../SKILL.md).
 5. **States are screens.** Map the brief's state model ([03 §3](03-conversational-visual-ui.md)) to screen codes. Transitions are `to` (and `data-to`), or `auto: { to, after }` for working states. A lock screen with `push` shows proactive messages. `status` says what the agent is doing.
 6. **"Every control works" in T1:**
    - every element that looks interactive on a `path` screen has a `to` to an existing screen;
-   - a control the brief specifies but gives no destination **cannot be removed** (content is fixed) and has no disabled state in the template, so report it as a **gap** ("control without destination", screen, which control);
+   - a control the brief specifies but gives no destination **cannot be removed** (content is fixed). Give it a `to` to the existing screen the brief intends. Or, if it is deliberately unavailable, express that with the existing blocks: a `card` without `to`, with a badge saying when it becomes available, or a `notice` with the reason. Otherwise report it as a **gap** ("control without destination", screen, which control);
    - a gap on the hero journey is **P0**; elsewhere it is **P2**.
-7. **States the experience needs but the brief lacks** (recovery, error, correction): **do not invent screens.** List them as gaps for the team, with the proposed screen ("A5e: the unreadable upload, from scenario 3"). Show recovery inside existing screens where the brief allows it (an `upload` with `state: "fix"`, a `notice`). See [INTEGRATE.md](../INTEGRATE.md) for the proposed change that lets the brief carry recovery screens.
+7. **Recovery states come from the content, never invented.** The MVP agent's task 5 maps at least one recovery state on the path when the content already has one: a state of a selected component (an upload "צריך תיקון", needs fixing) or the scenario's `handoff`. It becomes its own screen in the brief, or a state inside an existing screen (an `upload` with `state: "fix"`, a `notice`). **What the content does not have is not invented.** List it as a gap for the team, with the proposed screen ("A5e: the unreadable upload, from scenario 3").
 8. **Zero template warnings:** no `to` or `data-to` pointing to a missing screen, no code in `path` without a screen, valid JSON.
 9. **Identity:** service name, mark letter, "אב-טיפוס" (prototype). No emblem, no gov.il logo or URL ([04 §3](04-gov-il-design-system.md)).
 
@@ -73,7 +73,7 @@ Every visible control **works**, is **explicitly disabled with a visible reason*
 
 1. **Playwright MCP**, if its `browser_*` tools are present in this session and the user allows browser use. Useful tools: `browser_navigate`, `browser_resize`, `browser_take_screenshot`, `browser_snapshot` (the accessibility tree: names, roles, focus), `browser_click`, `browser_type`, `browser_press_key`, `browser_console_messages`, `browser_evaluate`, `browser_emulate_media` (reduced motion). If it refuses `file://` URLs, serve the folder locally (§1, T2, step 5).
 2. **Another browser tool already in the session.** If it drives the person's own browser, ask first. Work in a new tab and open only the local prototype.
-3. **[html-preview.sh](../../tools/html-preview.sh)**: headless screenshots at a given width, **with no interaction**. It takes a file path only, so it captures the template's start screen. For another T1 screen, open `Prototype.html#A3` with a browser tool, or capture a **temporary copy in a scratch folder** with `start` set to that code, and delete the copy afterwards.
+3. **[html-preview.sh](../../tools/html-preview.sh)**: headless screenshots at a given width, **with no interaction**. For a specific T1 screen, pass `Prototype.html#A3`. A screen with `auto` advances by itself after a few seconds, so its capture may show the next screen. Interaction (journeys, keyboard) is then **not verified**: write the manual checklist.
 4. **None available:** **visual verification is incomplete.** Say so in the review and the report, and write the manual checklist (below) for the person to run.
 
 **Never install** a browser tool or MCP server yourself. If verification is weak because none is available, recommend one in the report ([README.md](../README.md)).
@@ -163,7 +163,7 @@ Write it into the review for the person to run:
    Don't perfect one corner while the rest is below the bar.
 2. **Fix at the narrowest correct level:** a missing token, a component that should be shared, or a local defect.
 3. **Re-capture the same screenshots** at the same viewports, **and re-run the journeys.** A fix that wasn't re-verified is reported as "not verified".
-4. **Loop budget:** compressed depth, at least one full loop; full depth, until the target is met or three loops are done. Then report what remains, honestly.
+4. **Loop budget:** in a timed step, at least one full loop; elsewhere, until the target is met or three loops are done. Then report what remains, honestly. **Blockers are always fixed before hand-over** ([SKILL.md §7](../SKILL.md)).
 5. **Refinement preserves.** Polishing keeps the visual world. If the concept itself fails, say so, and recommend a redesign; don't smuggle one in.
 
 ## §7 The quality scorecard
