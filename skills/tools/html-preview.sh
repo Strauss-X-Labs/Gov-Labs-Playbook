@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # צילום של קובץ HTML בדפדפן ללא ממשק, כדי לבדוק אותו לפני שמוסרים: נכנס לרוחב? קריא? אין גלילה אופקית?
-# שימוש: bash html-preview.sh <קובץ.html> <פלט.png> [רוחב, ברירת מחדל 1920] [גובה, ברירת מחדל 1080]
+# שימוש: bash html-preview.sh <קובץ.html>[#A3] <פלט.png> [רוחב, ברירת מחדל 1920] [גובה, ברירת מחדל 1080]
+# #A3 — מסך מסוים ב-Prototype. מסך עם auto עובר לבד אחרי כמה שניות, ולכן הצילום עשוי להראות את המסך שאחריו.
 # הצילום הוא לבדיקה בלבד — לא שומרים אותו ב-repo. דורש Chrome, Edge או Chromium. נתיב אחר: CHROME=<נתיב> bash ...
 set -euo pipefail
 
-in="${1:?חסר קובץ HTML}"; out="${2:?חסר נתיב פלט}"; width="${3:-1920}"; height="${4:-1080}"
+arg="${1:?חסר קובץ HTML}"; out="${2:?חסר נתיב פלט}"; width="${3:-1920}"; height="${4:-1080}"
+in="${arg%%#*}"; frag=""; case "$arg" in *"#"*) frag="#${arg#*#}" ;; esac
 [ -f "$in" ] || { echo "לא נמצא: $in" >&2; exit 1; }
 
 find_browser() {
@@ -31,6 +33,6 @@ abs="$(cd "$(dirname "$in")" && pwd)/$(basename "$in")"
 mkdir -p "$(dirname "$out")"
 "$browser" --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=6000 \
   --window-size="$width,$height" --screenshot="$(native "$out")" \
-  "file:///$(native "$abs" | sed 's#^/##')" >/dev/null 2>&1 || true
+  "file:///$(native "$abs" | sed 's#^/##')$frag" >/dev/null 2>&1 || true
 [ -s "$out" ] || { echo "הדפדפן לא יצר צילום. פתחו את הקובץ בדפדפן ובדקו בעין." >&2; exit 3; }
 echo "$out"
