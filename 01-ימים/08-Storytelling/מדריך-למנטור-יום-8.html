@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יום הסטוריטלינג</title>
+<meta name="description" content="מדריך למנטור ליום ה-Storytelling של Gov-Labs 2.0: ראלי שאלות ותשובות, הפתיחה החזקה, הפיץ' של 840 מילים שהמוח כותב, מה אומרים למוח ואילו קבצים נוצרים.">
+<!--
+  מדריך למנטור ליום 8 — תצוגה. המקור: מדריך-למנטור-יום-8.md, באותה תיקייה. לא עורכים את הקובץ הזה ידנית:
+  משנים את ה-MD, ומבקשים מסוכן ה-AI: "תבנה מחדש את מדריך-למנטור-יום-8.html מה-MD, ופרסם לאותו קישור".
+  שפה גרפית: כמו ימים 1 ו-4–7 — שטראוס אסטרטגיה (s-strategy.com): נייבי, פלום, ענבר, טורקיז. גופן: Calibri בלבד.
+  הדף המפורסם (לשיתוף): https://claude.ai/artifact/TeBTpcP5gXUVdpF4tk8e7P
+  אחרי כל עדכון — קומיט ו-PR כמו כל שינוי בפלייבוק.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; }
+.page { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(30px, 4.6vw, 42px); font-weight: 700; margin-bottom: 10px; }
+h2 { font-size: 27px; font-weight: 700; margin-bottom: 4px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 6px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 19px; font-weight: 700; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 72ch; margin-bottom: 16px; }
+.meta { color: var(--muted); font-size: 15px; margin-bottom: 14px; max-width: 76ch; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+
+/* עקרונות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; }
+nav.jump a:hover { border-color: var(--amber); background: var(--amber-soft); }
+
+/* שלושה דברים */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.card { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5; }
+.card h4 { font-size: 16px; margin-bottom: 6px; }
+.card ul { margin: 0; padding-inline-start: 16px; }
+.card li { margin-bottom: 3px; }
+.tree { font-size: 14.5px; line-height: 1.6; background: var(--soft); border-radius: 8px; padding: 8px 12px; margin: 6px 0 8px; }
+.tree div { display: flex; justify-content: space-between; gap: 10px; }
+.tree .t { color: var(--teal-ink); font-weight: 700; }
+.tree .m { color: var(--amber-ink); font-weight: 700; }
+.tree small { color: var(--muted); font-size: 13.5px; }
+.say { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 6px 10px; font-size: 14.5px; margin: 6px 0; }
+.say b { color: var(--amber-ink); margin-inline-end: 4px; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 14px; }
+.roles span { background: var(--navy-soft); border-radius: 999px; padding: 3px 12px; }
+.roles span b { color: var(--blue); }
+
+/* רצועת סדר היום */
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 14px 0 4px; }
+.strip a { text-decoration: none; color: var(--ink); font-size: 13.5px; line-height: 1.3; border: 1px solid var(--rule); border-top: 3px solid var(--blue); border-radius: 8px; padding: 6px 10px; display: grid; gap: 1px; align-content: start; }
+.strip a.pre, .strip a.post { border-top-color: var(--rule); background: var(--soft); }
+.strip a:hover { border-color: var(--amber); }
+.strip .tm { font-size: 12px; color: var(--muted); white-space: nowrap; unicode-bidi: isolate; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 18px; font-size: 13.5px; color: var(--muted); }
+.legend .k::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; border: 1px solid; }
+.legend .manual::before { background: var(--navy-soft); border-color: var(--blue); }
+.legend .input::before { background: var(--soft); border-color: var(--muted); }
+.legend .team::before { background: var(--teal-soft); border-color: var(--teal); }
+.legend .mentor::before { background: var(--amber-soft); border-color: var(--amber); }
+
+/* ציר הזמן */
+.timeline { position: relative; display: grid; gap: 14px; }
+.timeline::before { content: ""; position: absolute; top: 22px; bottom: 22px; inset-inline-start: 21px; width: 2px; background: var(--rule); }
+.stage { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; scroll-margin-top: 16px; }
+.node { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: var(--plum); font-size: 19px; font-weight: 700; position: relative; z-index: 1; }
+.stage.pre .node, .stage.post .node { background: var(--bg); border: 2px dashed var(--muted); color: var(--muted); }
+.body { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 12px; min-width: 0; }
+.stage.key .body { border: 2px solid var(--amber); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.time { font-size: 13.5px; color: var(--blue); font-weight: 700; unicode-bidi: isolate; }
+.goal { font-size: 15px; color: var(--muted); margin: 2px 0 6px; }
+.who { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.who span { font-size: 12.5px; border: 1px solid var(--rule); border-radius: 999px; padding: 0 9px; color: var(--muted); }
+.who .lead-role { border-color: var(--blue); color: var(--blue); font-weight: 700; }
+.stage .say { margin: 0 0 10px; }
+.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cell { border-radius: 10px; padding: 9px 12px 8px; font-size: 14.5px; line-height: 1.45; border: 1px solid var(--rule); min-width: 0; }
+.lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .03em; margin-bottom: 4px; }
+.cell ul { margin: 0; padding-inline-start: 15px; }
+.cell li { margin-bottom: 2px; }
+.cell.manual { background: var(--navy-soft); border-color: #D3DBE7; }
+.cell.manual .lbl { color: var(--blue); }
+.cell.input { background: var(--soft); }
+.cell.input .lbl { color: var(--muted); }
+.cell.output { padding: 0; border: 0; display: grid; gap: 6px; align-content: start; }
+.out { border-radius: 10px; padding: 8px 12px 7px; border: 1px solid; }
+.out.team { background: var(--teal-soft); border-color: #BFE0D8; }
+.out.team .lbl { color: var(--teal-ink); }
+.out.mentor { background: var(--amber-soft); border-color: #F3DFA6; }
+.out.mentor .lbl { color: var(--amber-ink); }
+.out.none { border: 1px dashed var(--rule); color: var(--muted); font-size: 14px; }
+.cell.tips .lbl { color: var(--plum); }
+.fallback { margin-top: 6px; border-top: 1px dashed var(--rule); padding-top: 5px; font-size: 13.5px; color: var(--muted); }
+.fallback q { display: block; quotes: "„" "“"; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; margin-top: 3px; }
+.file { font-weight: 700; color: var(--ink); unicode-bidi: isolate; }
+.flag { color: var(--amber-ink); font-weight: 700; }
+
+/* טבלאות ורשימות */
+.table-wrap { overflow-x: auto; margin: 10px 0 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--rule); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+ul.flags { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+ul.flags li { font-size: 15px; line-height: 1.45; padding-inline-start: 16px; position: relative; }
+ul.flags li::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--amber); }
+ul.flags b { color: var(--plum); }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .principles, .cards3, .two { grid-template-columns: minmax(0, 1fr); }
+  ul.flags { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .page { padding: 22px 16px 56px; }
+  .cells { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+  .node { width: 36px; height: 36px; font-size: 16px; }
+  .timeline::before { inset-inline-start: 17px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { font-size: 11pt; }
+  .body, .card, .cell { break-inside: avoid; }
+  nav.jump, .strip { display: none; }
+  .principle, .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="eyebrow">Gov-Labs 2.0 · יום 8 · מדריך למנטור</p>
+  <h1>יום הסטוריטלינג: איך זה הולך לעבוד</h1>
+  <p class="lead">בסוף היום הקבוצה יוצאת <b>עם טקסט, לא עם מצגת</b>: כ-840 מילים, 7 דקות, בשלושה דוברים, שהקבוצה מסכימה עליו. ועם <b>Q&amp;A שעבר ראלי</b>, שבו מסומן מה חייב להיענות בתוך הפיץ'.</p>
+  <div class="principles">
+    <div class="principle"><b>Q&amp;A לפני פיץ'.</b>השאלות הן הנבלים של בעלי העניין. קודם מתאמנים עליהן, ומסמנים מה נכנס לפיץ'. אחרי הראלי, הפיץ' כמעט כותב את עצמו.</div>
+    <div class="principle"><b>המוח כותב, האנשים מתאמנים.</b>המוח כותב טיוטה של 840 מילים מכל מה שב-repo. עיקר היום הוא אימון בקול, לא קריאה מהמסך.</div>
+    <div class="principle"><b>מילים שחורות על דף לבן.</b>אין עיצוב ביום. לא יוצאים לעיצוב בלי סגירה הרמטית של הטקסט ואישור מנטור.</div>
+  </div>
+  <nav class="jump" aria-label="ניווט">
+    <a href="#before">לפני שמתחילים</a><a href="#flow">מהלך היום</a><a href="#feed">מה אומרים למוח</a><a href="#files">אילו קבצים נוצרים</a><a href="#gaps">כשחסר קלט</a><a href="#flags">נורות אזהרה</a><a href="#open">מה עוד פתוח</a>
+  </nav>
+</header>
+
+<section id="before">
+  <h2>לפני שמתחילים</h2>
+  <div class="cards3">
+    <div class="card">
+      <h4>איפה הכול נשמר</h4>
+      <div class="tree">
+        <div><span><b>תיקיית היום</b></span><small class="rng">08-Storytelling</small></div>
+        <div><span class="t">תוצרים/</span><small>שני הקבצים של היום</small></div>
+        <div><span>קובץ ה-Q&amp;A</span><small>מיום 4 · היום: ראלי וסימון</small></div>
+        <div><span>מצגת פיץ' וערכת דמו</span><small>הטקסט</small></div>
+      </div>
+      <p>המוח רואה רק מה שב-repo. הוא כותב את הפיץ' מכל התוצרים מיום 1, לא מחומרים מצורפים.</p>
+    </div>
+    <div class="card">
+      <h4>איך מדברים עם המוח</h4>
+      <p>פותחים את ה-repo של המיזם ומדברים בשפה חופשית. משפטי המפתח מופיעים <a href="#feed">בטבלה למטה</a>.</p>
+      <div class="say"><b>אומרים:</b>תעדכן את ה-Q&amp;A.</div>
+      <div class="say"><b>אומרים:</b>תכתוב את הפיץ'.</div>
+    </div>
+    <div class="card">
+      <h4>מה צריך להיות מוכן</h4>
+      <ul>
+        <li><b>ה-Q&amp;A:</b> לכל שאלה תשובה, תחום ואחראי (<a href="../07-Roadmap/תהליכים/5-עדכון-Q&amp;A-וחלוקת-אחריות.md">יום 7</a>). הצוות כבר מכיר אותו.</li>
+        <li><b>המוח שלם:</b> כל התוצרים מיום 1 ב-MD.</li>
+        <li><b>הניסוי בפרומפט</b> הורץ על המיזם לפחות פעם אחת.</li>
+        <li><b>Dry Run מול דורין</b>, עם כל המנטורים.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="roles">
+    <span><b>דורין</b> ההסברים במליאה · מאמנת בחדרים "ברמת המילה"</span>
+    <span><b>המנטור/ית</b> צמוד/ה לקבוצה · מוביל/ה את הראלי · מפעיל/ה את המוח</span>
+    <span><b>האחראים בצוות</b> כל אחד עונה בתחום שלו</span>
+    <span><b>שלושת הדוברים</b> נבחרים בצהריים · כל אחד מלטש את החלק שלו</span>
+    <span>מפגש פיזי · <span class="rng">09:10–16:30</span></span>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>מהלך העבודה, שלב אחר שלב</h2>
+  <p class="meta">בכל שלב: מה עושים בידיים, מה צריך להיות מוכן ומה עושים כשחסר, מה יוצא, ומה חשוב לכם.</p>
+
+  <div class="strip" aria-label="סדר היום">
+    <a class="pre" href="#s1"><span class="tm">לפני</span>ה-Q&amp;A מוכן, במשפחות</a>
+    <a class="pre" href="#s2"><span class="tm">לפני</span>ניסוי בפרומפט · Dry Run</a>
+    <a href="#s3"><span class="tm"><span class="rng">09:10</span></span>פתיחה אנרגטית</a>
+    <a href="#s4"><span class="tm">כ-10 דק'</span>גיבור, נבל ומנטור</a>
+    <a href="#s5"><span class="tm">כ-10 דק'</span>כלים לשאלות קשות</a>
+    <a href="#s6"><span class="tm"><span class="rng">10:10–12:00</span></span>ראלי שאלות ותשובות</a>
+    <a href="#s7"><span class="tm">עד <span class="rng">12:00</span></span>סימון לפיץ'</a>
+    <a href="#s8"><span class="tm"><span class="rng">12:00–12:30</span></span>מליאה: שאלות מול קהל</a>
+    <a href="#s9"><span class="tm"><span class="rng">12:30–13:15</span></span>צהריים · דוברים</a>
+    <a href="#s10"><span class="tm"><span class="rng">13:15–14:15</span></span>פתיחה חזקה</a>
+    <a href="#s11"><span class="tm"><span class="rng">14:15–15:00</span></span>המוח כותב</a>
+    <a href="#s12"><span class="tm">עד <span class="rng">15:30</span></span>ליטוש</a>
+    <a href="#s13"><span class="tm"><span class="rng">15:30–16:30</span></span>קריאה · חזרת קריאה</a>
+    <a class="post" href="#s14"><span class="tm">אחרי היום</span>סגירה ועיצוב</a>
+  </div>
+  <div class="legend">
+    <span class="k manual">עבודה ידנית</span>
+    <span class="k input">קלט שצריך להיות מוכן</span>
+    <span class="k team">פלט: תוצרים לקבוצה</span>
+    <span class="k mentor">פלט: לכם</span>
+  </div>
+
+  <div class="timeline">
+
+    <article class="stage pre" id="s1">
+      <div class="node">1</div>
+      <div class="body">
+        <div class="head"><h3>ה-Q&amp;A מוכן, במשפחות</h3><span class="time">לפני היום</span></div>
+        <p class="goal">כשמגיעים ליום, הראלי כבר יכול לרוץ: יש שאלות, יש תשובות, יש אחראים, והצוות ראה אותן.</p>
+        <div class="who"><span class="lead-role">המנטור/ית</span><span>הצוות</span></div>
+        <div class="say"><b>אומרים:</b>תעדכן את ה-Q&amp;A.</div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>עוברים על ה-Q&amp;A עם הצוות. כל אחראי מכיר את התשובות בתחום שלו.</li>
+            <li>מסדרים את השאלות ל<b>משפחות</b> לראלי: עסקי-מוצרי · טכנולוגי · Roadmap ותקציב · יישום. "זה רק רעיון מסדר", ואפשר גם חמש.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li><span class="file">קובץ-Q&amp;A.md</span>, עם תחום ואחראי לכל שאלה.</li></ul>
+            <div class="fallback">שאלה בלי תשובה נכנסת עם "טרם נענתה". תחום בלי אחראי: מחלקים עכשיו, לא ביום.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>ה-Q&amp;A מעודכן · תצוגת ה-HTML שלו, עם סינון לפי תחום, לראלי.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>המשפחות נשענות על עמודת <b>התחום</b> בקובץ. בראלי פותחים את תצוגת ה-HTML מסוננת לפי תחום.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage pre" id="s2">
+      <div class="node">2</div>
+      <div class="body">
+        <div class="head"><h3>ניסוי בפרומפט ו-Dry Run</h3><span class="time">לפני היום</span></div>
+        <p class="goal">לוודא שהמוח מספיק כדי לכתוב פיץ', ושכל המנטורים מגיעים עם אותה הבנה של היום.</p>
+        <div class="who"><span class="lead-role">המנטור/ית</span><span>דורין, ב-Dry Run</span></div>
+        <div class="say"><b>אומרים:</b>תכתוב את הפיץ'. (ניסוי)</div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>מריצים את <a href="../../04-AI/פרומפטים/מאסטר-פרומפט-סטוריטלינג.md">המאסטר פרומפט</a> על המיזם, וקוראים את השיקוף: מה הסוכן מצא, ומה הוא שואל.</li>
+            <li>Dry Run עם דורין וכל המנטורים.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>המוח · ה-Q&amp;A.</li></ul>
+            <div class="fallback">הסוכן שואל על משהו שאמור להיות ב-repo? המוח לא שלם. משלימים לפני היום.</div></div>
+          <div class="cell output">
+            <div class="out mentor"><span class="lbl">לכם</span>רשימת מה שחסר במוח · הבנה משותפת של היום.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><span class="flag">פתוח: טבלת הגיבור לפני היום.</span> לא הוכרע אם מכינים "בריף 0" ומתקפים עם הקבוצה. עד שיוכרע, לא מכינים איתם.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s3">
+      <div class="node">3</div>
+      <div class="body">
+        <div class="head"><h3>פתיחה אנרגטית</h3><span class="time rng">09:10</span></div>
+        <p class="goal">אנרגיה, וטעימה ממה זה סטוריטלינג.</p>
+        <div class="who"><span class="lead-role">דורין</span><span>במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>עבודה בשלשות, כמה שקפים קצביים, ותרגיל של הצגה עצמית.</li></ul></div>
+          <div class="cell output"><div class="out none">אין פלט</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s4">
+      <div class="node">4</div>
+      <div class="body">
+        <div class="head"><h3>גיבור, נבל ומנטור</h3><span class="time">כ-10 דקות</span></div>
+        <p class="goal">המעבר של הפריזמה: מסיפור המשתמש לסיפור בעלי העניין.</p>
+        <div class="who"><span class="lead-role">דורין</span><span>במליאה</span><span>הצוות לא ממלא כלום</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>את סיפור א' (המשתמש, הבעיה, המיזם) הצוות כבר יודע.</li>
+            <li>מה שחדש: ב-Demo Day עומדים מול בעלי העניין, והם הגיבורים החדשים. <b>השאלות שלהם הן הנבלים שלהם</b>, ומה שעושים היום, Q&amp;A ופיץ', זה לפצח אותם.</li></ul></div>
+          <div class="cell output"><div class="out none">אין פלט</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>בחדר, שואלים: "מי הגיבור שלכם? מי הנבל? אתם יודעים. עכשיו: מי יושב מולכם ב-Demo Day, ומה הנבל שלו?"</li>
+            <li><a href="../../03-ידע/מתודות/גיבור-נבל-ומנטור.md">גיבור, נבל ומנטור</a></li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s5">
+      <div class="node">5</div>
+      <div class="body">
+        <div class="head"><h3>כלים לשאלות קשות</h3><span class="time">כ-10 דקות</span></div>
+        <p class="goal">הצוות יודע איך עונים, ואיך עומדים, לפני שהוא מתחיל להתאמן.</p>
+        <div class="who"><span class="lead-role">דורין</span><span>במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>איך עונים על שאלה מורכבת, איך מחלקים תשובה, מה עונים לשאלה לא נוחה, איך אומרים "אני לא יודע", לנשום.</li>
+            <li><b>וההעמדה:</b> עולים לבמה, עומדים בשורה, יש מודרטור.</li></ul></div>
+          <div class="cell output"><div class="out none">אין פלט</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s6">
+      <div class="node">6</div>
+      <div class="body">
+        <div class="head"><h3>ראלי שאלות ותשובות</h3><span class="time rng">10:10–12:00</span></div>
+        <p class="goal">הצוות מתאמן פיזית על השאלות הקשות: "שוחים במים". זה השלב המרכזי של היום.</p>
+        <div class="who"><span class="lead-role">המנטור/ית שואל/ת</span><span>האחראים עונים</span><span>דורין עוברת בין החדרים</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>פינג-פונג: המנטור שואל, והאחראי על התחום עונה, בקול, בלי מסך.</li>
+            <li><b>סגמנטים קצובים</b>, כחצי שעה למשפחה. נגמר הזמן, עוברים משפחה.</li>
+            <li>תשובה שהתבררה כלא נכונה או חלשה: רושמים לתיקון.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>ה-Q&amp;A, מסונן לפי משפחה.</li></ul>
+            <div class="fallback">"אין לנו תשובה" זו תשובה. מתרגלים איך אומרים אותה, ורושמים "דורש החלטה נוספת של הקבוצה".</div></div>
+          <div class="cell output">
+            <div class="out mentor"><span class="lbl">לכם</span>התיקונים לתשובות, לעדכון ב-Q&amp;A בשלב 7.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><span class="flag">קוראים מהמסך?</span> "עכשיו אני שואל אותך. קדימה."</li>
+            <li>גם ה-Roadmap והתקציב מקבלים את חצי השעה שלהם.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s7">
+      <div class="node">7</div>
+      <div class="body">
+        <div class="head"><h3>סימון לפיץ'</h3><span class="time">עד <span class="rng">12:00</span></span></div>
+        <p class="goal">להחליט מה נכנס לפיץ', ומה נשאר בכוונה ל-Q&amp;A.</p>
+        <div class="who"><span class="lead-role">הצוות מחליט</span><span>המנטור/ית מעדכן/ת את המוח</span></div>
+        <div class="say"><b>אומרים:</b>תעדכן את ה-Q&amp;A: &lt;התיקונים מהראלי&gt;. ולפיץ' סימנו את &lt;השאלות&gt;.</div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>בכל משפחה: <b>2–3 שאלות שחייבות לקבל מענה בתוך הפיץ'.</b></li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>ה-Q&amp;A מעודכן, עם השאלות המסומנות. זה הקלט של המוח בשלב 11.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>לא יוצאים לצהריים בלי סימון.</li>
+            <li><span class="flag">פתוח: איפה מסמנים.</span> בטמפלט ה-Q&amp;A אין עדיין עמודה לסימון. עד שתיקבע, אומרים למוח במפורש אילו שאלות סומנו.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s8">
+      <div class="node">8</div>
+      <div class="body">
+        <div class="head"><h3>מליאה: שאלות מול קהל</h3><span class="time rng">12:00–12:30</span></div>
+        <p class="goal">תחושה של קהל.</p>
+        <div class="who"><span class="lead-role">דורין</span><span>כל קבוצה 10 דקות</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>בוחרים שלוש שאלות, והקבוצה עונה מול כולם.</li></ul></div>
+          <div class="cell output"><div class="out none">אין פלט</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s9">
+      <div class="node">9</div>
+      <div class="body">
+        <div class="head"><h3>צהריים ובחירת דוברים</h3><span class="time rng">12:30–13:15</span></div>
+        <p class="goal">שלושה דוברים, לפני שהמוח כותב.</p>
+        <div class="who"><span class="lead-role">הצוות</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>בהפסקה הצוות חושב ובוחר את שלושת הדוברים, ואם אפשר, גם מי מדבר על מה.</li></ul></div>
+          <div class="cell output">
+            <div class="out mentor"><span class="lbl">לכם</span>שמות הדוברים, קלט לשלב 11.</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s10">
+      <div class="node">10</div>
+      <div class="body">
+        <div class="head"><h3>פתיחה חזקה</h3><span class="time rng">13:15–14:15</span></div>
+        <p class="goal">פתיחה שפותחת, ולא מספרת את כל הסיפור.</p>
+        <div class="who"><span class="lead-role">דורין מסבירה</span><span>הקבוצות כותבות</span><span>מליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li><b class="rng">13:15</b> הסבר: מה זה פתיחה חזקה, וכל האלמנטים.</li>
+            <li><b class="rng">13:20</b> כל קבוצה כותבת ובוחרת פתיחה.</li>
+            <li><b class="rng">14:00</b> "מבחן העין": כל קבוצה מקריאה במליאה. דקה, מחיאות כפיים, הבאה. בלי הערות.</li></ul></div>
+          <div class="cell output">
+            <div class="out mentor"><span class="lbl">לכם</span>הפתיחה שהקבוצה בחרה, קלט לשלב 11.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><span class="flag">הפתיחה כבר מגיעה לכאב, לפתרון ול"הנה המיזם"?</span> עוצרים כאן. אחרת יש כפילויות בכל הפיץ'.</li>
+            <li><span class="flag">אורך הפתיחה:</span> "חמישים מילים" בפגישת התכנון, וכ-65 בפרומפט. ממתין להחלטה.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s11">
+      <div class="node">11</div>
+      <div class="body">
+        <div class="head"><h3>המוח כותב</h3><span class="time"><span class="rng">14:15</span>, ועד <span class="rng">15:00</span></span></div>
+        <p class="goal">טיוטה של 840 מילים, בשלושה דוברים, מכל מה שב-repo.</p>
+        <div class="who"><span class="lead-role">המנטור/ית מפעיל/ה</span><span>הצוות מאשר</span><span>המוח</span></div>
+        <div class="say"><b>אומרים:</b>תכתוב את הפיץ'. הפתיחה: &lt;הפתיחה&gt;. הדוברים: &lt;שמות&gt;.</div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li><b>שיקוף:</b> הסוכן מציג מה מצא: המסר, המשתמש והחסם שלו, מקבל ההחלטות והחסם שלו, הערך לכל אחד, ההחלטה המבוקשת, והחלוקה בין הדוברים. עד 5 שאלות.</li>
+            <li><b>הצוות</b> מתקן, משלים, מרחיב או מחליף, ומאשר.</li>
+            <li><b>כתיבה:</b> 840 מילים (עד 900), תשעה חלקים, שלושה דוברים.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט: מה המוח קורא</span><ul>
+            <li>המוח: כל התוצרים מיום 1.</li>
+            <li>ה-Q&amp;A המסומן · הפתיחה · הדוברים.</li></ul>
+            <div class="fallback">הסוכן לא ממציא. הוא שואל, או משאיר הערה. נתון לא מבוסס מסומן <span class="rng">[השערה]</span>.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">מצגת-פיץ-וערכת-דמו.md</span>: המצפן · הפיץ' בתשעה חלקים ושלושה דוברים · טקסט לתרגול, רצף לכל דובר · מפת השאלות · הערות לצוות.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>תוצר ראשון בסביבות <span class="rng">14:30</span>. <b>בסדר למשוך עד <span class="rng">15:00</span>:</b> "ברגע שיש תוצר טוב, הליטושים זה קשקוש."</li>
+            <li>בודקים במפת השאלות שכל שאלה מסומנת נענתה.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s12">
+      <div class="node">12</div>
+      <div class="body">
+        <div class="head"><h3>ליטוש</h3><span class="time">עד <span class="rng">15:30</span></span></div>
+        <p class="goal">כל דובר הופך את החלק שלו למילים שלו.</p>
+        <div class="who"><span class="lead-role">כל דובר על החלק שלו</span><span>המנטורים ודורין עוקבים</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>הטקסט עובר למסמך משותף. כל דובר מלטש כ-250–280 מילים. <b>בלי עיצוב.</b></li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>הטקסט המלוטש.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>עוקבים במסמך המשותף כל הזמן, <b>שאין חזרות</b> בין הדוברים. "שיר בלי פזמון חוזר."</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s13">
+      <div class="node">13</div>
+      <div class="body">
+        <div class="head"><h3>קריאה יחד, חזרת קריאה וסיום</h3><span class="time rng">15:30–16:30</span></div>
+        <p class="goal">לשמוע את הסיפור כסיפור אחד.</p>
+        <div class="who"><span class="lead-role">שלושת הדוברים</span><span>כל הקבוצות במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li><b class="rng">15:30</b> שלושת הדוברים קוראים יחד את 840 המילים.</li>
+            <li><b class="rng">16:00</b> חזרת קריאה במליאה, "כמו שעושים בבמה לפני הצגה".</li>
+            <li><b class="rng">16:30</b> שקף משימות, וסיום.</li></ul></div>
+          <div class="cell output"><div class="out none">אין פלט</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage post" id="s14">
+      <div class="node">14</div>
+      <div class="body">
+        <div class="head"><h3>סגירת הטקסט ועיצוב</h3><span class="time">אחרי היום</span></div>
+        <p class="goal">מצגת מעוצבת לחזרה הגנרלית, מטקסט סגור.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>המנטור/ית מאשר/ת</span><span>דורין</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>מי שהטקסט לא יושב לו ממשיך ללטש, עד הסכמה קבוצתית רחבה.</li>
+            <li><b>השער:</b> סגירה הרמטית של הטקסט של כל הדוברים, ואישור מנטור. רק אז עיצוב, בכל כלי.</li>
+            <li>מגישים לדורין כשבוע לפני החזרה הגנרלית. היא מחזירה הערות למחרת.</li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>המצגת המעוצבת.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><span class="flag">מעצבים לפני שהטקסט נסגר?</span> עוצרים.</li>
+            <li>Best practice לעיצוב: טרם נכתב.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="feed">
+  <h2>מה אומרים למוח, ומתי</h2>
+  <p class="meta">כל המשפטים נאמרים מתוך ה-repo של המיזם. שפה חופשית עובדת, אבל אלה המשפטים שמפעילים כל שלב.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>מתי</th><th>אומרים</th><th>מה המוח עושה</th></tr></thead>
+    <tbody>
+      <tr><td>לפני היום</td><td>"תעדכן את ה-Q&amp;A"</td><td>מעדכן את ה-Q&amp;A, ובונה מחדש את תצוגת ה-HTML שלו</td></tr>
+      <tr><td>לפני היום (ניסוי)</td><td>"תכתוב את הפיץ'"</td><td>קורא את המוח ומשקף, כך רואים מה חסר</td></tr>
+      <tr><td>כ-<span class="rng">12:00</span>, אחרי הראלי</td><td>"תעדכן את ה-Q&amp;A: &lt;התיקונים&gt;. ולפיץ' סימנו את &lt;השאלות&gt;"</td><td>מתקן תשובות, ורושם את השאלות לפיץ'</td></tr>
+      <tr><td><span class="rng">14:15</span></td><td>"תכתוב את הפיץ'. הפתיחה: &lt;...&gt;. הדוברים: &lt;...&gt;"</td><td>משקף, ממתין לאישור, וכותב 840 מילים בשלושה דוברים</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="files">
+  <h2>אילו קבצים נוצרים</h2>
+  <p class="meta">הכול ב-repo של המיזם, תחת <span class="file">01-ימים/08-Storytelling/תוצרים/</span>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>קובץ</th><th>מה יש בו</th><th>מי כותב</th></tr></thead>
+    <tbody>
+      <tr><td><span class="file">קובץ-Q&amp;A.md</span> · <span class="file">.html</span></td><td>תשובות מתוקנות · שאלות מסומנות לפיץ'</td><td>המוח, אחרי הראלי</td></tr>
+      <tr><td><span class="file">מצגת-פיץ-וערכת-דמו.md</span></td><td>המצפן · הפיץ' בתשעה חלקים ושלושה דוברים · טקסט לתרגול · מפת השאלות · הערות לצוות</td><td>המוח, ואחריו הדוברים</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="gaps">
+  <h2>כשחסר קלט</h2>
+  <p class="meta">המוח לא ממציא. מה שלא נמצא בחומר נשאר ריק או מסומן, והוא אומר לכם מה חסר.</p>
+  <div class="two">
+    <div class="card">
+      <h4>לפני היום</h4>
+      <ul>
+        <li><b>ה-Q&amp;A בלי תשובות או בלי אחראים:</b> משלימים לפני היום.</li>
+        <li><b>תוצר חסר במוח:</b> הניסוי בפרומפט יראה את זה. משלימים לפני היום.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>ביום עצמו</h4>
+      <ul>
+        <li><b>תחום בלי אחראי:</b> מחלקים לפני הראלי.</li>
+        <li><b>תוצר במוח:</b> הסוכן שואל, או מסמן <span class="rng">[השערה]</span>. לא ממציא.</li>
+        <li><b>הפתיחה:</b> הסוכן מבקש אותה, ולא כותב פתיחה משלו.</li>
+        <li><b>אין שאלות מסומנות:</b> אין קלט לפיץ'. חוזרים לשלב 7.</li>
+        <li><b>אין דוברים:</b> הסוכן מציע חלוקה, והקבוצה מחליטה.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="flags">
+  <h2>נורות אזהרה</h2>
+  <ul class="flags">
+    <li><b>קוראים את התשובה מהמסך.</b> בראלי, ובחזרת הקריאה.</li>
+    <li><b>הפתיחה מספרת את כל הסיפור.</b> עוצרים בשלב 10.</li>
+    <li><b>פותחים כלי מצגות ביום.</b> עוצרים.</li>
+    <li><b>חזרות בין הדוברים.</b> מסמנים במסמך המשותף, ומחליטים למי זה שייך.</li>
+    <li><b>נתון בלי מקור.</b> בהערות של הסוכן: השערה לא מוצגת כעובדה.</li>
+    <li><b>הסוכן שואל מה שכבר במוח.</b> המוח לא שלם.</li>
+    <li><b>בסוף הראלי לא סומן כלום.</b> לא יוצאים לצהריים.</li>
+    <li><b>הפיץ' דומה מדי לשל קבוצה אחרת.</b> פתוח, בבקלוג.</li>
+  </ul>
+  <div class="note"><b>תפקידכם:</b> להוביל את הראלי בזמן, לוודא שבסופו מסומן מה נכנס לפיץ', להפעיל את המוח, ולשמור שאין עיצוב ואין חזרות. <b>"גמור":</b> Q&amp;A שעבר ראלי וסומן · טקסט של כ-840 מילים בשלושה דוברים, שהקבוצה קראה בקול ומסכימה עליו.</div>
+</section>
+
+<section id="open">
+  <h2>מה עוד פתוח</h2>
+  <p class="meta">היום עוד בטיוטה, ודורין ואביבית עוד לא בדקו אותו. הפרומפט עוד לא הורץ.</p>
+  <ul class="flags">
+    <li><b>טבלת הגיבור לפני היום.</b> "בריף 0" שהמנטור מתקף, הכנה של המנטורים ב-Dry Run, או 5 דקות מול המוח ביום.</li>
+    <li><b>איפה מסמנים את השאלות לפיץ'.</b> מועמד: עמודה "בפיץ'" ב-Q&amp;A.</li>
+    <li><b>אורך הפתיחה.</b> 50 או 65 מילים.</li>
+    <li><b>סוכן ה-Red-Team.</b> לא בזרימה. אם יישאר, מתי.</li>
+    <li><b>הדמו.</b> יטופל בהמשך.</li>
+    <li><b>שונות בין הפיצ'ים של הקבוצות.</b> בבקלוג.</li>
+    <li><b>Best practice לעיצוב.</b> ליאור עם קורל ודורין.</li>
+  </ul>
+</section>
+
+<footer>
+  בפלייבוק:
+  <a href="מדריך-למנטור-יום-8.md">המקור של הדף (MD)</a>
+  <a href="סקירה.md">סקירת היום</a>
+  <a href="היערכות-למפגש.md">היערכות</a>
+  <a href="תהליכים/1-בניית-סיפור-אימפקט-ממשלתי.md">תהליך 1</a>
+  <a href="תהליכים/2-בניית-מצגת-פיץ-וסרטון-דמו.md">תהליך 2</a>
+  <a href="תהליכים/3-אימון-פיץ-ודיבייט-מול-Red-Team.md">תהליך 3</a>
+  <a href="../../04-AI/סוכנים/סטוריטלינג-וזיקוק-נרטיב.md">סוכן הסטוריטלינג</a>
+  <a href="../../04-AI/פרומפטים/מאסטר-פרומפט-סטוריטלינג.md">המאסטר פרומפט</a>
+  <a href="../../03-ידע/מתודות/גיבור-נבל-ומנטור.md">גיבור, נבל ומנטור</a>
+  <a href="../../02-תוצרים-וטמפלטים/קובץ-Q&amp;A.md">קובץ Q&amp;A</a>
+  <a href="../../מדריך-למנטור.html">המדריך הכללי למנטור</a>
+</footer>
+
+</div>
+</body>
+</html>
