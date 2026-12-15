@@ -9,14 +9,18 @@
   תבנית לוח ה-Roadmap — נשמר במיזם כ-מפת-דרכים-תקציב-וסיכונים-לוח.html, ליד מפת-דרכים-תקציב-וסיכונים.md, ונגזר ממנו.
   הסוכן (מחולל Roadmap) ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. העיצוב קבוע. Light theme בלבד.
   example: true רק בדוגמה · venture · date · horizon (האופק, למשל "עד שנתיים")
-  status: "טיוטה לתיקוף" (ברירת מחדל — עריך, לתיקוף עם הקבוצה) / "מתוקף" (התוצר הסופי — לקריאה בלבד, בלי עריכה)
+  status — שלושה מצבים, אותו קובץ ואותו קישור:
+    "שלד" — סולם ההתפתחות (תהליך 1): הקבוצה ממלאת את חלק א. אפשר להוסיף ולהסיר שלבים (עד 5). חלק ב — טיוטה של המוח, גלוי ונעול.
+            "העתקת סיכום" — חלק א בלבד, ומה השתנה מההכנה.
+    "טיוטה לתיקוף" — התיקוף המלא (תהליך 3), בתתי-קבוצות: כל אחד מסמן בראש העמודה "אני על השלב הזה". רק השלבים שסימן עריכים,
+            ורק חלק ב — חלק א נעול. "העתקת סיכום" — רק השלבים שסימן: 13 השורות, ומה שונה. שולחים למנטור הטכנולוגי.
+    "מתוקף" — התוצר הסופי: לקריאה בלבד, דף אחד.
   stages: עד 5, לפי הסדר. לכל שלב:
-    חלק א — השלד (החלטת הקבוצה, מילה במילה מהלוח): name, duration, trigger, goal — טקסט; product, stakeholders — רשימות
+    חלק א — השלד: name, duration, trigger, goal — טקסט; product, stakeholders — רשימות
     חלק ב — הנגזרות (טיוטה של המוח): success, value, challenges, marketing, tech, ops, metrics — רשימות
   כל רשימה = בולטים. נושא או פיצ'ר — בולט נפרד, בכמה מילים. בלי פסקאות.
-  בתיקוף: הקבוצה עוברת שלב אחר שלב, עורכת בולטים, מוסיפה ומוחקת, ומסמנת "השלב אושר". שינוי בשלד מסומן לאישור.
-  עריכות נשמרות בדפדפן. בסוף — המנטור לוחץ "העתקת סיכום" ומדביק למוח: ה-Roadmap המתוקף כ-Markdown, ו"מה הקבוצה שינתה".
-  לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון לאותו קישור.
+  עריכות נשמרות בדפדפן, לכל מצב בנפרד. כל תת-קבוצה — מחשב משלה.
+  לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון — כולל מעבר בין מצבים — לאותו קישור.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -78,6 +82,10 @@
   .appr input { width: 1.1em; height: 1.1em; accent-color: var(--ok); }
   .appr.on { color: var(--ok); }
   .stagehead.done { background: var(--ok-bg); }
+  .stagehead.mine { background: var(--ok-bg); box-shadow: inset 0 -3px 0 var(--ok); }
+  .locked { opacity: 0.55; }
+  .rmstage { justify-self: start; background: none; border: none; color: var(--muted); font-size: 0.82em; text-decoration: underline; padding: 0; }
+  .rmstage:hover { color: var(--warn); }
   .skelcell { background: color-mix(in srgb, var(--skel-bg) 55%, #fff); }
   .val { font-weight: 700; overflow-wrap: anywhere; min-height: 1.4em; }
   ul.items { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25em; }
@@ -111,7 +119,7 @@
   <div class="ribbon" id="ribbon"></div>
 </header>
 <div class="legend">
-  <span><span class="key skel"></span>חלק א — השלד: החלטת הקבוצה מסולם ההתפתחות</span>
+  <span id="lgskel"><span class="key skel"></span>חלק א — השלד: החלטת הקבוצה מסולם ההתפתחות</span>
   <span id="lgder"><span class="key der"></span>חלק ב — הנגזרות: טיוטה של המוח, לתיקוף</span>
   <span id="lgchg"><span class="key chg"></span>שונה בתיקוף</span>
 </div>
@@ -120,6 +128,7 @@
   <span class="count" id="count" aria-live="polite"></span>
   <span class="chgcount" id="chgcount"></span>
   <div class="tools" id="tools">
+    <button type="button" class="btn" id="addstage" hidden>+ שלב</button>
     <button type="button" class="btn primary" id="copy">העתקת סיכום</button>
     <button type="button" class="btn" id="reset">חזרה להצעה</button>
   </div>
@@ -176,8 +185,10 @@
 (function () {
   var raw = document.getElementById("data").textContent;
   var d = JSON.parse(raw);
-  var final = d.status === "מתוקף";
-  var KEY = "roadmap-board:" + hash(raw);
+  var MODE = d.status === "מתוקף" ? "final" : d.status === "שלד" ? "skel" : "val";
+  var final = MODE === "final";
+  var KEY = "roadmap-board:" + MODE + ":" + hash(raw);
+  var MAX = 5;
   var toastTimer = null;
   var ROWS = [
     { part: "skel", key: "name", label: "שם השלב", text: true },
@@ -198,29 +209,36 @@
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function blank() { var s = {}; ROWS.forEach(function (r) { s[r.key] = r.text ? "" : []; }); return s; }
+  function norm(s) { ROWS.forEach(function (r) { if (r.text) s[r.key] = s[r.key] || ""; else s[r.key] = (s[r.key] || []).filter(function (x) { return x != null; }); }); return s; }
   function fresh() {
-    var st = clone((d.stages || []).filter(Boolean)).slice(0, 5);
-    st.forEach(function (s) { ROWS.forEach(function (r) { if (r.text) s[r.key] = s[r.key] || ""; else s[r.key] = (s[r.key] || []).filter(function (x) { return x != null; }); }); s.approved = false; });
-    return { stages: st };
+    var st = clone((d.stages || []).filter(Boolean)).slice(0, MAX).map(norm);
+    st.forEach(function (s, i) { s.orig = i; });
+    return { stages: st, mine: [] };
   }
   var base = fresh();
-  function load() { if (final) return null; try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.stages && s.stages.length === base.stages.length) return s; } catch (e) {} return null; }
+  function load() { if (final) return null; try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.stages) { s.mine = s.mine || []; return s; } } catch (e) {} return null; }
   function save() { if (final) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   var state = load() || fresh();
 
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
-  function changed(i, key) { return !final && !same(state.stages[i][key], base.stages[i][key]); }
+  function orig(s) { return s.orig != null ? base.stages[s.orig] : null; }
+  function changed(s, key) { if (final) return false; var o = orig(s); return o ? !same(s[key], o[key]) : !same(s[key], blank()[key]); }
+  function isMine(i) { return state.mine.indexOf(i) !== -1; }
+  function canEdit(i, r) { if (final) return false; if (MODE === "skel") return r.part === "skel"; return r.part === "der" && isMine(i); }
 
   if (d.example) document.getElementById("example").hidden = false;
   document.title = "מפת הדרכים" + (d.venture ? " — " + d.venture : "");
   document.getElementById("venture").textContent = d.venture ? "— " + d.venture : "";
   var rb = document.getElementById("ribbon");
-  rb.textContent = final ? "ה-Roadmap המתוקף של הקבוצה" : "טיוטה לתיקוף. הקבוצה עורכת ומאשרת שלב אחר שלב.";
+  rb.textContent = final ? "ה-Roadmap המתוקף של הקבוצה" : MODE === "skel" ? "סולם ההתפתחות: ממלאים את חלק א — השלד." : "תיקוף מלא: סמנו את השלבים שלכם, ותקפו את חלק ב.";
   if (final) { rb.classList.add("final"); document.getElementById("tools").hidden = true; document.getElementById("lgchg").hidden = true; document.body.classList.add("ro"); document.getElementById("lgder").lastChild.textContent = "חלק ב — הנגזרות: תוקפו עם הקבוצה"; }
+  if (MODE === "skel") { document.getElementById("addstage").hidden = false; document.getElementById("lgder").lastChild.textContent = "חלק ב — הנגזרות: טיוטה של המוח, לעיון. ממלאים בתיקוף"; }
+  if (MODE === "val") document.getElementById("lgskel").lastChild.textContent = "חלק א — השלד: ננעל בסולם ההתפתחות";
 
-  function editable(tag, cls, text, label, set) {
+  function editable(tag, cls, text, label, on, set) {
     var n = el(tag, (cls ? cls + " " : "") + "ed", text || "");
-    if (final) return n;
+    if (!on) return n;
     var before = text || "";
     n.contentEditable = "true"; n.spellcheck = false;
     n.setAttribute("role", "textbox"); n.setAttribute("aria-label", label); n.dataset.ph = label;
@@ -239,16 +257,17 @@
   }
 
   function cellFor(s, i, r) {
-    var c = el("div", "cell" + (r.part === "skel" ? " skelcell" : ""));
-    var box = el("div", changed(i, r.key) ? "chg" : "");
+    var on = canEdit(i, r);
+    var c = el("div", "cell" + (r.part === "skel" ? " skelcell" : "") + (!final && !on && (MODE === "val" || r.part === "der") ? " locked" : ""));
+    var box = el("div", changed(s, r.key) ? "chg" : "");
     if (r.text) {
-      box.append(editable("div", "val", s[r.key], r.label, function (t) { s[r.key] = t; }));
+      box.append(editable("div", "val", s[r.key], r.label, on, function (t) { s[r.key] = t; }));
     } else {
       var ul = el("ul", "items");
       s[r.key].forEach(function (t, j) {
         var li = el("li");
-        li.append(editable("span", "it", t, r.label, function (v) { if (v) s[r.key][j] = v; else s[r.key].splice(j, 1); }));
-        if (!final) {
+        li.append(editable("span", "it", t, r.label, on, function (v) { if (v) s[r.key][j] = v; else s[r.key].splice(j, 1); }));
+        if (on) {
           var x = el("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "מחיקת בולט");
           x.addEventListener("click", function () {
             var old = s[r.key][j]; s[r.key].splice(j, 1); save(); render();
@@ -259,7 +278,7 @@
         ul.append(li);
       });
       box.append(ul);
-      if (!final) {
+      if (on) {
         var p = el("button", "plus", "+ בולט"); p.type = "button";
         p.addEventListener("click", function () {
           s[r.key].push(""); render();
@@ -279,14 +298,22 @@
     g.style.gridTemplateColumns = final ? "minmax(6.5em, 8.5em) repeat(" + n + ", minmax(0, 1fr))" : "minmax(9em, 11em) repeat(" + n + ", minmax(14em, 1fr))";
     g.append(el("div", "cell rowlbl corner", ""));
     state.stages.forEach(function (s, i) {
-      var h = el("div", "cell stagehead" + (s.approved ? " done" : ""));
+      var h = el("div", "cell stagehead" + (MODE === "val" && isMine(i) ? " mine" : ""));
       h.append(el("span", "num", "שלב " + (i + 1)));
-      if (!final) {
-        var lab = el("label", "appr" + (s.approved ? " on" : ""));
-        var cb = el("input"); cb.type = "checkbox"; cb.checked = !!s.approved;
-        cb.addEventListener("change", function () { s.approved = cb.checked; save(); render(); });
-        lab.append(cb, document.createTextNode(s.approved ? "השלב אושר" : "סמנו כשהשלב אושר"));
+      if (MODE === "val") {
+        var lab = el("label", "appr" + (isMine(i) ? " on" : ""));
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = isMine(i);
+        cb.addEventListener("change", function () { if (cb.checked) state.mine.push(i); else state.mine.splice(state.mine.indexOf(i), 1); state.mine.sort(); save(); render(); });
+        lab.append(cb, document.createTextNode("אני על השלב הזה"));
         h.append(lab);
+      }
+      if (MODE === "skel" && n > 1) {
+        var rm = el("button", "rmstage", "הסרת השלב"); rm.type = "button";
+        rm.addEventListener("click", function () {
+          var old = state.stages.splice(i, 1)[0]; save(); render();
+          toast("שלב " + (i + 1) + " הוסר", "ביטול", function () { state.stages.splice(i, 0, old); save(); render(); });
+        });
+        h.append(rm);
       }
       g.append(h);
     });
@@ -296,65 +323,87 @@
         lastPart = r.part;
         var pt = el("div", "part " + r.part);
         pt.append(document.createTextNode(r.part === "skel" ? "חלק א — שלד ההתפתחות " : "חלק ב — שורות נגזרות "));
-        pt.append(el("span", null, final ? (r.part === "skel" ? "· החלטת הקבוצה" : "· תוקף עם הקבוצה") : (r.part === "skel" ? "· החלטת הקבוצה. שינוי כאן — לאשר מול הקבוצה" : "· טיוטה של המוח. „מה מתוך זה נכון, ומה צריך לתקן?”")));
+        var note = final ? (r.part === "skel" ? "· החלטת הקבוצה" : "· תוקף עם הקבוצה")
+          : MODE === "skel" ? (r.part === "skel" ? "· ממלאים כאן, לפי המסגרת" : "· טיוטה של המוח, לעיון. ממלאים בתיקוף")
+          : (r.part === "skel" ? "· נעול. שינוי בשלד — רק בהחלטה של כל הקבוצה" : "· „מה מתוך זה נכון, ומה צריך לתקן?” — עורכים רק בשלבים שסימנתם");
+        pt.append(el("span", null, note));
         g.append(pt);
       }
       g.append(el("div", "cell rowlbl", r.label));
       state.stages.forEach(function (s, i) { g.append(cellFor(s, i, r)); });
     });
+    document.getElementById("addstage").disabled = n >= MAX;
     update();
   }
 
-  function changes() {
-    var out = [];
-    state.stages.forEach(function (s, i) {
-      ROWS.forEach(function (r) {
-        if (!changed(i, r.key)) return;
-        var b = base.stages[i][r.key], a = s[r.key];
-        var bt = r.text ? (b || "—") : (b.length ? b.join(" · ") : "—");
-        var at = r.text ? (a || "—") : (a.filter(Boolean).length ? a.filter(Boolean).join(" · ") : "—");
-        out.push({ stage: i + 1, name: s.name || base.stages[i].name, row: r.label, skel: r.part === "skel", before: bt, after: at });
-      });
+  function stageChanges(s, i, rows) {
+    var out = [], o = orig(s);
+    rows.forEach(function (r) {
+      if (!changed(s, r.key)) return;
+      var b = o ? o[r.key] : blank()[r.key], a = s[r.key];
+      var bt = r.text ? (b || "—") : (b.length ? b.join(" · ") : "—");
+      var at = r.text ? (a || "—") : (a.filter(Boolean).length ? a.filter(Boolean).join(" · ") : "—");
+      out.push({ stage: i + 1, row: r.label, before: bt, after: at });
     });
     return out;
   }
+  function skelRows() { return ROWS.filter(function (r) { return r.part === "skel"; }); }
+  function emptyIn(s, rows) { return rows.filter(function (r) { var v = s[r.key]; return r.text ? !v : !v.filter(Boolean).length; }).map(function (r) { return r.label; }); }
 
   function messages() {
     var m = [];
-    var ch = changes(), sk = ch.filter(function (c) { return c.skel; });
-    if (sk.length) m.push(["warn", "<b>שינוי בשלד</b> — " + sk.map(function (c) { return "שלב " + c.stage + ", " + c.row; }).join(" · ") + ". השלד הוא החלטת הקבוצה מסולם ההתפתחות: לאשר את השינוי בקול."]);
-    var empty = [];
-    state.stages.forEach(function (s, i) { ROWS.forEach(function (r) { var v = s[r.key]; if (r.text ? !v : !v.filter(Boolean).length) empty.push("שלב " + (i + 1) + ", " + r.label); }); });
-    if (empty.length) m.push(["info", "<b>שורות ריקות:</b> " + empty.slice(0, 8).join(" · ") + (empty.length > 8 ? " ועוד " + (empty.length - 8) : "")]);
-    var appr = state.stages.filter(function (s) { return s.approved; }).length;
-    if (state.stages.length && appr === state.stages.length) m.push(["ok", "<b>כל השלבים אושרו.</b> לוחצים \"העתקת סיכום\" ומדביקים למוח."]);
+    if (MODE === "skel") {
+      var e = [];
+      state.stages.forEach(function (s, i) { var x = emptyIn(s, skelRows()); if (x.length) e.push("שלב " + (i + 1) + ": " + x.join(", ")); });
+      if (e.length) m.push(["info", "<b>חסר בחלק א:</b> " + e.join(" · ")]);
+      else m.push(["ok", "<b>חלק א מלא בכל השלבים.</b> לוחצים \"העתקת סיכום\" ומדביקים למוח."]);
+    } else {
+      if (!state.mine.length) m.push(["warn", "<b>סמנו בראש העמודה \"אני על השלב הזה\"</b> לשלבים שהוקצו לכם. רק הם עריכים, ורק הם נכנסים לסיכום."]);
+      else m.push(["info", "<b>השלבים שלכם:</b> " + state.mine.map(function (i) { return (i + 1) + " — " + (state.stages[i].name || ""); }).join(" · ") + ". בסוף — \"העתקת סיכום\", ושולחים למנטור הטכנולוגי."]);
+    }
     return m;
   }
 
+  function rowLines(s, rows, L) {
+    rows.forEach(function (r) {
+      if (r.key === "name") return;
+      if (r.text) L.push("- **" + r.label + ":** " + (s[r.key] || "—"));
+      else { var v = s[r.key].filter(Boolean); L.push("- **" + r.label + ":**" + (v.length ? "" : " —")); v.forEach(function (t) { L.push("  - " + t); }); }
+    });
+  }
   function summary() {
     var L = [];
-    L.push("# Roadmap מתוקף — " + (d.venture || ""));
-    L.push("> אופק: " + (d.horizon || "—") + " · שלבים שאושרו: " + state.stages.filter(function (s) { return s.approved; }).length + " מתוך " + state.stages.length);
-    state.stages.forEach(function (s, i) {
-      L.push(""); L.push("## שלב " + (i + 1) + " — " + (s.name || "") + (s.approved ? " ✓ אושר" : " · לא סומן כמאושר"));
-      ROWS.forEach(function (r) {
-        if (r.key === "name") return;
-        if (r.text) L.push("- **" + r.label + ":** " + (s[r.key] || "—"));
-        else { var v = s[r.key].filter(Boolean); L.push("- **" + r.label + ":**" + (v.length ? "" : " —")); v.forEach(function (t) { L.push("  - " + t); }); }
+    if (MODE === "skel") {
+      L.push("# שלד ההתפתחות — " + (d.venture || ""));
+      L.push("> חלק א, מסולם ההתפתחות · " + state.stages.length + " שלבים · אופק: " + (d.horizon || "—"));
+      state.stages.forEach(function (s, i) { L.push(""); L.push("## שלב " + (i + 1) + " — " + (s.name || "")); rowLines(s, skelRows(), L); });
+      var gone = base.stages.filter(function (o, k) { return !state.stages.some(function (s) { return s.orig === k; }); });
+      L.push(""); L.push("## מה השתנה מההכנה");
+      var any = false;
+      state.stages.forEach(function (s, i) {
+        if (s.orig == null) { L.push("- שלב " + (i + 1) + " — **חדש**"); any = true; return; }
+        stageChanges(s, i, skelRows()).forEach(function (c) { L.push("- שלב " + c.stage + " · " + c.row + ": " + c.before + " ← " + c.after); any = true; });
       });
-    });
-    var ch = changes();
-    L.push(""); L.push("## מה הקבוצה שינתה בהצעה");
+      gone.forEach(function (o) { L.push("- **הוסר:** " + (o.name || "שלב")); any = true; });
+      if (!any) L.push("- לא השתנה דבר.");
+      return L.join("\n");
+    }
+    var ids = MODE === "final" ? state.stages.map(function (s, i) { return i; }) : state.mine;
+    L.push("# תיקוף — " + (d.venture || "") + " · השלבים: " + (ids.length ? ids.map(function (i) { return i + 1; }).join(", ") : "—"));
+    if (!ids.length) { L.push("לא סומנו שלבים. מסמנים בראש העמודה \"אני על השלב הזה\"."); return L.join("\n"); }
+    ids.forEach(function (i) { var s = state.stages[i]; L.push(""); L.push("## שלב " + (i + 1) + " — " + (s.name || "")); rowLines(s, ROWS, L); });
+    L.push(""); L.push("## מה שינינו");
+    var ch = []; ids.forEach(function (i) { ch = ch.concat(stageChanges(state.stages[i], i, ROWS)); });
     if (!ch.length) L.push("- לא שונה דבר.");
-    ch.forEach(function (c) { L.push("- " + (c.skel ? "**[שלד]** " : "") + "שלב " + c.stage + " · " + c.row + ": " + c.before + " ← " + c.after); });
+    ch.forEach(function (c) { L.push("- שלב " + c.stage + " · " + c.row + ": " + c.before + " ← " + c.after); });
     return L.join("\n");
   }
 
   function update() {
-    var n = state.stages.length, appr = state.stages.filter(function (s) { return s.approved; }).length;
-    document.getElementById("count").textContent = final ? n + " שלבים" : appr + " / " + n + " שלבים אושרו";
-    var ch = changes().length;
-    document.getElementById("chgcount").textContent = final ? "" : (ch ? ch + " שינויים בהצעה" : "");
+    var n = state.stages.length;
+    var ch = 0; state.stages.forEach(function (s, i) { ch += stageChanges(s, i, MODE === "skel" ? skelRows() : ROWS).length; });
+    document.getElementById("count").textContent = final ? n + " שלבים" : MODE === "skel" ? n + " שלבים" : state.mine.length + " / " + n + " שלבים שלי";
+    document.getElementById("chgcount").textContent = final ? "" : (ch ? ch + " שינויים" : "");
     var mb = document.getElementById("msgs"); mb.textContent = "";
     if (!final) messages().forEach(function (x) { var e = el("div", "msg " + x[0]); e.innerHTML = x[1]; mb.append(e); });
     document.getElementById("summary").textContent = summary();
@@ -371,14 +420,20 @@
   }
 
   document.getElementById("copy").addEventListener("click", function () {
+    if (MODE === "val" && !state.mine.length) { toast("קודם מסמנים \"אני על השלב הזה\" — רק השלבים שסימנתם נכנסים לסיכום."); return; }
     var text = summary();
     function fallback() {
       var ok = false;
       try { var ta = el("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e) {}
       done(ok);
     }
-    function done(ok) { if (!ok) document.getElementById("out").open = true; toast(ok ? "הסיכום הועתק — הדביקו למוח" : "לא הצלחתי להעתיק — הסיכום פתוח למטה"); }
+    function done(ok) { if (!ok) document.getElementById("out").open = true; toast(ok ? (MODE === "val" ? "הסיכום הועתק — שולחים למנטור הטכנולוגי" : "הסיכום הועתק — הדביקו למוח") : "לא הצלחתי להעתיק — הסיכום פתוח למטה"); }
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback(); } catch (e) { fallback(); }
+  });
+  document.getElementById("addstage").addEventListener("click", function () {
+    if (state.stages.length >= MAX) return;
+    state.stages.push(blank()); save(); render();
+    var n = document.querySelectorAll('[data-k="' + (state.stages.length - 1) + ':name"] .val'); if (n.length) n[0].focus();
   });
   document.getElementById("reset").addEventListener("click", function () {
     var prev = JSON.stringify(state);

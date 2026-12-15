@@ -7,20 +7,22 @@
 <title>CFO סקפטי</title>
 <!--
   תבנית לוח ה-CFO הסקפטי — נשמר במיזם כ-תחזית-הוצאות-והשקעות-CFO.html, ליד תחזית-הוצאות-והשקעות.md, ונגזר ממנו.
-  הסוכן (תחזית הוצאות + CFO סקפטי, משימה 3) ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. העיצוב קבוע. Light theme בלבד.
+  הסוכן (תחזית הוצאות + CFO סקפטי, משימה 4 — רק אחרי שהקבוצה אישרה את התחזית) ממלא רק את בלוק הנתונים (id="data"), ומחליף את כולו — הנתונים כאן הם דוגמה. העיצוב קבוע. Light theme בלבד.
   example: true רק בדוגמה · venture · date · horizon (למשל "24 חודשים")
   assumptions: כל הנחות היסוד מהטבלה שאושרה, לפי הסדר. לכל אחת:
     id (H1, H2…) · type ("משתנה" / "קבועה") · item (הסעיף) · name (ההנחה) · value · unit · source (קבוצה / בנצ'מרק — <שורה> / הערכה — הסוכן) · note (נימוק במשפט, אופציונלי)
   questions: 3–4 שאלות האתגור, לפי ההשפעה. לכל אחת:
     assumptions (רשימת id של ההנחות שהיא מאתגרת) · question (השאלה, עם הנתון) · impact (מה קורה לתחזית — במספרים)
   בסשן: הקבוצה כותבת תשובה לכל שאלה, ומסמנת "להוסיף ל-Q&A" (לא מסומן כברירת מחדל) לשאלות שגורם חיצוני עלול לשאול.
+  הסדר בדף: שאלות ה-CFO למעלה, הנחות היסוד למטה.
   עריכות נשמרות בדפדפן. בסוף — המנטור לוחץ "העתקת סיכום" ומדביק למוח: לכל שאלה — ההנחה, השאלה, התשובה, וסימון Q&A.
+  המוח מעדכן מהסיכום את התחזית (טווחים) ואת קובץ ה-Q&A (השאלות שסומנו).
   לשיתוף: מפרסמים כדף (Claude Artifact) מהקובץ שב-repo, ובכל עדכון לאותו קישור.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Layout: header, sticky bar (progress, copy, reset), live messages, the assumptions table (challenged rows marked), then a card per CFO question with an answer box and a Q&A checkbox. Light theme only. */
+  /* Layout: header, sticky bar (progress, copy, reset), live messages, a card per CFO question with an answer box and a Q&A checkbox, then the assumptions table (challenged rows marked). Light theme only. */
   :root {
     color-scheme: light;
     --bg: #f4f5f7; --paper: #ffffff; --ink: #1c2430; --muted: #5d6878; --line: #d5dae2;
@@ -121,16 +123,17 @@
 </div>
 <div class="msgs" id="msgs" aria-live="polite"></div>
 
+<h2>שאלות ה-CFO <small id="qcount"></small></h2>
+<p class="hint">לכל שאלה כותבים את התשובה של הקבוצה. מסמנים "להוסיף ל-Q&amp;A" לשאלות שגם גורם חיצוני עלול לשאול.</p>
+<div class="qs" id="qs"></div>
+
+
 <h2>הנחות היסוד <small id="acount"></small></h2>
-<p class="hint">כל ההנחות שהתחזית תיבנה עליהן. השורות הצבועות הן ההנחות שה-CFO מאתגר. הן נבחרו כי סטייה בהן משנה את התחזית יותר מכל השאר.</p>
+<p class="hint">כל ההנחות של התחזית שאושרה. השורות הצבועות הן ההנחות שה-CFO מאתגר למעלה. הן נבחרו כי סטייה בהן משנה את התחזית יותר מכל השאר.</p>
 <div class="tbl"><table>
   <thead><tr><th scope="col">#</th><th scope="col">סעיף</th><th scope="col">הנחה</th><th scope="col">ערך</th><th scope="col">יחידה</th><th scope="col">מקור</th></tr></thead>
   <tbody id="atbody"></tbody>
 </table></div>
-
-<h2>שאלות ה-CFO <small id="qcount"></small></h2>
-<p class="hint">לכל שאלה כותבים את התשובה של הקבוצה. מסמנים "להוסיף ל-Q&amp;A" לשאלות שגם גורם חיצוני עלול לשאול.</p>
-<div class="qs" id="qs"></div>
 
 <details class="out" id="out"><summary>הסיכום, כ-Markdown</summary><pre id="summary"></pre></details>
 </div>
