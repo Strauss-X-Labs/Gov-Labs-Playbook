@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דוגמה: מה הקבוצה רואה ביום 3</title>
+<meta name="claude:search" content="דוגמה למנטורים למה שקבוצה בתוכנית חדשנות ממשלתית רואה ביום חשיבה עיצובית שני: סיכום רעיונאות, הצעת ערך, מסע חדש, Storyboard של סרטון, וטיוטת שאלון בפורמט טבלה כתומה של גוף ולידציה. מסמך RTL בעברית, בכרטיסים לבנים על רקע אפור חם.">
+<!--
+  דוגמה למה שהקבוצה רואה ביום 3: מה שמוצג לה, לא כל הידע שנצבר. למדריך למנטור לימים 2–3 (מדריך-למנטור-ימים-2-3.html).
+  המיזם והפרסונה מהדוגמאות של יום 1. התוכן מומצא, להמחשה. המבנה לפי הטמפלטים ב-02-תוצרים-וטמפלטים.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ECEBE7;--paper:#FFFFFF;--soft:#F6F5F2;--ink:#1C2024;--ink2:#2B3036;--muted:#60666D;--line:#DBD8D0;--accent:#F2C230;
+  --fill:#7030A0;--fill-s:#F3E8FD;--src:#1D58D8;--src-s:#EEF3FF;--gap:#8A5A00;--gap-s:#FFF4DC;--neg:#B42318;--neg-s:#FDECEA;--pos:#1F6D3A;--pos-s:#E6F4EA;
+  --font:"IBM Plex Sans Hebrew",-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;
+  --fill:#C9A0F0;--fill-s:#2E2140;--src:#7FA6FF;--src-s:#1C2740;--gap:#F2C230;--gap-s:#3A3218;--neg:#FF9B8F;--neg-s:#3A1F1C;--pos:#8FD6A6;--pos-s:#1C3326}}
+:root[data-theme="dark"]{--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;
+  --fill:#C9A0F0;--fill-s:#2E2140;--src:#7FA6FF;--src-s:#1C2740;--gap:#F2C230;--gap-s:#3A3218;--neg:#FF9B8F;--neg-s:#3A1F1C;--pos:#8FD6A6;--pos-s:#1C3326}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;direction:rtl;overflow-x:clip}
+a{color:var(--src)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(16px,4vw,44px) 64px}
+.kicker{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:8px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.15;margin-bottom:12px}
+.lead{font-size:18px;color:var(--ink2);max-width:70ch}
+.banner{margin:18px 0;background:var(--gap-s);color:var(--gap);border-radius:8px;padding:12px 16px;font-size:15px;font-weight:500}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+nav.jump a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,40px);box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:22px;scroll-margin-top:16px}
+.doc h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:4px}
+.meta{font-size:14px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:8px 0 18px}
+.when{display:inline-block;font-size:13px;font-weight:600;background:var(--fill-s);color:var(--fill);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+h3{font-size:18px;margin:22px 0 8px}
+p,li{font-size:16px;color:var(--ink2)}
+ul,ol{padding-inline-start:22px;display:flex;flex-direction:column;gap:5px}
+.scroll{overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.journey th:first-child{width:130px}
+.journey{min-width:860px}
+.neg{background:var(--neg-s);color:var(--neg);font-weight:600}
+.pos{background:var(--pos-s);color:var(--pos);font-weight:600}
+.neu{color:var(--muted);font-weight:600}
+.q{font-style:italic}
+.curve{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin:10px 0 4px;padding:0 4px;border-bottom:1px solid var(--line)}
+.curve div{border-radius:6px 6px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:12.5px;font-weight:600;padding-top:4px}
+.curve .n{background:var(--neg-s);color:var(--neg)}.curve .p{background:var(--pos-s);color:var(--pos)}.curve .z{background:var(--soft);color:var(--muted)}
+.curve-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--muted);text-align:center;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--soft)}
+.card h4{font-size:16px;margin-bottom:4px}
+.card .tag{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.pick{border:2px solid var(--fill);background:var(--fill-s)}
+.statement{border-inline-start:4px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:6px}
+.statement p{margin:4px 0}
+.statement b{color:var(--ink)}
+.score{font-weight:700;font-size:16px;white-space:nowrap}
+.ai{display:inline-block;font-size:12px;font-weight:600;background:var(--fill-s);color:var(--fill);border-radius:4px;padding:0 6px;margin-inline-start:4px}
+.src{display:inline-block;font-size:12px;font-weight:500;background:var(--src-s);color:var(--src);border-radius:4px;padding:0 6px;margin-inline-start:4px;white-space:nowrap}
+.note{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink2)}
+.note b{color:var(--muted)}
+.foot{margin-top:8px;font-size:14px;color:var(--muted)}
+@media (max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.sub{font-size:15px;color:var(--muted);margin:2px 0 14px}
+.kayma{min-width:760px}
+.kayma thead th{background:#E69138;color:#fff}
+.kayma .v{width:44px;text-align:center;font-weight:700}
+.kayma tr.fixed td{background:#F1F5FB}
+.kayma small{color:var(--muted);font-weight:400}
+.team{display:block;margin-top:6px;background:#E7F1F3;color:#18414A;border-radius:6px;padding:5px 9px;font-size:13.5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kayma tr.fixed td{background:#1C2740}}
+@media print{body{background:#fff}.doc{box-shadow:none;break-inside:avoid}nav.jump{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">יום 3 וישיבת הצוות · חשיבה עיצובית ב' · דוגמה</p>
+<h1>דוגמה: מה הקבוצה רואה ביום 3</h1>
+<p class="lead">מה שמוצג לקבוצה ביום 3: סיכום הרעיונאות, הצעת הערך, המסע החדש וה-Storyboard של הסרטון. ובישיבת הצוות שאחרי היום: טיוטת השאלון בפורמט של קיימא.</p>
+<p class="banner">דוגמה להמחשה, על המיזם והפרסונה מהדוגמאות של יום 1 (שלומית נור, תכנון ממשלתי), בהמשך ל<a href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm" target="_blank" rel="noopener">דוגמת יום 2</a>. הרעיונות, הציונים והניסוחים מומצאים.</p>
+<nav class="jump" aria-label="ניווט">
+  <a href="#ideas">סיכום הרעיונאות</a><a href="#value">הצעת הערך</a><a href="#newjourney">המסע החדש</a><a href="#video">הסרטון</a><a href="#survey">טיוטת השאלון</a>
+</nav>
+
+<section class="doc" id="ideas">
+  <span class="when">מוצג בקבוצה בסוף הרעיונאות · <bdi dir="ltr">11:30</bdi></span>
+  <h2>סיכום הרעיונאות</h2>
+  <p class="sub">כל הרעיונות מלוח ה-Miro, לפי נושא. ★ מסמן את מה שעונה הכי טוב על כל HMW.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>נושא</th><th>רעיונות</th><th>עונה ל-</th></tr></thead>
+    <tbody>
+      <tr><td><b>תוכנית שנבנית מעצמה</b></td><td>★ סוכן שקורא את האקסל ואת המערכת ומציע טיוטת תוכנית · תוכנית שמתחילה מהביצוע של השנה שעברה · "גלגל" במקום מסמך שנתי</td><td>HMW 2</td></tr>
+      <tr><td><b>לוח ניהול שבועי</b></td><td>★ תדריך של 5 דקות כל יום ראשון: מה נתקע ואצל מי · התראה כשמשימה תלויה ברכש</td><td>HMW 1</td></tr>
+      <tr><td><b>הגשה בלי סיכון</b></td><td>★ שתי שכבות: יעד מחייב ויעד שאפתני שלא נמדדים כנגדו · המטה רואה מגמה ולא מספר</td><td>HMW 3</td></tr>
+      <tr><td><b>דיווח שלא צריך לכתוב</b></td><td>הדיווח הרבעוני נוצר מהתדריכים · אישור בקליק במקום מילוי</td><td>HMW 1 · 2</td></tr>
+    </tbody>
+  </table></div>
+  <h3>כיוון מוצע</h3>
+  <p>לחבר את שלושת הרעיונות המסומנים: תוכנית שנבנית מהעבודה הקיימת, מתעדכנת כל שבוע, ומוגשת למטה בשתי שכבות של יעדים. הסיכון: זה תלוי בגישה לאקסל של היחידה.</p>
+</section>
+
+<section class="doc" id="value">
+  <span class="when">מוצג במליאה · <bdi dir="ltr">13:00</bdi></span>
+  <h2>הצעת הערך</h2>
+  <div class="statement">
+    <p><b>עבור</b> מנהלת יחידה מקצועית במשרד ממשלתי</p>
+    <p><b>שנאלצת כיום</b> לכתוב פעם בשנה תוכנית שאף אחד לא מנהל לפיה, ולנהל את העבודה האמיתית באקסל משלה,</p>
+    <p><b>המוצר שלנו הוא</b> סוכן תכנון חי</p>
+    <p><b>המעניק</b> תוכנית שנבנית מהעבודה הקיימת ומתעדכנת כל שבוע, ותדריך שבועי של מה נתקע ואצל מי.</p>
+  </div>
+  <h3>Value Proposition</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>כאבים שהמוצר מקל</th><th>רווחים שהמוצר יוצר</th><th>מה ה-AI מאפשר</th></tr></thead>
+    <tbody><tr>
+      <td>כתיבה כפולה · רדיפה אחרי אגפים · דיווח שלא נשען על כלום</td>
+      <td>תמונה שבועית אמיתית · יעד שאפתני בלי סיכון · זמן חוזר לעבודה המקצועית</td>
+      <td>קורא מקורות מפוזרים ומעדכן תוכנית, בלי אנליסט</td>
+    </tr></tbody>
+  </table></div>
+  <p class="note"><b>ציון החדשנות: 68 / 100.</b> החולשה: זה עדיין נראה כמו "מערכת תכנון טובה יותר", ופחות כמו ויתור על התוכנית השנתית.</p>
+</section>
+
+<section class="doc" id="newjourney">
+  <span class="when">על לוח ה-Miro · <bdi dir="ltr">13:45–14:30</bdi></span>
+  <h2>המסע החדש</h2>
+  <p class="sub">שלומית, הסוכן, רכזת התכנון ואגף התכנון במטה.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>תחנה</th><th>מה קורה</th><th>מה שלומית מקבלת</th></tr></thead>
+    <tbody>
+      <tr><td>0. החיבור</td><td>מחברת את האקסל ואת המערכת, פעם אחת.</td><td class="q">"מצאתי 212 משימות ו-9 יעדים. 31 משימות לא קשורות לאף יעד. נעבור עליהן?"</td></tr>
+      <tr><td>1. הטיוטה</td><td>הסוכן מציע תוכנית מהעבודה הקיימת.</td><td class="q">"זו טיוטה מהביצוע של השנה. סימנתי שני יעדים שאפשר להעלות."</td></tr>
+      <tr><td>2. התדריך</td><td>כל יום ראשון, 5 דקות.</td><td class="q">"3 משימות נתקעו ברכש. אחת מעכבת את יעד 4."</td></tr>
+      <tr><td>3. ההגשה</td><td>שתי שכבות של יעדים.</td><td class="q">"המטה יראה את היעד המחייב. השאפתני מסומן כ'כיוון'."</td></tr>
+      <tr><td>4. הדיווח</td><td>נוצר מהתדריכים.</td><td class="q">"הדיווח מוכן. יש שני שינויים מהתוכנית, להסביר אותם?"</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>פתוח:</b> יסכימו מנהלי יחידות לחבר את האקסל הפרטי? מי במטה מחליט שהיעד השאפתני לא נמדד?</p>
+</section>
+
+<section class="doc" id="video">
+  <span class="when">מוצג לאישור הקבוצה · <bdi dir="ltr">14:30</bdi></span>
+  <h2>ה-Storyboard של הסרטון</h2>
+  <p class="sub">כ-60 שניות. הסוכן בונה רק אחרי שהקבוצה מאשרת.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>חלק</th><th>זמן</th><th>מה רואים</th><th>על המסך</th></tr></thead>
+    <tbody>
+      <tr><td>א. הכאב</td><td><bdi dir="ltr">0:00–0:15</bdi></td><td>שלומית מול שני מסכים: התבנית הרשמית והאקסל שלה.</td><td>"אני כותבת את זה פעמיים."</td></tr>
+      <tr><td>ב. הרגע</td><td><bdi dir="ltr">0:15–0:30</bdi></td><td>יום ראשון בבוקר. הודעה בטלפון.</td><td>"3 משימות נתקעו ברכש."</td></tr>
+      <tr><td>ג. הערך</td><td><bdi dir="ltr">0:30–0:50</bdi></td><td>התדריך, הטיוטה, הדיווח שמוכן מעצמו.</td><td>"תוכנית שמתעדכנת מהעבודה."</td></tr>
+      <tr><td>ד. הסוף</td><td><bdi dir="ltr">0:50–1:00</bdi></td><td>שם השירות.</td><td>"תכנון שעובד איתך."</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="doc" id="survey">
+  <span class="when">ישיבת הצוות, אחרי יום 3 · טיוטה מהמוח</span>
+  <h2>טיוטת השאלון, בפורמט של קיימא</h2>
+  <p class="sub">הנספח "שאלון בחינת קונספט" מהחוברת של קיימא, ממולא. ליד כל בחירה הערה "לצוות". ההערות לא נשלחות. קטע מתוך הטיוטה:</p>
+  <div class="scroll"><table class="kayma">
+    <thead><tr><th>קטגוריה</th><th class="v">V</th><th>שאלה</th><th>תשובה</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><b>שאלות דמוגרפיות</b></td><td class="v"></td><td>מה הגיל שלך?</td><td>פתוח - תשובה מספרית</td></tr>
+      <tr><td class="v"></td><td>איזו לשון פנייה נוחה לך?</td><td>זכר / נקבה / אחר</td></tr>
+      <tr><td class="v"></td><td>איך אתה מנהל היום את העבודה השוטפת של היחידה? <span class="team"><b>לצוות:</b> שאלה התנהגותית על הכאב, לפני ההדגמה. בודקת אם אקסל צד הוא דבר נפוץ.</span></td><td>מערכת משרדית / קובץ משלי / שניהם / אחר</td></tr>
+      <tr><td><b>תיאור קהל היעד</b><br><small>לא מוצג למשיבים</small></td><td colspan="3">מנהלי יחידות מקצועיות ורכזי תכנון במשרדי ממשלה, שבונים תוכנית עבודה שנתית.</td></tr>
+      <tr><td><b>תיאור השירות</b></td><td colspan="3">שירות שמתחבר לכלים שכבר יש לך, בונה ממה שאתה כבר עושה טיוטה של תוכנית העבודה, ושולח לך כל יום ראשון תדריך קצר: מה נתקע ואצל מי. <span class="team"><b>לצוות:</b> כל פעולה בתיאור מופיעה בסרטון (חלקים ב–ג).</span></td></tr>
+      <tr><td><b>הנחייה להתנסות</b></td><td colspan="3">נבקש ממך לדמיין שאתה בתחילת שנת העבודה, וצריך להגיש תוכנית למטה. צפה בהדגמה.</td></tr>
+      <tr class="fixed"><td rowspan="2"><b>שאלות קבועות</b></td><td class="v"></td><td>באיזו מידה השירות שהוצג ברור לך?</td><td>1 - כלל לא · 6 - במידה רבה מאוד</td></tr>
+      <tr class="fixed"><td class="v"></td><td>באיזו מידה היית מעוניין להשתמש בשירות שהוצג לך?</td><td>1 - כלל לא · 6 - במידה רבה מאוד</td></tr>
+      <tr><td rowspan="2"><b>שאלות פתוחות לבחירה</b></td><td class="v">✓</td><td>אם שירות כזה היה זמין, באילו נסיבות או מצבים היית רואה את עצמך משתמש בו? <span class="team"><b>לצוות:</b> בודקת אם התדריך השבועי הוא הרגע החשוב, כמו שהציעו במליאה.</span></td><td>פתוח</td></tr>
+      <tr><td class="v">☐</td><td>מה לדעתך יהיו האתגרים של אנשים שישתמשו בשירות?</td><td>פתוח</td></tr>
+      <tr><td rowspan="3"><b>שאלות סגורות לבחירה</b><br><small>נבחרו 3</small></td><td class="v">✓</td><td>באיזו מידה השירות נותן לך מענה שלא ניתן היה לקבל בעבר?</td><td>1 - כלל לא · 6 - במידה רבה מאוד</td></tr>
+      <tr><td class="v">✓</td><td>היית מחבר לשירות את קובץ המעקב שלך? <span class="team"><b>לצוות:</b> הפער הפתוח במסע החדש. אם רוב התשובות "לא", הקונספט צריך לעבוד בלי הקובץ.</span></td><td>כן / רק חלק / לא</td></tr>
+      <tr><td class="v">✓</td><td>אילו היו שתי שכבות של יעדים, באיזו מידה היית מציב יעד שאפתני יותר? <span class="team"><b>לצוות:</b> בודקת את החשש מחשיפה (תחנה 4 במסע הקיים).</span></td><td>1 - כלל לא · 6 - במידה רבה מאוד</td></tr>
+    </tbody>
+  </table></div>
+  <h3>החלטות שנשארו לצוות</h3>
+  <ol>
+    <li>מפצלים לשתי קבוצות, עם תיאור שירות שונה לכל אחת?</li>
+    <li>שאלה פתוחה: נסיבות השימוש, או האתגרים?</li>
+    <li>ערוצי הפצה: רק דרך קיימא, או גם פורום מנהלי היחידות?</li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>
