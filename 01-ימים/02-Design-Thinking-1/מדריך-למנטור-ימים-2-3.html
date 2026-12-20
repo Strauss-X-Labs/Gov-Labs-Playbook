@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יומיים של חשיבה עיצובית</title>
+<meta name="claude:search" content="מדריך למנטור לשני ימי החשיבה העיצובית בתוכנית חדשנות ממשלתית: מיפוי מסע קיים, אזורי הזדמנות, 5 Whys ובעיה ששווה לפתור, ואחריהם רעיונאות, הצעת ערך, מסע חדש, סרטון המחשה ושאלון לבחינת קונספט. ציר זמן של שלבים, ובכל שלב עבודה ידנית, קלט, פלט וטיפים למנטור. דף RTL בעברית, בצבעי נייבי, פלום וענבר.">
+<meta name="description" content="מדריך למנטור לימים 2–3 של Gov-Labs 2.0, החשיבה העיצובית: המסע הקיים, אזורי הזדמנות, 5 Whys ובעיה ששווה לפתור, ואז רעיונאות, הצעת ערך, מסע חדש, סרטון המחשה ושאלון לבחינת הקונספט.">
+<!--
+  מדריך למנטור לימים 2–3 (חשיבה עיצובית א' וב'). כמו בימים 1 ו-4–7, ה-HTML הוא המקור: עורכים כאן.
+  נגזר מ: סקירה, היערכות ותהליכים של 01-ימים/02-Design-Thinking-1 ו-01-ימים/03-Design-Thinking-2.
+  שפה גרפית: כמו ימים 1 ו-4–8 — שטראוס אסטרטגיה: נייבי, פלום, ענבר, טורקיז. גופן: Calibri בלבד.
+  הדף המפורסם (לשיתוף): https://claude.ai/artifact/EgpwPxEKaYGwz9ez27CMVY — אחרי עריכה מפרסמים לאותו קישור.
+  הלו"ז וההנחיות למנטור העסקי ולמנטור הטכנולוגי: מהטבלה של אביבית, 2026-12-19.
+  אחרי כל עדכון — קומיט ו-PR כמו כל שינוי בפלייבוק.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; }
+.page { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(30px, 4.6vw, 42px); font-weight: 700; margin-bottom: 10px; }
+h2 { font-size: 27px; font-weight: 700; margin-bottom: 4px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 6px; bottom: 6px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 19px; font-weight: 700; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 72ch; margin-bottom: 16px; }
+.meta { color: var(--muted); font-size: 15px; margin-bottom: 14px; max-width: 76ch; }
+section { margin-top: 48px; scroll-margin-top: 16px; }
+
+/* עקרונות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-size: 14px; }
+nav.jump a { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; }
+nav.jump a:hover { border-color: var(--amber); background: var(--amber-soft); }
+
+/* שלושה דברים */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.card { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5; }
+.card h4 { font-size: 16px; margin-bottom: 6px; }
+.card ul { margin: 0; padding-inline-start: 16px; }
+.card li { margin-bottom: 3px; }
+.tree { font-size: 14.5px; line-height: 1.6; background: var(--soft); border-radius: 8px; padding: 8px 12px; margin: 6px 0 8px; }
+.tree div { display: flex; justify-content: space-between; gap: 10px; }
+.tree .t { color: var(--teal-ink); font-weight: 700; }
+.tree .m { color: var(--amber-ink); font-weight: 700; }
+.tree small { color: var(--muted); font-size: 13.5px; }
+.say { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 6px 10px; font-size: 14.5px; margin: 6px 0; }
+.say b { color: var(--amber-ink); margin-inline-end: 4px; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 14px; }
+.roles span { background: var(--navy-soft); border-radius: 999px; padding: 3px 12px; }
+.roles span b { color: var(--blue); }
+
+/* רצועת סדר היום */
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 14px 0 4px; }
+.strip a { text-decoration: none; color: var(--ink); font-size: 13.5px; line-height: 1.3; border: 1px solid var(--rule); border-top: 3px solid var(--blue); border-radius: 8px; padding: 6px 10px; display: grid; gap: 1px; align-content: start; }
+.strip a.pre, .strip a.post { border-top-color: var(--rule); background: var(--soft); }
+.strip a:hover { border-color: var(--amber); }
+.strip .tm { font-size: 12px; color: var(--muted); white-space: nowrap; unicode-bidi: isolate; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 18px; font-size: 13.5px; color: var(--muted); }
+.legend .k::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; border: 1px solid; }
+.legend .manual::before { background: var(--navy-soft); border-color: var(--blue); }
+.legend .input::before { background: var(--soft); border-color: var(--muted); }
+.legend .team::before { background: var(--teal-soft); border-color: var(--teal); }
+.legend .mentor::before { background: var(--amber-soft); border-color: var(--amber); }
+
+/* ציר הזמן */
+.timeline { position: relative; display: grid; gap: 14px; }
+.timeline::before { content: ""; position: absolute; top: 22px; bottom: 22px; inset-inline-start: 21px; width: 2px; background: var(--rule); }
+.stage { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; scroll-margin-top: 16px; }
+.node { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: var(--plum); font-size: 19px; font-weight: 700; position: relative; z-index: 1; }
+.stage.pre .node, .stage.post .node { background: var(--bg); border: 2px dashed var(--muted); color: var(--muted); }
+.body { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 12px; min-width: 0; }
+.stage.key .body { border: 2px solid var(--amber); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.time { font-size: 13.5px; color: var(--blue); font-weight: 700; unicode-bidi: isolate; }
+.goal { font-size: 15px; color: var(--muted); margin: 2px 0 6px; }
+.who { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.who span { font-size: 12.5px; border: 1px solid var(--rule); border-radius: 999px; padding: 0 9px; color: var(--muted); }
+.who .lead-role { border-color: var(--blue); color: var(--blue); font-weight: 700; }
+.stage .say { margin: 0 0 10px; }
+.cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cell { border-radius: 10px; padding: 9px 12px 8px; font-size: 14.5px; line-height: 1.45; border: 1px solid var(--rule); min-width: 0; }
+.lbl { display: block; font-size: 12px; font-weight: 700; letter-spacing: .03em; margin-bottom: 4px; }
+.cell ul { margin: 0; padding-inline-start: 15px; }
+.cell li { margin-bottom: 2px; }
+.cell.manual { background: var(--navy-soft); border-color: #D3DBE7; }
+.cell.manual .lbl { color: var(--blue); }
+.cell.input { background: var(--soft); }
+.cell.input .lbl { color: var(--muted); }
+.cell.output { padding: 0; border: 0; display: grid; gap: 6px; align-content: start; }
+.out { border-radius: 10px; padding: 8px 12px 7px; border: 1px solid; }
+.out.team { background: var(--teal-soft); border-color: #BFE0D8; }
+.out.team .lbl { color: var(--teal-ink); }
+.out.mentor { background: var(--amber-soft); border-color: #F3DFA6; }
+.out.mentor .lbl { color: var(--amber-ink); }
+.out.none { border: 1px dashed var(--rule); color: var(--muted); font-size: 14px; }
+.cell.tips .lbl { color: var(--plum); }
+.fallback { margin-top: 6px; border-top: 1px dashed var(--rule); padding-top: 5px; font-size: 13.5px; color: var(--muted); }
+.fallback q { display: block; quotes: "„" "“"; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px; margin-top: 3px; }
+.file { font-weight: 700; color: var(--ink); unicode-bidi: isolate; }
+.flag { color: var(--amber-ink); font-weight: 700; }
+
+/* טבלאות ורשימות */
+.table-wrap { overflow-x: auto; margin: 10px 0 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--rule); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+ul.flags { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+ul.flags li { font-size: 15px; line-height: 1.45; padding-inline-start: 16px; position: relative; }
+ul.flags li::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--amber); }
+ul.flags b { color: var(--plum); }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .principles, .cards3, .two { grid-template-columns: minmax(0, 1fr); }
+  ul.flags { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .page { padding: 22px 16px 56px; }
+  .cells { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+  .node { width: 36px; height: 36px; font-size: 16px; }
+  .timeline::before { inset-inline-start: 17px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { font-size: 11pt; }
+  .body, .card, .cell { break-inside: avoid; }
+  nav.jump, .strip { display: none; }
+  .principle, .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* המנטור/ית העסקי/ת והטכנולוגי/ת */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.duo > div { border-radius: 10px; padding: 9px 12px 8px; font-size: 14.5px; line-height: 1.45; border: 1px solid; border-inline-start-width: 4px; }
+.duo .biz { background: #F1EDF6; border-color: #D9D0E5; border-inline-start-color: var(--plum); }
+.duo .biz .lbl { color: var(--plum); }
+.duo .tech { background: #FFFFFF; border-color: #D3DBE7; border-inline-start-color: var(--blue); }
+.duo .tech .lbl { color: var(--blue); }
+.legend .biz::before { background: #F1EDF6; border-color: var(--plum); }
+.legend .tech::before { background: #FFFFFF; border-color: var(--blue); }
+/* דוגמה לתוצר */
+.ws { font-size: 13px; font-weight: 700; color: var(--teal); text-decoration: none; border: 1px solid var(--teal); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
+.ws:hover { background: #E6F2F1; }
+.ws:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 680px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <p class="eyebrow">Gov-Labs 2.0 · ימים 2–3 · מדריך למנטור</p>
+  <h1>יומיים של חשיבה עיצובית: איך זה הולך לעבוד</h1>
+  <p class="lead">שני ימים רצופים, <span class="rng">09:00–16:30</span> ו-<span class="rng">09:00–16:00</span>. <b>ביום 2</b> הקבוצה ממפה את המסע הקיים, ויוצאת עם <b>בעיה ששווה לפתור</b> ועם שאלות HMW. <b>ביום 3</b> היא בונה מהן קונספט, ויוצאת עם <b>חבילה לבדיקת הקונספט</b>: הצעת ערך, מסע חדש וסרטון המחשה של עד 60 שניות. השאלון לקיימא נבנה אחר כך, בישיבת הצוות.</p>
+  <div class="principles">
+    <div class="principle"><b>Human First. הלוח של הקבוצה.</b>את המסע הקיים, את ניסוח הבעיה ואת המסע החדש עושה הקבוצה בעצמה. הסוכן נכנס רק אחרי שהיא סיימה, כדי לשקף, לאתגר או לתעד.</div>
+    <div class="principle"><b>העסקי בחדר, הטכנולוגי מול המוח.</b>המנטור/ית העסקי/ת מוביל/ה את הקבוצה ואת ההכרעות. המנטור/ית הטכנולוגי/ת מזין/ה למוח תוך כדי הפעילות, ומביא/ה לקבוצה רק את מה שמעניין.</div>
+    <div class="principle"><b>הסוכן מאתגר, הקבוצה מכריעה.</b>בכל שלב יש בחירה אנושית: מה נכנס לבעיה, איזה רעיון, איזו הצעת ערך. המנטור/ית העסקי/ת חותך/ת כשהדיון לא נגמר.</div>
+  </div>
+  <nav class="jump" aria-label="ניווט">
+    <a href="#before">לפני שמתחילים</a><a href="#roles">עסקי וטכנולוגי</a><a href="#day2">יום 2</a><a href="#day3">יום 3</a><a href="#feed">מה אומרים למוח</a><a href="#files">אילו קבצים נוצרים</a><a href="#gaps">כשחסר קלט</a><a href="#flags">נורות אזהרה</a><a href="#open">מה עוד פתוח</a>
+  </nav>
+</header>
+
+<section id="before">
+  <h2>לפני שמתחילים</h2>
+  <div class="cards3">
+    <div class="card">
+      <h4>איפה הכול נשמר</h4>
+      <div class="tree">
+        <div><span><b>01-ימים/</b> ב-repo של המיזם</span><small></small></div>
+        <div><span class="t"><bdi dir="ltr">02-Design-Thinking-1</bdi> · תוצרים/</span><small>יום 2</small></div>
+        <div><span>מפת המסע הקיים</span><small></small></div>
+        <div><span>מטריצת אזורי הזדמנות</span><small></small></div>
+        <div><span>בעיה ששווה לפתור</span><small>השער ליום 3</small></div>
+        <div><span class="t"><bdi dir="ltr">03-Design-Thinking-2</bdi> · תוצרים/</span><small>יום 3</small></div>
+        <div><span>בנק רעיונות · מפרט הצעת ערך</span><small></small></div>
+        <div><span>מסע חדש</span><small>ולידו צילום הלוח</small></div>
+        <div><span>סרטון המחשה · שאלון</span><small>תיקייה לכל אחד · השאלון מישיבת הצוות</small></div>
+      </div>
+      <p>המוח רואה רק מה שב-repo. לוח שלא צולם ולא הועלה לא קיים מבחינתו.</p>
+    </div>
+    <div class="card">
+      <h4>איך מדברים עם המוח</h4>
+      <p>המנטור/ית הטכנולוגי/ת פותח/ת את ה-repo של המיזם ומדבר/ת בשפה חופשית, על מה שקורה בחדר. המוח מזהה את היום ואת השלב, ומפעיל את הסוכן הנכון. דוגמאות <a href="#feed">בטבלה למטה</a>.</p>
+      <div class="say"><b>אומרים:</b>סיימנו למפות את המסע הקיים. הצילום והתמלול בתיקיית היום.</div>
+      <div class="say"><b>אומרים:</b>זה ניסוח הבעיה של הקבוצה: &lt;...&gt;. תאתגר.</div>
+    </div>
+    <div class="card">
+      <h4>מה צריך להיות מוכן</h4>
+      <ul>
+        <li><b>הגייט ליום 2:</b> <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%9E%D7%A8%D7%97%D7%91-%D7%94%D7%90%D7%AA%D7%92%D7%A8.md" target="_blank" rel="noopener">מרחב האתגר</a> מלא ומבוסס ראיות. הראיונות בוצעו ותומללו, וסעיף 4 (מהנחות לתובנות שטח) מלא.</li>
+        <li><b>ישיבת הצוות</b> של לולאת הלמידה (Middle Sync) בוצעה.</li>
+        <li><b>הגייט ליום 3:</b> <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%91%D7%A2%D7%99%D7%94-%D7%A9%D7%A9%D7%95%D7%95%D7%94-%D7%9C%D7%A4%D7%AA%D7%95%D7%A8.md" target="_blank" rel="noopener">בעיה ששווה לפתור</a>, מאושרת בסוף יום 2.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="roles">
+    <span><b>המנטור/ית העסקי/ת</b> מוביל/ה את הקבוצה · מכין/ה את ריקאפ מרחב האתגר · מוביל/ה את דיוק השאלון בישיבת הצוות</span>
+    <span><b>המנטור/ית הטכנולוגי/ת</b> מזין/ה למוח תוך כדי הפעילות · מביא/ה לקבוצה את מה שחזר</span>
+    <span><b>הצוות</b> ממפה, מנסח, מצביע ומכריע</span>
+    <span><b>יואב</b> פתיחת יום 3</span>
+    <span><b>קיימא (גוף ביצוע הולידציה)</b> מקבלת את השאלון והסרטון אחרי ישיבת הצוות</span>
+    <span><b>מוביל הפיתוח מהמשרד</b> מצטרף בסוף יום 3 · השאיפה</span>
+  </div>
+</section>
+
+<section id="roles">
+  <h2>מי עושה מה: המנטור/ית העסקי/ת והמנטור/ית הטכנולוגי/ת</h2>
+  <p class="meta">שניכם צמודים לקבוצה כל היום. בכל שלב בציר הזמן למטה יש שתי שורות, אחת לכל אחד/ת מכם.</p>
+  <div class="two">
+    <div class="card">
+      <h4>המנטור/ית העסקי/ת: הקבוצה וההכרעות</h4>
+      <ul>
+        <li><b>לפני יום 2:</b> מכין/ה ריקאפ של מרחב האתגר, למעבר קבוצתי ב-<span class="rng">10:00</span>.</li>
+        <li><b>בעבודה בקבוצות:</b> מוביל/ה את המיפוי, את ניסוח הבעיה, את הרעיונאות, את הצעת הערך ואת המסע החדש. שומר/ת על Human First ועל ראיות מהשטח.</li>
+        <li><b>בהכרעות:</b> חותך/ת כשהדיון לא נגמר, ומאשר/ת את הבעיה (יום 2) ואת הצעת הערך (יום 3).</li>
+        <li><b>מה שחוזר מהמוח:</b> מחליט/ה יחד עם הקבוצה מה נכנס. לא מעתיקים.</li>
+        <li><b>בישיבת הצוות, אחרי יום 3:</b> מוביל/ה את דיוק השאלון ואת ההכרעות שנשארו לצוות.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>המנטור/ית הטכנולוגי/ת: המוח</h4>
+      <ul>
+        <li><b>תוך כדי הפעילות, לא אחריה:</b> מזין/ה למוח את מה שהקבוצה מייצרת, כדי שהתשובה תהיה מוכנה כשהקבוצה מסיימת.</li>
+        <li><b>יום 2:</b> מתעד/ת את המסע המלא ואת התמלול · בהפסקת הצהריים מוודא/ת שכל המסע ב-repo ומבקש/ת אזורי הזדמנות · מזין/ה את הבעיה ומקבל/ת תובנות · מזין/ה את שאלות ה-HMW ומקבל/ת הצעות נוספות.</li>
+        <li><b>יום 3:</b> מזין/ה את ה-HMW ומביא/ה לקבוצה רק את רעיונות ה-AI שמעניינים מספיק · מזין/ה את הצעת הערך הנבחרת · מזין/ה את המסע החדש · מטפל/ת בסרטון ההמחשה ומדייק/ת אותו.</li><li><b>בישיבת הצוות:</b> מבקש/ת מהמוח טיוטת שאלון בפורמט של קיימא, ובונה ממנה את השאלון הסופי אחרי שהצוות דייק אותה.</li>
+        <li><b>הסוכן כותב רק אחרי אישור.</b> מציג/ה לקבוצה, ומבקש/ת מהמוח לשמור.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="day2">
+  <h2>יום 2: המסע הקיים ובעיית השורש</h2>
+  <p class="meta">אופסייט, <span class="rng">09:00–16:30</span>. קפה והתארגנות ב-<span class="rng">09:45–10:00</span>, הפסקת צהריים ב-<span class="rng">12:30–13:15</span>.</p>
+
+  <div class="strip" aria-label="סדר יום 2">
+    <a class="pre" href="#s1"><span class="tm">לפני</span>היערכות</a>
+    <a href="#s2"><span class="tm"><span class="rng">09:00–09:15</span></span>פתיחה</a>
+    <a href="#s3"><span class="tm"><span class="rng">09:15–09:45</span></span>רקע על חשיבה עיצובית</a>
+    <a href="#s4"><span class="tm"><span class="rng">10:00–11:45</span></span>פרסונה ומסע לקוח</a>
+    <a href="#s5"><span class="tm"><span class="rng">11:45–12:30</span></span>מליאה ו-FT</a>
+    <a href="#s6"><span class="tm"><span class="rng">13:15–13:40</span></span>הסבר על בעיות שורש</a>
+    <a href="#s7"><span class="tm"><span class="rng">13:40–14:40</span></span>אזורים · זוגות · בחירת הבעיה</a>
+    <a href="#s8"><span class="tm"><span class="rng">14:40–15:30</span></span>מליאה: הבעיה, FT ו-HMW</a>
+    <a href="#s9"><span class="tm"><span class="rng">15:30–16:30</span></span>HMW וסיכום יום</a>
+    <a class="post" href="#s10"><span class="tm">בערב</span>בין הימים</a>
+  </div>
+  <div class="legend">
+    <span class="k biz">המנטור/ית העסקי/ת</span>
+    <span class="k tech">המנטור/ית הטכנולוגי/ת</span>
+    <span class="k manual">עבודה ידנית</span>
+    <span class="k input">קלט שצריך להיות מוכן</span>
+    <span class="k team">פלט: תוצרים לקבוצה</span>
+    <span class="k mentor">פלט: לכם</span>
+  </div>
+
+  <div class="timeline">
+
+    <article class="stage pre" id="s1">
+      <div class="node">1</div>
+      <div class="body">
+        <div class="head"><h3>היערכות ליום 2</h3><span class="time">לפני היום</span></div>
+        <p class="goal">שהעבודה בקבוצות תתחיל ב-10:00 בלי עיכוב: ריקאפ מוכן, והמוח רואה את הראיונות.</p>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מכין/ה ריקאפ של מרחב האתגר, למעבר קבוצתי.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מוודא/ת שתמלולי הראיונות ומרחב האתגר ב-repo, ושהמוח רואה אותם.</div>
+        </div>
+        <div class="cells">
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li><span class="file">מרחב-האתגר.md</span> מיום 1, עם סעיף 4 מלא.</li>
+            <li>תמלולי ראיונות השטח, ב-repo.</li></ul>
+            <div class="fallback">הראיונות לא תומללו, או שסעיף 4 ריק? אין על מה למפות מסע. משלימים לפני היום.</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s2">
+      <div class="node">2</div>
+      <div class="body">
+        <div class="head"><h3>פתיחה</h3><span class="time"><span class="rng">09:00–09:15</span></span></div>
+        <p class="goal">מה תיחשב הצלחה של האופסייט.</p>
+        <div class="who"><span class="lead-role">במליאה</span></div>
+      </div>
+    </article>
+
+    <article class="stage" id="s3">
+      <div class="node">3</div>
+      <div class="body">
+        <div class="head"><h3>הקדמה: רקע על חשיבה עיצובית</h3><span class="time"><span class="rng">09:15–09:45</span></span></div>
+        <p class="goal">שפה משותפת לשני הימים: אמפתיה, פתיחה וצמצום, ולמה מתחילים מהכאב ולא מהפתרון. ראו <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%97%D7%A9%D7%99%D7%91%D7%94-%D7%A2%D7%99%D7%A6%D7%95%D7%91%D7%99%D7%AA.md" target="_blank" rel="noopener">המתודה</a>.</p>
+        <div class="who"><span class="lead-role">במליאה</span></div>
+        <p class="meta"><span class="rng">09:45–10:00</span> קפה והתארגנות למעבר לעבודה קבוצתית.</p>
+      </div>
+    </article>
+
+    <article class="stage key" id="s4">
+      <div class="node">4</div>
+      <div class="body">
+        <div class="head"><h3>פרסונה ומסע לקוח, בלי AI</h3><span class="time"><span class="rng">10:00–11:45</span></span><a class="ws" href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm#journey" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">אמפתיה וחיבור לכאב: הקבוצה שופכת את עדויות השטח על הלוח, כמו שהמסע קורה באמת, לא כמו שהוא אמור לעבוד לפי הנוהל.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>בקבוצות</span><span>AI מושבת על הלוח</span></div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>פותח/ת בריקאפ של מרחב האתגר שהכין/ה, ומוביל/ה את המיפוי. מוריד/ה מהלוח כל פתקית של פתרון, ושואל/ת: "על מה מסתמך?"</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>לא מזין/ה למוח עכשיו. מצלם/ת את הלוח כשהקבוצה אומרת שהוא גמור, ומתכונן/ת לתיעוד במליאה.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>ריקאפ:</b> מעבר על התוצר "מרחב האתגר".</li>
+            <li><b>מיפוי המסע של הפרסונה:</b> מאיפה הוא מתחיל (הטריגר לצורך) ואיפה נגמר.</li>
+            <li><b>הגדרת השלבים:</b> 5–7 תחנות לפי הסדר. בכל תחנה: מטרת הפרסונה · איפה זה קורה · בעלי עניין · מה היא חושבת · מה היא מרגישה, וכאן מסמנים חסמים וכאבים · זמן · עקומת סנטימנט לאורך המסע.</li>
+            <li><b>רמת החוויה בכל שלב:</b> חיובי, שלילי או ניטרלי. כך רואים איפה הכאב והחסמים המרכזיים.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>ראיונות השטח מלולאת הלמידה · כרטיסי הפרסונה · מרחב האתגר.</li></ul>
+            <div class="fallback">אין ציטוט לתחנה? כנראה היא מתוארת לפי הנוהל, לא לפי השטח. חוזרים לתמלולים.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>לוח מסע מלא: תחנות מול שכבות, <b>לפחות 20 פתקיות</b> איכותיות וציטוטים מהראיונות.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>למה בלי AI?</b> אם המודל מייצר את המסע, הקבוצה מוותרת על ההפנמה.</li>
+            <li><b>מסע "סטרילי"?</b> "איפה הציטוטים מהראיונות? מי הראה לכם שהשלב הזה עבר חלק?"</li>
+            <li><b>פתקית עם פתרון</b> ("צריך כאן צ'אטבוט") יורדת מהלוח. היום מתמקדים בכאב.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s5">
+      <div class="node">5</div>
+      <div class="body">
+        <div class="head"><h3>הצגה במליאה ו-Friendly Tips</h3><span class="time"><span class="rng">11:45–12:30</span></span><a class="ws" href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm#areas" target="_blank" rel="noopener">דוגמה: אזורי ההזדמנות ↗</a></div>
+        <p class="goal">כל קבוצה מציגה את המסע ומקבלת Friendly Tips. בזמן הזה המסע המלא נכנס למוח.</p>
+        <div class="who"><span class="lead-role">הצוות מציג</span><span>כל הקבוצות במליאה</span></div>
+        <div class="say"><b>אומרים:</b>סיימנו למפות את המסע הקיים. הצילום והתמלול בתיקיית היום. תעביר ל-MD.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>עם הקבוצה בהצגה. רושם/ת את ה-Friendly Tips שהיא מקבלת.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מתעד/ת בפלייבוק את המסע המלא ואת התמלול: מעלה צילום ותמלול לתיקיית היום, והמוח מעביר את הלוח ל-MD. <b>בהפסקת הצהריים</b> דואג/ת שכל המסע מוזן ל-repo, ומבקש/ת מהמוח את אזורי ההזדמנות.</div>
+        </div>
+        <div class="cells">
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>צילום הלוח הגמור · התמלול.</li></ul>
+            <div class="fallback">טקסט לא קריא בצילום? המוח שואל, לא מנחש.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">מפת-המסע-הקיים.md</span> · ה-Friendly Tips.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>את <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/3-%D7%9E%D7%99%D7%A4%D7%95%D7%99-%D7%95%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%94%D7%96%D7%93%D7%9E%D7%A0%D7%95%D7%AA.md" target="_blank" rel="noopener">אזורי ההזדמנות</a> המוח מכין בהפסקה, ומציגים אותם לקבוצה כשמתכנסים בקבוצות, ב<a href="#s7">שלב 7</a>.</li></ul></div>
+        </div>
+        <p class="meta"><span class="rng">12:30–13:15</span> הפסקת צהריים. בזמן ההפסקה המנטור/ית הטכנולוגי/ת דואג/ת שכל המסע מוזן ל-repo, ומבקש/ת מהמוח את אזורי ההזדמנות, כדי שיהיו מוכנים לעבודה בקבוצות.</p>
+      </div>
+    </article>
+
+    <article class="stage" id="s6">
+      <div class="node">6</div>
+      <div class="body">
+        <div class="head"><h3>חוזרים מהצהריים: הסבר על בעיות שורש</h3><span class="time"><span class="rng">13:15–13:40</span></span></div>
+        <p class="goal">להבין לפני שעושים: חמש רמות של "למה", ארבעה מבחנים, ומבנה קנוני לניסוח.</p>
+        <div class="who"><span class="lead-role">במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li><b>5 Whys:</b> חמש הרמות: סימפטום · תהליך וממשק · מידע ואמון · מדיניות ומבנה ארגוני · השורש: הנחת יסוד שכבר לא תקפה בעידן ה-AI. ראו <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/5-Whys.md" target="_blank" rel="noopener">5 Whys</a>.</li>
+            <li>ארבעת המבחנים והמבנה הקנוני. ראו <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%9E%D7%91%D7%97%D7%A0%D7%99-%D7%91%D7%A2%D7%99%D7%94-%D7%A9%D7%A9%D7%95%D7%95%D7%94-%D7%9C%D7%A4%D7%AA%D7%95%D7%A8.md" target="_blank" rel="noopener">המבחנים</a> ו<a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%94%D7%92%D7%93%D7%A8%D7%AA-%D7%91%D7%A2%D7%99%D7%94.md" target="_blank" rel="noopener">הגדרת בעיה</a>.</li></ul></div>
+          <div class="cell output"><div class="out none">—</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s7">
+      <div class="node">7</div>
+      <div class="body">
+        <div class="head"><h3>בקבוצות: אזורי ההזדמנות, בעיית השורש בזוגות, ובחירת הבעיה</h3><span class="time"><span class="rng">13:40–14:40</span></span><a class="ws" href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm#problem" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">פותחים לפני שמצמצמים: מתחילים באזורי ההזדמנות שהמוח הכין מהמסע, כל זוג מגדיר בעיית שורש, והקבוצה מחליטה יחד איזו בעיה היא רוצה לפתור. ההחלטה האסטרטגית החשובה ביותר במאיץ.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>בזוגות, ואז כל הקבוצה</span><span>הסוכן מריץ את המבחן</span></div>
+        <div class="say"><b>אומרים:</b>זו הבעיה שהקבוצה בחרה לפתור: &lt;...&gt;. תריץ את מבחן הבעיה ששווה לפתור.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>פותח/ת בהצגת ארבעת אזורי ההזדמנות, ומחלק/ת את הקבוצה לזוגות. אחרי חצי שעה מכנס/ת את כל הקבוצה, ומוביל/ה את ההחלטה על הבעיה. מאשר/ת את הבעיה בסוף.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מביא/ה את האזורים שהמוח הכין בהפסקה. כשהקבוצה החליטה, מזין/ה את הבעיה שנבחרה ומריץ/ה עליה את מבחן הבעיה ששווה לפתור. מביא/ה לקבוצה את הציונים ואת השיקוף.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>אזורי ההזדמנות:</b> מציגים לקבוצה את ארבעת האזורים: מניעתי ופרואקטיבי · פישוט והנגשה רדיקליים · העצמת עובד המדינה · אמון ושקיפות. לכל אזור: מה הוא, ואילו תחנות במסע הוא נוגע בהן.</li>
+            <li><b>בזוגות (חצי שעה):</b> כל זוג מגדיר בעיית שורש: 5 Whys בחמש הרמות.</li>
+            <li><b>כל הקבוצה:</b> יושבים יחד, שומעים את הבעיות של הזוגות, ומחליטים מה הבעיה שרוצים לפתור.</li>
+            <li><b>מבחן הבעיה ששווה לפתור:</b> על הבעיה שנבחרה. ציון 1–5 לכל אחד מארבעת המבחנים: עוצמת הכאב · עלות אי-הפעולה · מנוף ה-AI · יישומיות ואימפקט ממשלתי.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>האזורים שהמוח הכין בהפסקה · מפת המסע הקיים · תמלולי הראיונות, לעיגון בראיות.</li></ul>
+            <div class="fallback">האזורים לא מוכנים? המסע לא נכנס במלואו ל-repo בהפסקה. משלימים עכשיו. הבעיה לא עוברת את המבחן? חוזרים לבעיות של הזוגות האחרים. אין ראיה לטענה? היא מסומנת כהשערה.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">מטריצת-אזורי-הזדמנות.md</span>: האזורים שהוצגו · <span class="file">בעיה-ששווה-לפתור.md</span>: הצהרת הבעיה שנבחרה · שרשרת ה-5 Whys · שיקוף · ארבעת המבחנים עם ציונים ונימוקים · ראיות מהשטח. <b>השער ליום 3.</b></div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>"סוס מהיר":</b> זוג חוזר עם הפתרון שהביא מהבית? "זה משנה פרדיגמה, או משפר את הקיים?"</li>
+            <li><b>"פתרון במסווה"</b> ("אין לנו אפליקציה שמזכירה לאזרח"): "מה הכאב שגורם לו לשכוח?"</li>
+            <li><b>רחב מדי</b> ("הבירוקרטיה במדינת ישראל"): חותכים לפלח שאפשר להשפיע עליו בתוך 6 חודשים.</li>
+            <li>את הבעיה מגדירים הזוגות ובוחרת הקבוצה. הסוכן מריץ את המבחן ומשקף, לא כותב.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s8">
+      <div class="node">8</div>
+      <div class="body">
+        <div class="head"><h3>הצגה במליאה: הבעיה, FT והסבר על HMW</h3><span class="time"><span class="rng">14:40–15:30</span></span></div>
+        <p class="goal">כל קבוצה מציגה את הבעיה ומקבלת Friendly Tips. ואחר כך הסבר על How Might We, לקראת השלב הבא.</p>
+        <div class="who"><span class="lead-role">הצוות מציג</span><span>כל הקבוצות במליאה</span></div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>רושם/ת את ה-Friendly Tips, ומחליט/ה עם הקבוצה מה מהם נכנס לבעיה.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מוסיף/ה את ה-FT שהקבוצה קיבלה לקובץ הבעיה.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>הצגת הבעיה ו-FT.</li>
+            <li>הסבר על <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/How-Might-We.md" target="_blank" rel="noopener">HMW</a>.</li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>ה-Friendly Tips על הבעיה.</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s9">
+      <div class="node">9</div>
+      <div class="body">
+        <div class="head"><h3>HMW וסיכום יום, בקבוצות</h3><span class="time"><span class="rng">15:30–16:30</span></span><a class="ws" href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm#hmw" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">שאלות "איך נוכל" סביב בעיית השורש. הן נקודת הפתיחה של הרעיונאות מחר.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>הסוכן מרחיב</span></div>
+        <div class="say"><b>אומרים:</b>אלה שאלות ה-HMW של הקבוצה: &lt;...&gt;. תרחיב.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מוביל/ה את ניסוח ה-HMW ואת סיכום היום. מוודא/ת שהבעיה מאושרת לפני שהקבוצה הולכת.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מזין/ה את ה-HMW ומקבל/ת הצעות נוספות: וריאציות HMW ובנק רעיונות, מוכנים למחר.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>הקבוצה מנסחת 3 שאלות HMW ראשוניות על הלוח, סביב בעיית השורש.</li>
+            <li>סיכום יום בקבוצות.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li><span class="file">בעיה-ששווה-לפתור.md</span>.</li></ul>
+            <div class="fallback">הבעיה לא אושרה? ה-HMW יישענו על בעיה שתשתנה. סוגרים אותה קודם.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>שאלות ה-HMW של הקבוצה · 10+ וריאציות ובנק של 15 רעיונות מהסוכן, מהם 3 "פרועים". נכנסים ל<span class="file">בנק-רעיונות.md</span> ביום 3.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li>בפלייבוק, ה-HMW הם שלב א' של <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/1-%D7%A8%D7%A2%D7%99%D7%95%D7%A0%D7%90%D7%95%D7%AA-AI-Native.md" target="_blank" rel="noopener">הרעיונאות</a> ביום 3. בלו"ז הם עוברים לסוף יום 2.</li>
+            <li>את הרעיונות של הסוכן לא מציגים עכשיו. מחר, בזמן שהקבוצה מאחדת רעיונות.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage post" id="s10">
+      <div class="node">10</div>
+      <div class="body">
+        <div class="head"><h3>בערב שבין הימים</h3><span class="time">אחרי יום 2</span></div>
+        <p class="goal">אין שיעורי בית לקבוצה. אתם מכינים את יום 3, שמתחיל מחר בבוקר.</p>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מכיר/ה את <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/Re-design.md" target="_blank" rel="noopener">Re:design</a>, את <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%9E%D7%97%D7%A7%D7%A8-%D7%9E%D7%93%D7%A3.md" target="_blank" rel="noopener">מחקר המדף</a> ואת מה שהקבוצה חייבת לצאת איתו מחר.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מוודא/ת ש<span class="file">בעיה-ששווה-לפתור.md</span> ב-repo, ושסביבת העבודה יודעת לייצר ולקרוא DOCX. במיזם ישן: <span class="rng">/update-project</span>, כדי שהחוברת של קיימא תהיה בפלייבוק של המיזם.</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="day3">
+  <h2>יום 3: מהבעיה לקונספט שיוצא לבדיקה</h2>
+  <p class="meta"><span class="rng">09:00–16:00</span>. ארוחת צהריים ב-<span class="rng">12:30–13:00</span>.</p>
+
+  <div class="strip" aria-label="סדר יום 3">
+    <a href="#s11"><span class="tm"><span class="rng">09:00–09:20</span></span>פתיחה: עיתונים</a>
+    <a href="#s12"><span class="tm"><span class="rng">09:20–10:00</span></span>רעיונאות: הקדמה ו-What If</a>
+    <a href="#s13"><span class="tm"><span class="rng">10:00–11:30</span></span>רעיונאות ב-Miro</a>
+    <a href="#s14"><span class="tm"><span class="rng">11:30–12:30</span></span>הצעת ערך</a>
+    <a href="#s15"><span class="tm"><span class="rng">13:00–13:45</span></span>מליאה: FT, מסע וולידציה</a>
+    <a href="#s16"><span class="tm"><span class="rng">13:45–14:30</span></span>המסע החדש</a>
+    <a href="#s17"><span class="tm"><span class="rng">14:30–15:40</span></span>ולידציה: סרטון המחשה</a>
+    <a href="#s18"><span class="tm"><span class="rng">15:40–16:00</span></span>מליאה: הצגה בלבד</a>
+    <a class="post" href="#s19"><span class="tm">אחרי יום 3</span>ישיבת הצוות: השאלון</a>
+    <a class="post" href="#s20"><span class="tm">שבועיים</span>Validation Loop</a>
+  </div>
+
+  <div class="timeline">
+
+    <article class="stage" id="s11">
+      <div class="node">11</div>
+      <div class="body">
+        <div class="head"><h3>פתיחה: עיתונים</h3><span class="time"><span class="rng">09:00–09:20</span></span></div>
+        <p class="goal">זמן התארגנות ופעילות פתיחה.</p>
+        <div class="who"><span class="lead-role">יואב</span><span>במליאה</span></div>
+      </div>
+    </article>
+
+    <article class="stage" id="s12">
+      <div class="node">12</div>
+      <div class="body">
+        <div class="head"><h3>רעיונאות: הקדמה ו-What If</h3><span class="time"><span class="rng">09:20–10:00</span></span></div>
+        <p class="goal">לשבור את "איך נשפר את הטופס": "מה אפשר לעשות רק עכשיו, בזכות AI, שלא היה אפשרי קודם?"</p>
+        <div class="who"><span class="lead-role">במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>הקדמה לרעיונאות: AI Mindset ו-<a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/Re-design.md" target="_blank" rel="noopener">Re:design</a>, פירוק התהליך הבירוקרטי הישן ובנייתו מאפס.</li>
+            <li><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/What-If.md" target="_blank" rel="noopener">What If</a>.</li></ul></div>
+          <div class="cell output"><div class="out none">—</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s13">
+      <div class="node">13</div>
+      <div class="body">
+        <div class="head"><h3>רעיונאות על לוח Miro</h3><span class="time"><span class="rng">10:00–11:30</span></span><a class="ws" href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu#ideas" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">כמה שיותר רעיונות לשאלות ה-HMW וה-What If, של הקבוצה ושל ה-AI, על לוח אחד. בסוף: סיכום מקובץ לפי נושאים, והצעה לכיוון.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>כל אחד, ואז כל הקבוצה</span><span>ה-AI מוסיף רעיונות ומסכם</span></div>
+        <div class="say"><b>אומרים:</b>תן רעיונות לשאלות ה-HMW: &lt;...&gt;. ובסוף: כל הרעיונות מהלוח בתיקיית היום. תסכם.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>פותח/ת את הלוח ב-Miro עם שאלות ה-HMW וה-What If. נותן/ת לכל אחד חצי שעה להכניס כמה שיותר רעיונות, ואז מוביל/ה את איחוד הרעיונות בקבוצה.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>במקביל מבקש/ת מה-AI רעיונות, ומציג/ה אותם לקבוצה. מה שמתקבל נכנס ללוח. בסוף מצלם/ת את כל הלוח, מעלה ל-repo, ומבקש/ת מה-AI את הסיכום.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>הלוח:</b> פותחים Miro, ורושמים עליו את שאלות ה-HMW ואת ה-What If.</li>
+            <li><b>כל אחד, חצי שעה:</b> כל חבר/ת צוות מכניס/ה כמה שיותר רעיונות.</li>
+            <li><b>בקבוצה:</b> מתחילים לאחד רעיונות.</li>
+            <li><b>במקביל:</b> הרעיונות של ה-AI מוצגים לקבוצה. מה שמתקבל נכנס ללוח.</li>
+            <li><b>בסוף:</b> כשכל הרעיונות על הלוח, מצלמים הכול ומעלים ל-repo.</li>
+            <li><b>הסיכום של ה-AI:</b> כל הרעיונות, מקובצים לפי נושאים · סימון הרעיונות שנותנים את המענה הטוב ביותר לכל שאלת HMW · הצעה לאיזה כיוון ללכת.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>שאלות ה-HMW והרעיונות של ה-AI מאתמול · ה-What If מההקדמה · <span class="file">בעיה-ששווה-לפתור.md</span>.</li></ul>
+            <div class="fallback">הבעיה לא אושרה אתמול? סוגרים אותה עם המנטור/ית העסקי/ת לפני שמתחילים. הצילום לא קריא? ה-AI שואל, לא מנחש.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>לוח Miro עם כל הרעיונות, וצילום שלו ב-repo · <span class="file">בנק-רעיונות.md</span>: הרעיונות לפי נושאים · מה עונה הכי טוב על כל HMW · ההצעה לכיוון.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>"צ'אטבוט שעונה לשאלות"</b> הוא כמעט תמיד הרעיון הראשון. "איך הפתרון פועל בעצמו, בלי שהאזרח צריך לשאול בכלל?"</li>
+            <li>לא כל מה שה-AI מציע עולה ללוח. רק מה שהקבוצה מקבלת.</li>
+            <li>ההצעה לכיוון היא של ה-AI. את הכיוון בוחרת הקבוצה, בשלב הבא.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s14">
+      <div class="node">14</div>
+      <div class="body">
+        <div class="head"><h3>גיבוש הצעת הערך למיזם</h3><span class="time"><span class="rng">11:30–12:30</span></span><a class="ws" href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu#value" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">הבטחת ערך חדה: מה המשתמש מרוויח, מה נחסך ממנו, ואיך ה-AI יוצר את קפיצת המדרגה. בלי אוטומציה של תהליך רקוב.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>הסוכן מאתגר</span></div>
+        <div class="say"><b>אומרים:</b>זו הצעת הערך שהקבוצה בחרה: &lt;...&gt;. תאתגר.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מוביל/ה את ה-Value Proposition ואת הניסוח. מאשר/ת את הנוסח הסופי.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מזין/ה לפלייבוק את הצעת הערך הנבחרת. מביא/ה לקבוצה את ציון החדשנות ואת שאלות העימות של הסוכן.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>Value Proposition:</b> אילו כאבים נמחקים · אילו רווחים נוצרים · מה ה-AI עושה מאחורי הקלעים, שקוד רגיל לא יכול.</li>
+            <li><b>טיוטה:</b> לפי התבנית: עבור / שנאלצת כיום / המוצר שלנו הוא / המעניק.</li>
+            <li><b>הסוכן:</b> ציון חדשנות 1–5 ושאלות עימות: "זה רק טופס חכם יותר שמזין את אותו פקיד?"</li>
+            <li><b>דיוק:</b> הקבוצה משדרגת לפי ההערות.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>הסיכום מבנק הרעיונות וההצעה לכיוון · כרטיס הפרסונה · בעיית השורש.</li></ul>
+            <div class="fallback">אין כיוון נבחר? חוזרים להצבעה.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">מפרט-הצעת-ערך.md</span>: הצעת הערך · Value Proposition · ציון החדשנות והנימוק. ישות חיה.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>"הערך שלנו הוא דשבורד ו-AI"?</b> "דשבורד הוא פיצ'ר. מה האזרח מרוויח בחיים שלו בזכותו?"</li>
+            <li>הצעת הערך מתארת מה קורה למשתמש, לא מה המערכת עושה.</li>
+            <li><span class="flag">⚠ זמן:</span> בפלייבוק כ-70 דקות. במשבצת 60.</li></ul></div>
+        </div>
+        <p class="meta"><span class="rng">12:30–13:00</span> ארוחת צהריים.</p>
+      </div>
+    </article>
+
+    <article class="stage" id="s15">
+      <div class="node">15</div>
+      <div class="body">
+        <div class="head"><h3>מליאה: Friendly Tips, הסבר על המסע ועל הולידציה</h3><span class="time"><span class="rng">13:00–13:45</span></span></div>
+        <p class="goal">כל קבוצה מציגה את הצעת הערך ומקבלת Friendly Tips. ואחר כך הסבר על שני השלבים הבאים: המסע החדש והולידציה.</p>
+        <div class="who"><span class="lead-role">הצוות מציג</span><span>כל הקבוצות במליאה</span></div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>רושם/ת את ה-FT, ומחליט/ה עם הקבוצה מה נכנס להצעת הערך.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מוסיף/ה את ה-FT ל<span class="file">מפרט-הצעת-ערך.md</span>. השאלון נשען עליהם.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>FT על הצעת הערך.</li>
+            <li>הסבר על תהליך המסע החדש ועל הולידציה: <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%91%D7%93%D7%99%D7%A7%D7%AA-%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98.md" target="_blank" rel="noopener">בדיקת קונספט</a> ו<a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/03-%D7%99%D7%93%D7%A2/%D7%9E%D7%AA%D7%95%D7%93%D7%95%D7%AA/%D7%9E%D7%97%D7%A7%D7%A8-%D7%9E%D7%93%D7%A3.md" target="_blank" rel="noopener">מחקר מדף</a>.</li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>ה-Friendly Tips על הצעת הערך.</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s16">
+      <div class="node">16</div>
+      <div class="body">
+        <div class="head"><h3>המסע החדש</h3><span class="time"><span class="rng">13:45–14:30</span></span><a class="ws" href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu#newjourney" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">הקבוצה מגבשת יחד את התהליך שהלקוח עובר במסע החדש. זה הבסיס לסרטון ולתיאור השירות בשאלון.</p>
+        <div class="who"><span class="lead-role">הצוות מעצב</span><span>הסוכן מתעד</span></div>
+        <div class="say"><b>אומרים:</b>הקבוצה סיימה לתאר את המסע החדש. הצילום בתיקיית היום. תתעד.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>פותח/ת לוח ב-Miro, ומוביל/ה את התיאור עליו, מתחנה 0. אומר/ת מתי הלוח גמור. עובר/ת עם הקבוצה על הפערים שהמוח העלה.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מזין/ה את המסע החדש לפלייבוק: צילום של לוח ה-Miro לתיקיית היום, או קריאה ישירה מ-Miro אם יש connector. מציג/ה לקבוצה את הטיוטה ואת הפערים.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>על לוח Miro, בלי AI:</b> הדמויות (המשתמש, הסוכן, נותן השירות) · מה הסוכן יודע על המשתמש ומאיפה · התחנות וההודעות: מי אומר מה. <b>מתחילים בתחנה 0:</b> איך המשתמש פוגש את השירות לראשונה.</li>
+            <li><b>הפערים:</b> מה שהקבוצה מחליטה עליהם, חוזר ללוח.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>לוח ה-Miro הגמור · להשוואה: הצעת הערך, בנק הרעיונות, הפרסונה והמסע הקיים.</li></ul>
+            <div class="fallback">הלוח לא גמור? חוזרים ללוח לפני שמעלים.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">מסע-חדש.md</span>, ולידו צילום לוח ה-Miro: הדמויות · מה הסוכן יודע ומאיפה · התחנות וההודעות · הפערים כשאלות. ישות חיה.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>לוח ה-Miro הוא הגרסה הקובעת.</b> הנוסח נשמר מילה במילה. ניסוח מחדש, למשל לסרטון, נכתב לצדו.</li>
+            <li><b>"תבנה לנו מסע"?</b> "המסע שלכם. הסוכן מתעד."</li>
+            <li><b>"תראו לי את הישן"?</b> "אין ישן. אתם מקימים היום את השירות מאפס."</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage key" id="s17">
+      <div class="node">17</div>
+      <div class="body">
+        <div class="head"><h3>ולידציה: סרטון המחשה</h3><span class="time"><span class="rng">14:30–15:40</span></span><a class="ws" href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu#video" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">יצירת תוצר ולידציה, כולל תהליך הפצה ומדדים: סרטון המחשה של עד 60 שניות, שקיימא תציג למשיבים. את השאלון בונים בישיבת הצוות (<a href="#s19">שלב 19</a>).</p>
+        <div class="who"><span class="lead-role">הסוכן מציע ובונה</span><span>הצוות דן ומכריע</span></div>
+        <div class="say"><b>אומרים:</b>תבנה סרטון המחשה.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מריץ/ה את הסוכן במליאה. מוביל/ה את ההכרעה: אישור ה-Storyboard.</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מטפל/ת בתוצר ומדייק/ת אותו: בדיקה בטלפון ובמחשב, והתאמה בין הסרטון למסע החדש.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>Storyboard:</b> הסוכן מציג ניתוח, Storyboard עם זמנים וטקסט, שפה חזותית וטבלת הלימה לשאלון. <b>הקבוצה מאשרת במפורש</b>, ורק אז הוא בונה.</li>
+            
+            <li><b>צפייה:</b> כל אחד צופה פעם אחת בטלפון, כמו משיב, ואז במחשב.</li>
+            </ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li><span class="file">מסע-חדש.md</span> מאושר · הצעת הערך עם ה-FT.</li></ul>
+            <div class="fallback">המסע לא אושר? לא בונים סרטון.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">סרטון-המחשת-הקונספט/</span>: Storyboard, הסרטון וטבלת ההלימה לשאלון.</div>
+            <div class="out mentor"><span class="lbl">לכם</span>קובץ ה-HTML של הסרטון. הוא יוצא לקיימא יחד עם השאלון, אחרי ישיבת הצוות.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>שלוש שאלות לפני אישור ה-Storyboard:</b> זה המנגנון שלנו? יש על המסך משהו שלא כתוב אצלנו? מי שלא מכיר אותנו יבין?</li>
+            <li><b>המחשה, לא פרסומת.</b> בלי סופרלטיבים ובלי המילה "AI" על המסך. המשיב צריך להרגיש חופשי לומר "לא".</li>
+            
+            
+            <li><span class="flag">⚠ זמן:</span> בפלייבוק כ-40 דקות לסרטון. השאלון יצא מהמשבצת, אז יש זמן לתיקונים.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="s18">
+      <div class="node">18</div>
+      <div class="body">
+        <div class="head"><h3>מליאה: הצגה בלבד, בלי FT</h3><span class="time"><span class="rng">15:40–16:00</span></span></div>
+        <p class="goal">הסרטון הוא ההצגה.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>כל הקבוצות במליאה</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">מה קורה</span><ul>
+            <li>כל קבוצה מקרינה את הסרטון ומוסיפה משפט אחד: הצעת הערך. בלי מצגת.</li>
+            <li>מוביל הפיתוח מהמשרד מצטרף בסוף היום, זו השאיפה. ראו <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/00-%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA/%D7%A0%D7%95%D7%94%D7%9C-%D7%A4%D7%99%D7%AA%D7%95%D7%97.md" target="_blank" rel="noopener">נוהל פיתוח</a>.</li></ul></div>
+          <div class="cell output"><div class="out none">—</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage post key" id="s19">
+      <div class="node">19</div>
+      <div class="body">
+        <div class="head"><h3>ישיבת הצוות: שאלון בחינת הקונספט</h3><span class="time">אחרי יום 3</span><a class="ws" href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu#survey" target="_blank" rel="noopener">דוגמה לתוצר ↗</a></div>
+        <p class="goal">החלק האחרון של תוצר הולידציה: השאלון שקיימא מפיצה למשיבים. הוא בנוי על השאלון של קיימא. המוח מוציא טיוטה בפורמט שלה, והצוות מדייק. זה <b>השער ל-Validation Loop</b>.</p>
+        <div class="who"><span class="lead-role">המוח מנסח</span><span>הצוות מדייק ומכריע</span></div>
+        <div class="say"><b>אומרים:</b>תבנה שאלון לבחינת הקונספט. · ובסוף: העלינו את הקובץ אחרי העריכה. סיימנו.</div>
+        <div class="duo">
+          <div class="biz"><span class="lbl">המנטור/ית העסקי/ת</span>מוביל/ה את הדיוק ואת "ההחלטות שנשארו לצוות": מפצלים לשתי קבוצות? איזה תיאור שירות? אילו ערוצי הפצה?</div>
+          <div class="tech"><span class="lbl">המנטור/ית הטכנולוגי/ת</span>מבקש/ת מהמוח את הטיוטה, מעלה את הקובץ שהצוות ערך, ומבקש/ת את השאלון הסופי. מוודא/ת שהוא נקי מהערות.</div>
+        </div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li><b>הטיוטה:</b> המוח ממלא בבת אחת את הנספח של קיימא: קהל היעד, תיאור השירות, ההנחיה להתנסות והשאלות. ליד כל בחירה הערה "לצוות": מה היא בודקת ולמה. יוצא <span class="file">שאלון-לצוות.docx</span>.</li>
+            <li><b>הצוות מדייק:</b> על הקובץ עצמו, בעריכה ישירה או ב-Track Changes. שומרים ומעלים בשם <span class="file">שאלון-אחרי-הצוות.docx</span>.</li>
+            <li><b>סגירה:</b> המוח מציג את ההכרעות, ובונה <span class="file">שאלון-סופי.docx</span> נקי.</li></ul></div>
+          <div class="cell input"><span class="lbl">קלט</span><ul>
+            <li>הפורמט של קיימא, שכבר במוח: <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/skills/tools/assets/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%A2%D7%91%D7%95%D7%93%D7%94-%D7%91%D7%A0%D7%99%D7%99%D7%AA-%D7%9E%D7%97%D7%A7%D7%A8-%D7%9E%D7%93%D7%A3.pdf" target="_blank" rel="noopener">חוברת עבודה - בניית מחקר מדף</a> · <span class="file">מסע-חדש.md</span> · הצעת הערך עם ה-FT · הסרטון וטבלת ההלימה.</li></ul>
+            <div class="fallback">החוברת לא נמצאת ב-<bdi dir="ltr" class="file">.playbook/</bdi> של המיזם? <span class="rng">/update-project</span>.</div></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span><span class="file">שאלון-בחינת-קונספט/</span>: שאלון לצוות, שאלון אחרי הצוות ושאלון סופי, ב-DOCX.</div>
+            <div class="out mentor"><span class="lbl">לכם</span>החבילה לקיימא: <span class="file">שאלון-סופי.docx</span> וקובץ ה-HTML של הסרטון. בשאלון אין קישור לסרטון.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>הסוכן שואל שאלה אחרי שאלה?</b> "תביא טיוטה מלאה, ואנחנו נתקן."</li>
+            <li><b>תיאור השירות:</b> בלי ז'רגון, וכל פעולה בו מופיעה גם בסרטון.</li>
+            <li><b>שולחים רק את השאלון הסופי.</b> הקובץ שהצוות ערך כולל הערות "לצוות".</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage post" id="s20">
+      <div class="node">20</div>
+      <div class="body">
+        <div class="head"><h3>Validation Loop: מחקר מדף</h3><span class="time">שבועיים, עד יום 4</span></div>
+        <p class="goal">לבדוק את הקונספט מול משתמשים אמיתיים, לפני ה-Lean Canvas.</p>
+        <div class="who"><span class="lead-role">הצוות</span><span>קיימא</span></div>
+        <div class="cells">
+          <div class="cell manual"><span class="lbl">עבודה ידנית</span><ul>
+            <li>שולחים לקיימא את השאלון הסופי ואת הסרטון ← מקבלים Preview ← מאשרים ← הם מפיצים ← מקבלים Story, דוח התובנות.</li>
+            <li><b>הקבוצה אחראית</b> על ההפצה ועל המעקב. אין גישה למערכת שלהם: מבקשים כל כמה ימים כמה ענו.</li>
+            <li>מותר להפיץ גם בערוץ אחר, עם אותו שאלון ואותו סרטון. מותר לשתף קולגות במשרד, עם הסבר קצר בהתחלה.</li></ul></div>
+          <div class="cell output">
+            <div class="out team"><span class="lbl">תוצרים</span>ה-Story וסיכום התוצאות: הקלט ל<a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/04-Lean-Canvas/%D7%A1%D7%A7%D7%99%D7%A8%D7%94.md" target="_blank" rel="noopener">יום 4</a>.</div></div>
+          <div class="cell tips"><span class="lbl">למנטור</span><ul>
+            <li><b>הצלחה:</b> 30 משיבים מקהל היעד.</li></ul></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="feed">
+  <h2>מה אומרים למוח, ומתי</h2>
+  <p class="meta">את זה עושה המנטור/ית הטכנולוגי/ת, תוך כדי הפעילות. אלה דוגמאות: מדברים בשפה חופשית, על מה שקורה בחדר.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>מתי</th><th>אומרים</th><th>מה המוח עושה</th></tr></thead>
+    <tbody>
+      <tr><td>יום 2 · <span class="rng">11:45</span></td><td>"סיימנו למפות את המסע הקיים. הצילום והתמלול בתיקיית היום. תעביר ל-MD."</td><td>מעביר את הלוח ל-MD. לא מוסיף תחנות או כאבים משלו</td></tr>
+      <tr><td>יום 2 · <span class="rng">12:30</span>, בהפסקה</td><td>"כל המסע ב-repo. תציע אזורי הזדמנות."</td><td>מציע ארבעה אזורים שונים באופיים, כל אחד עם התחנות במסע שהוא נוגע בהן</td></tr>
+      <tr><td>יום 2 · <span class="rng">13:40</span>, אחרי ההחלטה</td><td>"זו הבעיה שהקבוצה בחרה לפתור: &lt;...&gt;. תריץ את מבחן הבעיה ששווה לפתור."</td><td>ציון לכל אחד מארבעת המבחנים, ושיקוף על הניסוח. כותב את <span class="file">בעיה-ששווה-לפתור.md</span> אחרי אישור</td></tr>
+      <tr><td>יום 2 · <span class="rng">15:30</span></td><td>"אלה שאלות ה-HMW של הקבוצה: &lt;...&gt;. תרחיב."</td><td>10+ וריאציות HMW ובנק של 15 רעיונות, מהם 3 "פרועים"</td></tr>
+      <tr><td>יום 3 · <span class="rng">10:00</span></td><td>"תן רעיונות לשאלות ה-HMW: &lt;...&gt;."</td><td>רעיונות נוספים, להצגה לקבוצה</td></tr>
+      <tr><td>יום 3 · סוף הרעיונאות</td><td>"כל הרעיונות מהלוח בתיקיית היום. תסכם."</td><td>מקבץ את הרעיונות לפי נושאים, מסמן מה עונה הכי טוב על כל HMW, ומציע כיוון. כותב את <span class="file">בנק-רעיונות.md</span></td></tr>
+      <tr><td>יום 3 · <span class="rng">11:30</span></td><td>"זו הצעת הערך שהקבוצה בחרה: &lt;...&gt;. תאתגר."</td><td>ציון חדשנות 1–5, שאלות עימות, ניתוח ייחודיות ונוסח מהודק</td></tr>
+      <tr><td>יום 3 · <span class="rng">13:45</span></td><td>"הקבוצה סיימה לתאר את המסע החדש. הצילום בתיקיית היום. תתעד."</td><td>מתעד את הלוח מילה במילה, ומעלה פערים כשאלות</td></tr>
+      <tr><td>יום 3 · <span class="rng">14:30</span></td><td>"תבנה סרטון המחשה." · "ה-Storyboard מאושר, תבנה."</td><td>מציע Storyboard, ממתין לאישור, בונה ובודק את הסרטון</td></tr>
+      <tr><td>ישיבת הצוות</td><td>"תבנה שאלון לבחינת הקונספט." · "העלינו את הקובץ אחרי העריכה. סיימנו."</td><td>טיוטה מלאה בפורמט של קיימא, ושאלון לצוות ב-DOCX. בסגירה: מציג הכרעות, ובונה שאלון סופי נקי</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="files">
+  <h2>אילו קבצים נוצרים</h2>
+  <p class="meta">הכול ב-repo של המיזם, בתיקיית <span class="file">תוצרים/</span> של כל יום. הסוכן כותב רק אחרי שהקבוצה אישרה, ולא דורס קובץ קיים. דוגמאות מלאות, על מיזם התכנון הממשלתי מיום 1: <a href="https://claude.ai/artifact/7sGK4suPMa6MYHHdnR5Bfm" target="_blank" rel="noopener">התוצרים של יום 2</a> · <a href="https://claude.ai/artifact/EAfwQ3T6J5xDeAmwNqHSTu" target="_blank" rel="noopener">התוצרים של יום 3</a>. התוכן בהן מומצא, להמחשה.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>יום</th><th>קובץ</th><th>מה יש בו</th><th>מי כותב</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%9E%D7%A4%D7%AA-%D7%94%D7%9E%D7%A1%D7%A2-%D7%94%D7%A7%D7%99%D7%99%D7%9D.md" target="_blank" rel="noopener"><span class="file">מפת-המסע-הקיים.md</span></a></td><td>התחנות והשכבות מהלוח</td><td>הקבוצה על הלוח · המוח מעביר ל-MD</td></tr>
+      <tr><td>2</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA-%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%94%D7%96%D7%93%D7%9E%D7%A0%D7%95%D7%AA.md" target="_blank" rel="noopener"><span class="file">מטריצת-אזורי-הזדמנות.md</span></a></td><td>ארבעת האזורים, ולכל אחד התחנות במסע שהוא נוגע בהן</td><td>המוח, בהפסקת הצהריים</td></tr>
+      <tr><td>2</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%91%D7%A2%D7%99%D7%94-%D7%A9%D7%A9%D7%95%D7%95%D7%94-%D7%9C%D7%A4%D7%AA%D7%95%D7%A8.md" target="_blank" rel="noopener"><span class="file">בעיה-ששווה-לפתור.md</span></a></td><td>הצהרת הבעיה · 5 Whys עם אתגורים · שיקוף · ארבעת המבחנים · ראיות</td><td>ההצהרה של הקבוצה · השאר מתועד בידי הסוכן</td></tr>
+      <tr><td>3</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%91%D7%A0%D7%A7-%D7%A8%D7%A2%D7%99%D7%95%D7%A0%D7%95%D7%AA.md" target="_blank" rel="noopener"><span class="file">בנק-רעיונות.md</span></a></td><td>שאלות HMW · כל הרעיונות לפי נושאים · מה עונה הכי טוב על כל HMW · הצעה לכיוון</td><td>המוח, מצילום לוח ה-Miro</td></tr>
+      <tr><td>3</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%9E%D7%A4%D7%A8%D7%98-%D7%94%D7%A6%D7%A2%D7%AA-%D7%A2%D7%A8%D7%9A.md" target="_blank" rel="noopener"><span class="file">מפרט-הצעת-ערך.md</span></a></td><td>הצעת הערך · Value Proposition · ציון החדשנות · Friendly Tips</td><td>הקבוצה מנסחת · הסוכן מאתגר ומתעד</td></tr>
+      <tr><td>3</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%9E%D7%A4%D7%AA-%D7%94%D7%9E%D7%A1%D7%A2-%D7%94%D7%97%D7%93%D7%A9.md" target="_blank" rel="noopener"><span class="file">מסע-חדש.md</span></a> וצילום הלוח</td><td>דמויות · מה הסוכן יודע ומאיפה · תחנות והודעות · פערים כשאלות</td><td>הקבוצה על הלוח · הסוכן מתעד</td></tr>
+      <tr><td>3</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%A1%D7%A8%D7%98%D7%95%D7%9F-%D7%94%D7%9E%D7%97%D7%A9%D7%AA-%D7%94%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98.md" target="_blank" rel="noopener"><span class="file">סרטון-המחשת-הקונספט/</span></a></td><td><span class="file">storyboard.md</span> · <span class="file">concept-animation.html</span> · <span class="file">README.md</span> עם טבלת ההלימה</td><td>הסוכן, אחרי אישור ה-Storyboard</td></tr>
+      <tr><td>ישיבת הצוות</td><td><a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/02-%D7%AA%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%95%D7%98%D7%9E%D7%A4%D7%9C%D7%98%D7%99%D7%9D/%D7%A9%D7%90%D7%9C%D7%95%D7%9F-%D7%91%D7%97%D7%99%D7%A0%D7%AA-%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98.md" target="_blank" rel="noopener"><span class="file">שאלון-בחינת-קונספט/</span></a></td><td><span class="file">שאלון-לצוות.docx</span> · <span class="file">שאלון-אחרי-הצוות.docx</span> · <span class="file">שאלון-סופי.docx</span> · MD לכל אחד · יומן</td><td>הסוכן · הקבוצה עורכת את הקובץ שלה</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="gaps">
+  <h2>כשחסר קלט</h2>
+  <p class="meta">המוח לא ממציא. ציטוט שלא בתמלולים לא נכנס, ומה שחסר הוא אומר.</p>
+  <div class="two">
+    <div class="card">
+      <h4>יום 2</h4>
+      <ul>
+        <li><b>הראיונות לא תומללו, או שמרחב האתגר לא מלא:</b> הגייט לא עבר. משלימים לפני היום.</li>
+        <li><b>הלוח לא הועלה:</b> המוח לא רואה אותו. מצלמים ומעלים לתיקיית היום.</li>
+        <li><b>האזורים לא מוכנים ב-13:40:</b> המסע לא נכנס במלואו בהפסקה. המנטור/ית הטכנולוגי/ת משלים/ה בזמן ההסבר במליאה.</li>
+        <li><b>הבעיה לא עוברת את המבחן:</b> חוזרים לבעיות של הזוגות האחרים.</li>
+        <li><b>אין ראיה לתשובה ב-5 Whys:</b> מסומנת כהשערה, או כדיווח של מרואיין שלא אומת.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>יום 3</h4>
+      <ul>
+        <li><b>הבעיה לא אושרה:</b> אין על מה לעשות רעיונאות. סוגרים אותה בבוקר.</li>
+        <li><b>המסע החדש לא אושר:</b> לא בונים סרטון.</li>
+        <li><b>החוברת של קיימא חסרה ב-<bdi dir="ltr" class="file">.playbook/</bdi>:</b> <span class="rng">/update-project</span>.</li>
+        <li><b>סעיף פתוח בתוצר קודם:</b> לא נחשב קלט חסר. הסוכן אומר את זה בשורה, וממשיך.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="flags">
+  <h2>נורות אזהרה</h2>
+  <ul class="flags">
+    <li><b>AI על הלוח לפני שהקבוצה סיימה.</b> במסע הקיים ובמסע החדש. עוצרים.</li>
+    <li><b>מסע לפי הנוהל, לא לפי השטח.</b> "איפה הציטוטים?"</li>
+    <li><b>פתקית של פתרון ביום 2.</b> יורדת מהלוח.</li>
+    <li><b>"הסוכן מגזים".</b> חוזרים לתמלול: "מה אמרו בראיון?"</li>
+    <li><b>"אין לנו מערכת" כשורש.</b> זה פתרון חסר. ממשיכים עד הפרדיגמה.</li>
+    <li><b>בעיה רחבה מדי.</b> חותכים לפלח שאפשר להשפיע עליו בתוך 6 חודשים.</li>
+    <li><b>כל מה שהסוכן החזיר מגיע לקבוצה.</b> המנטור/ית הטכנולוגי/ת מביא/ה רק את מה שמעניין.</li>
+    <li><b>עוד צ'אטבוט.</b> "איך זה עובד בלי שהאזרח שואל?"</li>
+    <li><b>ערך שהוא פיצ'ר.</b> "מה האזרח מרוויח בחיים שלו?"</li>
+    <li><b>הסרטון "משפר" את המסע.</b> מה שלא כתוב אצל הקבוצה, לא נכנס.</li>
+    <li><b>הסרטון לא נבדק בטלפון.</b> כל משיב שני צופה בטלפון.</li>
+    <li><b>ההערות "לצוות" נשלחות לקיימא.</b> שולחים רק את השאלון הסופי.</li>
+  </ul>
+  <div class="note"><b>תפקידכם:</b> העסקי/ת מוביל/ה את הקבוצה ואת ההכרעות, ושומר/ת על Human First. הטכנולוגי/ת מזין/ה את המוח תוך כדי, ומביא/ה רק את מה שמקדם. <b>"גמור":</b> בסוף יום 2, בעיה ששווה לפתור, מאושרת, ושאלות HMW · בסוף יום 3, סרטון המחשה מוכן · בסוף ישיבת הצוות, שאלון סופי, ושניהם יוצאים לקיימא.</div>
+</section>
+
+<section id="open">
+  <h2>מה עוד פתוח</h2>
+  <p class="meta">טיוטה. הלו"ז וההנחיות למנטורים מהטבלה של אביבית. השאר מקובצי הימים בפלייבוק.</p>
+  <ul class="flags">
+    <li><b>הפלייבוק עודכן לרצף הזה</b> (2026-12-20): הסקירות, התהליכים, הסוכנים, הטמפלטים והמתודות של ימים 2–3. המקור: <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/%D7%97%D7%95%D7%9E%D7%A8%D7%99-%D7%9E%D7%A7%D7%95%D7%A8/%D7%9E%D7%A1%D7%9E%D7%9B%D7%99%D7%9D/%D7%90%D7%91%D7%99%D7%91%D7%99%D7%AA/%D7%99%D7%9E%D7%99%D7%9D-2-3-%D7%9C%D7%95%D7%96-%D7%95%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA-2026-12-19.md" target="_blank" rel="noopener">הלו"ז וההחלטות</a>.</li>
+    
+    <li><b>הסוכנים שעודכנו טרם נבדקו בהרצה ברצף החדש:</b> אזורי ההזדמנות (סוכן וסקיל), בעיית השורש (בדיקת השרשרת של הזוג), הרעיונאות (וריאציות בסוף יום 2, בנק במקביל, סיכום מהלוח) והשאלון בישיבת הצוות. סוכן הצעת הערך: המימוש טרם הוחלט. סוכן הסרטון לא נבדק בהרצה.</li>
+    <li><b>מתי בדיוק ישיבת הצוות</b> של השאלון: לפני שבועיים ה-Validation Loop מתחילים?</li>
+    <li><b>הזמן קצר מהפלייבוק</b> בהצעת הערך: בתהליך כ-70 דקות, במשבצת 60. מסומן ב-⚠ בשלב 14.</li>
+    <li><b>המשוב ממחזור 10</b> על ימים 2–3 (רטרו המנטורים) עוד לא שולב בפלייבוק.</li>
+  </ul>
+</section>
+
+<footer>
+  בפלייבוק:
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%A1%D7%A7%D7%99%D7%A8%D7%94.md" target="_blank" rel="noopener">סקירת יום 2</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%94%D7%99%D7%A2%D7%A8%D7%9B%D7%95%D7%AA-%D7%9C%D7%9E%D7%A4%D7%92%D7%A9.md" target="_blank" rel="noopener">היערכות ליום 2</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/1-%D7%9E%D7%99%D7%A4%D7%95%D7%99-%D7%9E%D7%A1%D7%A2-%D7%9C%D7%A7%D7%95%D7%97-%D7%A7%D7%99%D7%99%D7%9D-%D7%91%D7%94%D7%95%D7%91%D7%9C%D7%94-%D7%90%D7%A0%D7%95%D7%A9%D7%99%D7%AA.md" target="_blank" rel="noopener">יום 2 · תהליך 1</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/3-%D7%9E%D7%99%D7%A4%D7%95%D7%99-%D7%95%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%94%D7%96%D7%93%D7%9E%D7%A0%D7%95%D7%AA.md" target="_blank" rel="noopener">תהליך 3</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/02-Design-Thinking-1/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/4-%D7%90%D7%AA%D7%92%D7%95%D7%A8-5-Whys-%D7%95%D7%91%D7%97%D7%99%D7%A8%D7%AA-%D7%91%D7%A2%D7%99%D7%94-%D7%A9%D7%A9%D7%95%D7%95%D7%94-%D7%9C%D7%A4%D7%AA%D7%95%D7%A8.md" target="_blank" rel="noopener">תהליך 4</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%A1%D7%A7%D7%99%D7%A8%D7%94.md" target="_blank" rel="noopener">סקירת יום 3</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%94%D7%99%D7%A2%D7%A8%D7%9B%D7%95%D7%AA-%D7%9C%D7%9E%D7%A4%D7%92%D7%A9.md" target="_blank" rel="noopener">היערכות ליום 3</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/1-%D7%A8%D7%A2%D7%99%D7%95%D7%A0%D7%90%D7%95%D7%AA-AI-Native.md" target="_blank" rel="noopener">יום 3 · תהליך 1</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/2-%D7%A0%D7%99%D7%A1%D7%95%D7%97-%D7%94%D7%A6%D7%A2%D7%AA-%D7%A2%D7%A8%D7%9A-%D7%95%D7%9E%D7%91%D7%93%D7%A7-%D7%97%D7%93%D7%A9%D7%A0%D7%95%D7%AA.md" target="_blank" rel="noopener">תהליך 2</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/3-%D7%AA%D7%99%D7%90%D7%95%D7%A8-%D7%94%D7%9E%D7%A1%D7%A2-%D7%94%D7%97%D7%93%D7%A9.md" target="_blank" rel="noopener">תהליך 3</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/4-%D7%91%D7%A0%D7%99%D7%99%D7%AA-%D7%A1%D7%A8%D7%98%D7%95%D7%9F-%D7%94%D7%9E%D7%97%D7%A9%D7%AA-%D7%94%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98.md" target="_blank" rel="noopener">תהליך 4</a>
+  <a href="https://github.com/Strauss-X-Labs/Gov-Labs-Playbook/blob/main/01-%D7%99%D7%9E%D7%99%D7%9D/03-Design-Thinking-2/%D7%AA%D7%94%D7%9C%D7%99%D7%9B%D7%99%D7%9D/5-%D7%91%D7%A0%D7%99%D7%99%D7%AA-%D7%A9%D7%90%D7%9C%D7%95%D7%9F-%D7%91%D7%97%D7%99%D7%A0%D7%AA-%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%98-%D7%9C%D7%9E%D7%97%D7%A7%D7%A8-%D7%9E%D7%93%D7%A3.md" target="_blank" rel="noopener">תהליך 5</a>
+  <a href="https://claude.ai/artifact/TDTCr53RVNnHw4VhX5XCfg" target="_blank" rel="noopener">המדריך הכללי למנטור</a>
+</footer>
+
+</div>
+</body>
+</html>

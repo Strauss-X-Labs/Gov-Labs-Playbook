@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דוגמה: מה הקבוצה רואה ביום 2</title>
+<meta name="claude:search" content="דוגמה למנטורים למה שקבוצה בתוכנית חדשנות ממשלתית רואה ביום חשיבה עיצובית ראשון: לוח מסע קיים, ארבעה אזורי הזדמנות, הבעיה שנבחרה עם ציוני המבחן, ושאלות HMW. מסמך RTL בעברית, בכרטיסים לבנים על רקע אפור חם.">
+<!--
+  דוגמה למה שהקבוצה רואה ביום 2: מה שמוצג לה, לא כל הידע שנצבר. למדריך למנטור לימים 2–3 (מדריך-למנטור-ימים-2-3.html).
+  המיזם והפרסונה מהדוגמאות של יום 1. התוכן מומצא, להמחשה. המבנה לפי הטמפלטים ב-02-תוצרים-וטמפלטים.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ECEBE7;--paper:#FFFFFF;--soft:#F6F5F2;--ink:#1C2024;--ink2:#2B3036;--muted:#60666D;--line:#DBD8D0;--accent:#F2C230;
+  --fill:#7030A0;--fill-s:#F3E8FD;--src:#1D58D8;--src-s:#EEF3FF;--gap:#8A5A00;--gap-s:#FFF4DC;--neg:#B42318;--neg-s:#FDECEA;--pos:#1F6D3A;--pos-s:#E6F4EA;
+  --font:"IBM Plex Sans Hebrew",-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;
+  --fill:#C9A0F0;--fill-s:#2E2140;--src:#7FA6FF;--src-s:#1C2740;--gap:#F2C230;--gap-s:#3A3218;--neg:#FF9B8F;--neg-s:#3A1F1C;--pos:#8FD6A6;--pos-s:#1C3326}}
+:root[data-theme="dark"]{--bg:#15181B;--paper:#1F2327;--soft:#262B30;--ink:#ECEDEE;--ink2:#D5D8DB;--muted:#9BA2A9;--line:#353B41;
+  --fill:#C9A0F0;--fill-s:#2E2140;--src:#7FA6FF;--src-s:#1C2740;--gap:#F2C230;--gap-s:#3A3218;--neg:#FF9B8F;--neg-s:#3A1F1C;--pos:#8FD6A6;--pos-s:#1C3326}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;direction:rtl;overflow-x:clip}
+a{color:var(--src)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(16px,4vw,44px) 64px}
+.kicker{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:8px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.15;margin-bottom:12px}
+.lead{font-size:18px;color:var(--ink2);max-width:70ch}
+.banner{margin:18px 0;background:var(--gap-s);color:var(--gap);border-radius:8px;padding:12px 16px;font-size:15px;font-weight:500}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+nav.jump a{text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,40px);box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:22px;scroll-margin-top:16px}
+.doc h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:4px}
+.meta{font-size:14px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:8px 0 18px}
+.when{display:inline-block;font-size:13px;font-weight:600;background:var(--fill-s);color:var(--fill);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+h3{font-size:18px;margin:22px 0 8px}
+p,li{font-size:16px;color:var(--ink2)}
+ul,ol{padding-inline-start:22px;display:flex;flex-direction:column;gap:5px}
+.scroll{overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.journey th:first-child{width:130px}
+.journey{min-width:860px}
+.neg{background:var(--neg-s);color:var(--neg);font-weight:600}
+.pos{background:var(--pos-s);color:var(--pos);font-weight:600}
+.neu{color:var(--muted);font-weight:600}
+.q{font-style:italic}
+.curve{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin:10px 0 4px;padding:0 4px;border-bottom:1px solid var(--line)}
+.curve div{border-radius:6px 6px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:12.5px;font-weight:600;padding-top:4px}
+.curve .n{background:var(--neg-s);color:var(--neg)}.curve .p{background:var(--pos-s);color:var(--pos)}.curve .z{background:var(--soft);color:var(--muted)}
+.curve-l{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--muted);text-align:center;padding:0 4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--soft)}
+.card h4{font-size:16px;margin-bottom:4px}
+.card .tag{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.pick{border:2px solid var(--fill);background:var(--fill-s)}
+.statement{border-inline-start:4px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:6px}
+.statement p{margin:4px 0}
+.statement b{color:var(--ink)}
+.score{font-weight:700;font-size:16px;white-space:nowrap}
+.ai{display:inline-block;font-size:12px;font-weight:600;background:var(--fill-s);color:var(--fill);border-radius:4px;padding:0 6px;margin-inline-start:4px}
+.src{display:inline-block;font-size:12px;font-weight:500;background:var(--src-s);color:var(--src);border-radius:4px;padding:0 6px;margin-inline-start:4px;white-space:nowrap}
+.note{margin-top:14px;background:var(--soft);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink2)}
+.note b{color:var(--muted)}
+.foot{margin-top:8px;font-size:14px;color:var(--muted)}
+@media (max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.sub{font-size:15px;color:var(--muted);margin:2px 0 14px}
+.kayma{min-width:760px}
+.kayma thead th{background:#E69138;color:#fff}
+.kayma .v{width:44px;text-align:center;font-weight:700}
+.kayma tr.fixed td{background:#F1F5FB}
+.kayma small{color:var(--muted);font-weight:400}
+.team{display:block;margin-top:6px;background:#E7F1F3;color:#18414A;border-radius:6px;padding:5px 9px;font-size:13.5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kayma tr.fixed td{background:#1C2740}}
+@media print{body{background:#fff}.doc{box-shadow:none;break-inside:avoid}nav.jump{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">יום 2 · חשיבה עיצובית א' · דוגמה</p>
+<h1>דוגמה: מה הקבוצה רואה ביום 2</h1>
+<p class="lead">ארבעה דברים שמוצגים לקבוצה במהלך היום: הלוח שלה, אזורי ההזדמנות, הבעיה שבחרה ותוצאת המבחן, ושאלות ה-HMW.</p>
+<p class="banner">דוגמה להמחשה, על המיזם והפרסונה מהדוגמאות של יום 1 (שלומית נור, תכנון ממשלתי). התחנות, הציטוטים והציונים מומצאים.</p>
+<nav class="jump" aria-label="ניווט">
+  <a href="#journey">המסע הקיים</a><a href="#areas">אזורי ההזדמנות</a><a href="#problem">הבעיה ששווה לפתור</a><a href="#hmw">שאלות HMW</a>
+</nav>
+
+<section class="doc" id="journey">
+  <span class="when">מוצג במליאה · <bdi dir="ltr">11:45</bdi></span>
+  <h2>המסע הקיים של שלומית</h2>
+  <p class="sub">מחזור תוכנית העבודה השנתית: מההנחיה של המטה, עד הדיווח הרבעוני הראשון.</p>
+  <div class="scroll"><table class="journey">
+    <thead><tr><th></th><th>1. ההנחיה מהמטה</th><th>2. איסוף מהאגפים</th><th>3. כתיבה במערכת</th><th>4. הגשה ואישור</th><th>5. הביצוע בפועל</th><th>6. דיווח רבעוני</th></tr></thead>
+    <tbody>
+      <tr><th>המטרה שלה</th><td>להבין מה דורשים השנה</td><td>לקבל מכל אגף יעדים ומשימות</td><td>להעביר לתבנית הרשמית</td><td>לקבל אישור, בלי לאבד תקציב</td><td>להשיג את המטרות של המינהל</td><td>לסגור את הדיווח מהר</td></tr>
+      <tr><th>איפה</th><td>מייל ומצגת</td><td>פגישות ואקסלים</td><td>המערכת המשרדית</td><td>ישיבה מול המטה</td><td>האקסל שלה</td><td>טופס במערכת</td></tr>
+      <tr><th>מי עוד</th><td>אגף התכנון</td><td>4 מנהלי אגפים</td><td>רכזת התכנון</td><td>תכנון · חשבות · כוח אדם</td><td>האגפים · הרכש</td><td>אגף התכנון</td></tr>
+      <tr><th>חושבת</th><td>"שוב התבנית הזו"</td><td>"כל אחד שולח בפורמט אחר"</td><td>"מה מזה הם בכלל קוראים?"</td><td>"איך לא לחשוף יותר מדי"</td><td>"כאן העבודה האמיתית"</td><td>"מה כתבתי שם בינואר?"</td></tr>
+      <tr><th>מרגישה</th><td class="neu">אדישות</td><td class="neg">עומס</td><td class="neg">תסכול: עבודה כפולה</td><td class="neg">חשש מקיצוץ</td><td class="pos">שליטה</td><td class="neg">ניתוק</td></tr>
+      <tr><th>זמן</th><td>שבוע</td><td>3–4 שבועות</td><td>שבועיים</td><td>יום עד שבוע</td><td>כל השנה</td><td>יומיים ברבעון</td></tr>
+      <tr><th>ציטוט</th><td class="q">"מגיע כל שנה, עם אותה מצגת."</td><td class="q">"אני רודפת אחרי האגפים בשביל טבלה שאף אחד לא יפתח."</td><td class="q">"אני כותבת את זה פעמיים."</td><td class="q">"שמתי יעדים שאני יודעת שאעמוד בהם."</td><td class="q">"האקסל שלי מנהל את המינהל."</td><td class="q">"שואלים אם דיווחנו, לא אם עשינו."</td></tr>
+    </tbody>
+  </table></div>
+  <div class="curve" aria-label="רמת החוויה לאורך המסע">
+    <div class="z" style="height:45%">0</div><div class="n" style="height:30%">−</div><div class="n" style="height:18%">−</div><div class="n" style="height:24%">−</div><div class="p" style="height:85%">+</div><div class="n" style="height:22%">−</div>
+  </div>
+  <div class="curve-l"><span>ההנחיה</span><span>איסוף</span><span>כתיבה</span><span>אישור</span><span>ביצוע</span><span>דיווח</span></div>
+</section>
+
+<section class="doc" id="areas">
+  <span class="when">מוצג בקבוצה אחרי הצהריים · <bdi dir="ltr">13:40</bdi></span>
+  <h2>אזורי ההזדמנות</h2>
+  <p class="sub">ארבעה מרחבים שעולים מהמסע. מכאן הזוגות מגדירים את בעיית השורש.</p>
+  <div class="cards">
+    <div class="card"><h4>1. מניעתי ופרואקטיבי</h4><p class="tag">תחנות 1–3</p><p>שלא יהיה צורך לכתוב תוכנית מאפס: התוכנית נבנית מהעבודה שהמינהל כבר עושה.</p></div>
+    <div class="card"><h4>2. פישוט והנגשה</h4><p class="tag">תחנות 2–3</p><p>לקצר דרמטית את האיסוף מהאגפים ואת ההעברה לתבנית הרשמית.</p></div>
+    <div class="card"><h4>3. העצמת עובד המדינה</h4><p class="tag">תחנות 5–6</p><p>שהתוכנית תהיה כלי ניהול בידי מנהלת היחידה: איפה העבודה נתקעת, ואצל מי.</p></div>
+    <div class="card"><h4>4. אמון ושקיפות</h4><p class="tag">תחנות 4 ו-6</p><p>שחשיפת יעדים ומשאבים לא תהיה סיכון.</p></div>
+  </div>
+</section>
+
+<section class="doc" id="problem">
+  <span class="when">מוצג בקבוצה ובמליאה · <bdi dir="ltr">14:40</bdi></span>
+  <h2>הבעיה ששווה לפתור</h2>
+  <p class="sub">הבעיה שהקבוצה בחרה, ומה המבחן החזיר עליה.</p>
+  <div class="statement">
+    <p>כאשר <b>מנהלי יחידות מקצועיות</b> במשרדי ממשלה בונים את תוכנית העבודה השנתית מול המטה,</p>
+    <p>הם נתקלים בתכנון שבנוי <b>כמסמך שנתי קפוא</b>, שנכתב כדי לדווח ולא כדי לנהל.</p>
+    <p>לכן הם מתכננים פעמיים, מציבים יעדים לא שאפתניים, ומשאבים לא מנוצלים בלי שאיש רואה בזמן.</p>
+    <p>זה לא נפתר, כי עדכון שוטף של תוכנית דרש כוח אדם שאין לאף משרד.</p>
+    <p>היום סוכנים יכולים לקרוא את העבודה השוטפת ולעדכן ממנה את התוכנית.</p>
+  </div>
+  <h3>מבחן הבעיה ששווה לפתור</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>מבחן</th><th>ציון</th><th>למה</th></tr></thead>
+    <tbody>
+      <tr><td>עוצמת הכאב</td><td class="score">4 / 5</td><td>עבודה כפולה כל שנה. עלה בחמישה מששת הראיונות.</td></tr>
+      <tr><td>עלות אי-הפעולה</td><td class="score">4 / 5</td><td>משאבים לא מנוצלים שאיש לא רואה בזמן.</td></tr>
+      <tr><td>מנוף ה-AI</td><td class="score">5 / 5</td><td>הקושי הוא עדכון רציף מהרבה מקורות. זה מה שסוכנים עושים.</td></tr>
+      <tr><td>יישומיות ואימפקט</td><td class="score">3 / 5</td><td>רוחבי לכל המשרדים, אבל דורש את גופי המטה.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>שווה לבדוק:</b> "אף אחד לא בודק ביצוע" נשען על שני ראיונות בלבד.</p>
+</section>
+
+<section class="doc" id="hmw">
+  <span class="when">מוצג בקבוצה · <bdi dir="ltr">15:30–16:30</bdi></span>
+  <h2>שאלות HMW</h2>
+  <h3>של הקבוצה</h3>
+  <ol>
+    <li>איך נוכל להפוך את תוכנית העבודה לכלי שמנהלת היחידה רוצה לפתוח כל שבוע?</li>
+    <li>איך נוכל שהתוכנית תתעדכן מהעבודה עצמה, בלי שמישהו יכתוב אותה מחדש?</li>
+    <li>איך נוכל שמנהלת היחידה תרוויח מחשיפת יעדים, במקום להסתכן?</li>
+  </ol>
+  <h3>הצעות נוספות מה-AI</h3>
+  <ul>
+    <li>איך נוכל לבטל את מחזור התכנון השנתי, ולהחליף אותו בתוכנית שתמיד מעודכנת?</li>
+    <li>איך נוכל שהמטה יראה תקיעה בזמן אמת, בלי לבקש דיווח?</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
