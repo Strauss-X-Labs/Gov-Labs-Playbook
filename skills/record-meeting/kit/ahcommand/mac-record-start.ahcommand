@@ -1,0 +1,11 @@
+// mac-record-start.ahcommand - starts the Audio Hijack session "mac-record"
+// Run from the shell:  open -b com.rogueamoeba.audiohijack "<path>/mac-record-start.ahcommand"
+const s = app.sessionWithName("mac-record");
+if (!s) {
+  console.error("mac-record: session not found");
+  app.runShellCommand("echo 'error: session mac-record not found' > ~/ivrit-config/inbox/.ah-status");
+} else {
+  if (!s.running) { s.start(); }
+  app.runShellCommand("echo 'running 0' > ~/ivrit-config/inbox/.ah-status");
+  console.log("mac-record: started");
+}

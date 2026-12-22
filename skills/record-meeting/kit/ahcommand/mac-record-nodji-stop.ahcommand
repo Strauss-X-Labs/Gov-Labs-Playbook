@@ -1,0 +1,10 @@
+// mac-record-stop.ahcommand - stops the Audio Hijack session "mac-record-nodji"
+const s = app.sessionWithName("mac-record-nodji");
+if (!s) {
+  app.runShellCommand("echo 'error: session mac-record-nodji not found' > ~/ivrit-config/inbox/.ah-status");
+} else {
+  const t = Math.round(s.runTime || 0);
+  if (s.running) { s.stop(); }
+  app.runShellCommand("echo 'stopped " + t + "' > ~/ivrit-config/inbox/.ah-status");
+  console.log("mac-record-nodji: stopped after " + t + " s");
+}

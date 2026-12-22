@@ -1,0 +1,11 @@
+// mac-record-start.ahcommand - starts the Audio Hijack session "mac-record-nodji"
+// Run from the shell:  open -b com.rogueamoeba.audiohijack "<path>/mac-record-start.ahcommand"
+const s = app.sessionWithName("mac-record-nodji");
+if (!s) {
+  console.error("mac-record-nodji: session not found");
+  app.runShellCommand("echo 'error: session mac-record-nodji not found' > ~/ivrit-config/inbox/.ah-status");
+} else {
+  if (!s.running) { s.start(); }
+  app.runShellCommand("echo 'running 0' > ~/ivrit-config/inbox/.ah-status");
+  console.log("mac-record-nodji: started");
+}
