@@ -1,8 +1,0 @@
-// mac-record-status.ahcommand - writes "running <seconds>" or "stopped <seconds>" to ~/ivrit-config/inbox/.ah-status
-const s = app.sessionWithName("mac-record");
-if (!s) {
-  app.runShellCommand("echo 'error: session mac-record not found' > ~/ivrit-config/inbox/.ah-status");
-} else {
-  const t = Math.round(s.runTime || 0);
-  app.runShellCommand("echo '" + (s.running ? "running" : "stopped") + " " + t + "' > ~/ivrit-config/inbox/.ah-status");
-}
