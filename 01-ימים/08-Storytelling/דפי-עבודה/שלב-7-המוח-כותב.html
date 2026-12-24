@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלב 7 · הפיץ' בתשעה חלקים</title>
+<meta name="claude:search" content="דף עבודה ליום הסטוריטלינג: הפיץ' המלא שהמוח כתב, מחולק לתשעה חלקים בשלוש מערכות. לכל חלק מטרה לפי המתודה, המטרה הרגשית והתגובה הרצויה מהקהל, והטקסט המוצע בשדה שאפשר לערוך, עם מונה מילים מול היעד. עברית, מימין לשמאל.">
+<meta name="description" content="דף עבודה, יום 8 שלב 7: הפיץ' המלא בתשעה חלקים, ולכל חלק המטרה לפי המתודה והטקסט המוצע לעריכה.">
+<!--
+  דף עבודה · יום 8 · שלב 7 · 13:00–13:45. תבנית.
+  מקור: מדריך-למנטור-יום-8.md (שלב 7) · תהליכים/1-בניית-סיפור-אימפקט-ממשלתי.md (שלב ג׳) · 04-AI/פרומפטים/מאסטר-פרומפט-סטוריטלינג.md (סעיף 8: שלוש מערכות ותשעה חלקים · סעיף 10: חלוקת המילים)
+  החלטת אביבית, 2026-12-23: המוח מציג את הפיץ' המלא, מחולק לתשעה חלקים לפי המתודה. בכל חלק: מה מטרת החלק, לפי המתודה, והטקסט המוצע עם אפשרות עריכה.
+  המטרות, המטרות הרגשיות, התגובות הרצויות ויעדי המילים קבועים בדף (PARTS), מהמאסטר פרומפט. המוח ממלא רק את הטקסט.
+
+  למילוי (הסוכן ב-repo של המיזם, אחרי שכתב את הפיץ'):
+  מעתיקים את הקובץ ל-01-ימים/08-Storytelling/תוצרים/דף-עבודה-הפיץ.html, וממלאים רק את בלוק הנתונים (id="data"),
+  מ-01-ימים/08-Storytelling/תוצרים/מצגת-פיץ-וערכת-דמו.md. העיצוב והקוד קבועים.
+  venture: שם המיזם · updated: התאריך · parts: תשעה פריטים, לפי הסדר, לכל אחד n (1–9) ו-text (הטקסט של החלק, כמו שהמוח כתב אותו)
+  בתבנית: "example": true ונתוני דוגמה. במילוי: מוחקים את example.
+  העריכה נשמרת בדפדפן בלבד (localStorage), לכל מיזם בנפרד. הדף לא כותב ל-repo.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --red: #B42318;
+  --red-soft: #FDECEA;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; overflow-x: clip; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 5px; bottom: 5px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 74ch; margin-bottom: 14px; }
+.lead b { color: var(--ink); }
+section { margin-top: 40px; scroll-margin-top: 90px; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; max-width: 80ch; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.file { font-weight: 700; unicode-bidi: isolate; overflow-wrap: anywhere; }
+
+/* ציר הזמן של השלב */
+.clockbar { display: grid; gap: 6px; margin: 18px 0 4px; }
+.segs { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.seg { border: 1px solid var(--rule); border-top: 4px solid var(--blue); border-radius: 8px; padding: 7px 10px; font-size: 14px; line-height: 1.35; background: var(--bg); }
+.seg .tm { display: block; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.seg.now { border-color: var(--amber); border-top-color: var(--amber); background: var(--amber-soft); }
+.seg.done { opacity: .55; }
+.clockline { font-size: 14px; color: var(--muted); }
+.clockline b { color: var(--plum); }
+
+/* כרטיסים ותיבות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 13px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tip { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 7px 11px; font-size: 14.5px; margin: 6px 0; }
+.tip b { color: var(--amber-ink); }
+.warn { background: var(--red-soft); border: 1px solid #F5C2BC; color: var(--red); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.ok { background: var(--teal-soft); border: 1px solid #BFE0D8; color: var(--teal-ink); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+
+/* טפסים */
+label.f { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+textarea, input[type=text], select {
+  width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: #fff;
+  border: 1px solid #C9CDD4; border-radius: 8px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+textarea:focus, input[type=text]:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+textarea.big { min-height: 150px; font-size: 17px; }
+textarea.code { font-size: 14px; min-height: 120px; background: var(--soft); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn { font: inherit; font-size: 14.5px; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: #fff; color: var(--blue); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--plum); }
+.btn.small { font-size: 13px; padding: 3px 11px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copied { font-size: 13.5px; color: var(--teal-ink); font-weight: 700; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin: 6px 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex: none; }
+.check.done span { color: var(--teal-ink); }
+
+/* מונה */
+.meter { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 6px 0 3px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .15s; }
+.meter.over i { background: var(--red); }
+.meter.low i { background: var(--amber); }
+.count { font-size: 14px; color: var(--muted); }
+.count b { color: var(--ink); font-size: 16px; }
+
+/* פס סיכום דביק */
+.sticky { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 0 -20px; padding-inline: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; background: #fff; white-space: nowrap; }
+.chip b { color: var(--plum); }
+.chip.good { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.chip.bad { border-color: #F0A79E; background: var(--red-soft); color: var(--red); }
+.chip.mid { border-color: #F3DFA6; background: var(--amber-soft); color: var(--amber-ink); }
+
+/* מצב מסך מלא */
+.stage-screen { position: fixed; inset: 0; z-index: 50; background: var(--plum); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 6vh 8vw; text-align: center; }
+.stage-screen.on { display: flex; }
+.stage-screen .txt { font-size: clamp(26px, 4.2vw, 54px); line-height: 1.35; max-width: 30ch; white-space: pre-wrap; }
+.stage-screen .big-time { font-size: clamp(40px, 8vw, 96px); font-weight: 700; color: var(--amber); direction: ltr; margin-top: 4vh; }
+.stage-screen .sub { color: #D8D2E3; font-size: 18px; margin-top: 2vh; }
+.stage-screen .btn { margin-top: 3vh; }
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; }
+
+@media (max-width: 860px) {
+  .principles, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 14px 56px; }
+  .sticky { margin: 0 -14px; padding-inline: 14px; }
+  .segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .sticky { position: static; }
+  .btn, .stage-screen { display: none !important; }
+}
+
+.page { max-width: 980px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.top h1 { margin: 0; }
+.top .v { color: var(--muted); font-size: 16px; }
+.total { font-size: 15px; color: var(--muted); margin: 8px 0 4px; }
+.total b { color: var(--ink); font-size: 17px; }
+.act { margin-top: 30px; }
+.act > h2 { margin-bottom: 10px; }
+.part { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: grid; gap: 10px; }
+.ph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ph .num { width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: var(--plum); font-weight: 700; display: inline-grid; place-items: center; font-size: 15px; flex: none; align-self: center; }
+.ph h3 { margin: 0; font-size: 20px; }
+.ph .tw { font-size: 13.5px; color: var(--muted); }
+.goal { background: var(--navy-soft); border-radius: 10px; padding: 9px 12px; font-size: 15px; line-height: 1.5; }
+.goal .lbl { display: block; font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+.goal p { margin: 0 0 4px; }
+.goal .emo { color: var(--plum); }
+.goal q { quotes: none; color: var(--plum); font-weight: 700; }
+.part textarea { min-height: 150px; font-size: 17px; line-height: 1.6; }
+.wc { font-size: 13.5px; color: var(--muted); }
+.wc.over { color: var(--red); }
+.sample { font-size: 13px; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <h1>הפיץ' בתשעה חלקים</h1>
+  <span class="v" id="venture"></span>
+</div>
+<div class="total" id="total"></div>
+<p class="sample" id="sample" hidden>נתוני דוגמה. בדף של המיזם מופיע הפיץ' שהמוח כתב מה-repo שלו.</p>
+
+<div id="parts"></div>
+
+</div>
+
+<script type="application/json" id="data">
+{
+  "example": true,
+  "venture": "מיזם לדוגמה",
+  "updated": "דוגמה",
+  "parts": [
+    { "n": 1, "text": "כמה פעמים השנה נסעתם למשרד ממשלתי רק כדי למסור טופס אחד? ולכמה מכם זה לקח חצי יום עבודה?" },
+    { "n": 2, "text": "תכירו את רונית, מנהלת בטיחות במפעל בדרום. פעם ברבעון היא ממלאת את אותו דיווח, בשלושה טפסים שונים, ושולחת אותו בדואר. דיווח שגוי חוזר אליה אחרי שבועות." },
+    { "n": 3, "text": "בנינו דרך אחת לדווח: טופס דיגיטלי אחד, שבודק את עצמו בזמן המילוי ושולח ישר ליחידה המטפלת." },
+    { "n": 4, "text": "רונית נכנסת, הטופס כבר מכיר את המפעל שלה, היא מעלה את הנתונים, ומקבלת אישור במקום." },
+    { "n": 5, "text": "המערכת נבנית על התשתית הממשלתית הקיימת. הנתונים נשמרים בענן הממשלתי, ונגישים רק ליחידה המטפלת." },
+    { "n": 6, "text": "למשרד זה אומר תמונת מצב עדכנית של הבטיחות במפעלים, בלי לחכות לסוף הרבעון." },
+    { "n": 7, "text": "מתחילים בפיילוט עם עשרה מפעלים, ממשיכים למחוז אחד, ואחר כך לכל הארץ." },
+    { "n": 8, "text": "אנחנו צוות של מפקחים, מתכנתת ומעצבת שירות, שעובדים יחד מהיום הראשון." },
+    { "n": 9, "text": "אנחנו מבקשים אישור לפיילוט של שלושה חודשים. כדי שבפעם הבאה, רונית תדווח בעשר דקות, ולא בחצי יום." }
+  ]
+}
+</script>
+
+<script>
+/* כלים משותפים לדפי העבודה של יום 8 */
+const WS = {
+  load(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  },
+  save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* אין אחסון בדפדפן: הדף עובד, אבל לא שומר */ }
+  },
+  esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  },
+  words(t) {
+    return (t || '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  },
+  async copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = ok ? 'הועתק ✓' : 'לא הועתק: סמנו והעתיקו ידנית';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    }
+  },
+  /* אישור בשתי לחיצות, כי חלון אישור לא נפתח בכל מקום */
+  twice(btn, fn) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; fn(); return; }
+    btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = 'לוחצים שוב לאישור';
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 3000);
+  },
+  mins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; },
+  /* segs: [{from:'10:00', to:'10:20', title:'...'}] */
+  clock(el, segs) {
+    const cols = Math.min(segs.length, 4);
+    el.innerHTML = '<div class="segs" style="--cols:' + cols + '">' +
+      segs.map(s => '<div class="seg"><span class="tm rng">' + s.from + '–' + s.to + '</span>' + s.title + '</div>').join('') +
+      '</div><div class="clockline"></div>';
+    const boxes = el.querySelectorAll('.seg'), line = el.querySelector('.clockline');
+    const tick = () => {
+      const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      let cur = -1;
+      segs.forEach((s, i) => {
+        const a = WS.mins(s.from), b = WS.mins(s.to);
+        boxes[i].classList.toggle('now', now >= a && now < b);
+        boxes[i].classList.toggle('done', now >= b);
+        if (now >= a && now < b) cur = i;
+      });
+      if (cur >= 0) {
+        const left = WS.mins(segs[cur].to) - now;
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · ' + segs[cur].title + ' · נשארו <b>' + left + '</b> דק\'';
+      } else {
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · מחוץ לזמן השלב';
+      }
+    };
+    tick(); setInterval(tick, 20000);
+  }
+};
+
+{
+/* המתודה: שלוש מערכות ותשעה חלקים, מהמאסטר פרומפט (סעיף 8), ויעדי המילים מסעיף 10 */
+const ACTS = ['מערכה ראשונה: יצירת צורך ורצון', 'מערכה שנייה: יצירת אמונה וביטחון', 'מערכה שלישית: יצירת מחויבות לפעולה'];
+const PARTS = [
+  { n: 1, act: 0, name: 'הפתיחה', words: 50, goal: 'הפתיחה החזקה שהקבוצה יצרה. לייצר קשב ולפתוח את הדלת לסיפור, עם מעבר טבעי להצגת הבעיה. לא להעמיס הסברים ולא לחשוף את הפתרון.',
+    emo: 'סקרנות ורלוונטיות', resp: 'זה מסקרן אותי. זה רלוונטי אליי. אני רוצה להמשיך להקשיב.' },
+  { n: 2, act: 0, name: 'הבעיה', words: 155, goal: 'הבעיה דרך עיני הפרסונה המרכזית: מה היא רוצה להשיג ומה חוסם אותה. מהסיפור הפרטי לתמונה הגדולה, עם נתונים מבוססים. המחיר שהארגון וההנהלה משלמים, למה החלופות לא מספיקות, ומה יקרה אם לא נפעל.',
+    emo: 'הזדהות ואי-נוחות', resp: 'זה לא יכול להמשיך ככה. חייבים למצוא לזה פתרון.' },
+  { n: 3, act: 0, name: 'הפתרון', words: 100, goal: 'הפתרון בקצרה ובמילים פשוטות. החדשנות שמשנה את המציאות, איך הוא עונה גם לבעיה של המשתמש וגם לאתגר הארגוני, ואיך הוא משתלב בארגון. מענה ראשוני לחששות, בלי פרטים טכנולוגיים.',
+    emo: 'קתרזיס, הקלה והתלהבות', resp: 'סוף סוף יש דרך לפתור את זה.' },
+  { n: 4, act: 1, name: 'המוצר', words: 150, goal: 'המוצר דרך מסע משתמש ספציפי, ככל האפשר של אותה פרסונה. ארבעה שלבים מרכזיים, לכל אחד שם: מה המשתמש עושה, מה מאפשר את השינוי, ואיזה ערך נוצר לו. לא רשימת יכולות.',
+    emo: 'המחשה וחיבור לחוויה', resp: 'אני מצליח לדמיין ולהרגיש איך זה עובד.' },
+  { n: 5, act: 1, name: 'הטכנולוגיה', words: 90, goal: 'איך זה יעבוד, בשפה נגישה, ומה חייב לקרות בארגון. החסמים והחששות, ובפרט אבטחת מידע, פרטיות וסמכות משפטית: מה נדרש, מה כבר אושר ומה עוד פתוח. לא להציג סיכון פתוח כאילו נפתר.',
+    emo: 'הפחתת חששות ויצירת ביטחון', resp: 'זה אפשרי. יש דרך לגרום לזה לעבוד.' },
+  { n: 6, act: 2, name: 'המשמעות', words: 95, goal: 'מדרגה מעל המוצר: מה המיזם נותן לארגון ולהנהלה. איך הערך למשתמש הופך לערך ארגוני, ציבורי או כלכלי, ואיך הוא מקרב את ההנהלה ליעדיה. חיבור קונקרטי, לא הצהרות כלליות.',
+    emo: 'הבנת ההזדמנות האסטרטגית', resp: 'יש פה משהו הרבה יותר גדול מהמוצר עצמו.' },
+  { n: 7, act: 2, name: 'המימוש', words: 100, goal: 'דרך מעשית: ארבע אבני דרך, מה רוצים להשיג בכל אחת, ותפקיד השותפים. אם יש הערכה תקציבית, הסכום בפעימות. מה כבר נעשה ומה נשאר. לא להמציא אבני דרך, תקציבים או התחייבויות.',
+    emo: 'ביטחון בדרך וביכולת הביצוע', resp: 'יש תוכנית. יש דרך. נשאר לי לאפשר לזה לקרות.' },
+  { n: 8, act: 2, name: 'הצוות', words: 35, max: 50, goal: 'האנשים שמאחורי המיזם, ולמה הם הנכונים להוביל אותו: ידע, ניסיון, מחויבות ויכולות משלימות. לא הקראת קורות חיים.',
+    emo: 'אמון באנשים', resp: 'יש מי שייקח את זה הלאה.' },
+  { n: 9, act: 2, name: 'הסיכום', words: 65, goal: 'לחבר מחדש את הערך למשתמש לערך האסטרטגי להנהלה. קריאה ברורה וספציפית לפעולה: מה מבקשים מהקהל. משפט סיום אחד חזק וזכיר, ואם מתאים, סגירת מעגל עם הפתיחה.',
+    emo: 'נעיצת המסר ויצירת מחויבות לפעולה', resp: 'אני מבין למה זה חשוב, למה זה נכון עבורנו ומה נדרש ממני לעשות.' }
+];
+
+const DATA = (() => { try { return JSON.parse(document.getElementById('data').textContent); } catch (e) { return { parts: [] }; } })();
+const BY = {}; (DATA.parts || []).forEach(p => { BY[Number(p.n)] = p.text || ''; });
+const KEY = 'govlabs-d8-s7:' + (DATA.venture || '');
+const STAMP = (DATA.updated || '') + '|' + PARTS.map(p => (BY[p.n] || '').length).join(',');
+const $ = id => document.getElementById(id);
+let S = WS.load(KEY, null);
+if (!S || S.stamp !== STAMP || !S.text) S = { stamp: STAMP, text: {} };
+PARTS.forEach(p => { if (typeof S.text[p.n] !== 'string') S.text[p.n] = BY[p.n] || ''; });
+const save = () => WS.save(KEY, S);
+
+$('venture').textContent = DATA.venture && !DATA.example ? DATA.venture : '';
+$('sample').hidden = !DATA.example;
+
+function wc(p) {
+  const w = WS.words(S.text[p.n]), lim = p.max || p.words;
+  return { w, html: '<b>' + w + '</b> מילים · היעד: כ-' + p.words + (p.max ? ', ואפשר עד ' + p.max : ''), over: w > lim * 1.3 };
+}
+function total() {
+  const w = PARTS.reduce((s, p) => s + WS.words(S.text[p.n]), 0);
+  $('total').innerHTML = 'סך הכול <b>' + w + '</b> מילים · כ-' + (w / 120).toFixed(1) + ' דקות · היעד: כ-840 מילים, עד 900, 7 דקות';
+}
+
+$('parts').innerHTML = ACTS.map((a, ai) => '<section class="act"><h2>' + a + '</h2>' +
+  PARTS.filter(p => p.act === ai).map(p => {
+    const c = wc(p);
+    return '<article class="part" data-n="' + p.n + '">' +
+      '<div class="ph"><span class="num">' + p.n + '</span><h3>' + p.name + '</h3></div>' +
+      '<div class="goal"><span class="lbl">מטרת החלק</span><p>' + p.goal + '</p>' +
+        '<p class="emo"><b>המטרה הרגשית:</b> ' + p.emo + ' · <b>התגובה הרצויה מהקהל:</b> <q>"' + p.resp + '"</q></p></div>' +
+      '<textarea aria-label="הטקסט של ' + p.name + '" placeholder="הטקסט של החלק">' + WS.esc(S.text[p.n]) + '</textarea>' +
+      '<div class="wc' + (c.over ? ' over' : '') + '">' + c.html + '</div>' +
+    '</article>';
+  }).join('') + '</section>').join('');
+
+document.querySelectorAll('.part').forEach(el => {
+  const p = PARTS.find(x => x.n === Number(el.dataset.n)), ta = el.querySelector('textarea'), w = el.querySelector('.wc');
+  ta.oninput = () => { S.text[p.n] = ta.value; save(); const c = wc(p); w.innerHTML = c.html; w.classList.toggle('over', c.over); total(); };
+});
+total();
+}
+</script>
+</body>
+</html>
