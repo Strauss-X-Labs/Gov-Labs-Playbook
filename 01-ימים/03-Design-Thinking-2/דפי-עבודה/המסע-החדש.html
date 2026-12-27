@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המסע החדש</title>
+<meta name="claude:search" content="דף עבודה למליאה ביום החשיבה העיצובית: המנטור/ית ממלא/ת יחד עם הקבוצה את התחנות של המסע החדש, מתחנה 0, ובכל תחנה את השלבים בתהליך: מטרת השלב, ומה קורה בו (החוויה שעובר הלקוח). כפתור מעתיק את המסע כקובץ MD ל-repo, כבריף לסרטון המחשת הקונספט. עברית, מימין לשמאל.">
+<meta name="description" content="דף עבודה, יום 3: בונים במליאה את המסע החדש, ומעתיקים אותו ל-repo כ-מסע-חדש.md, הבריף לסרטון.">
+<!--
+  דף עבודה למליאה · יום 3 (Design Thinking 2) · המסע החדש, 14:00–14:45.
+  מקור: 01-ימים/03-Design-Thinking-2/תהליכים/3-תיאור-המסע-החדש.md · 02-תוצרים-וטמפלטים/מפת-המסע-החדש.md (המבנה) ·
+  04-AI/סוכנים/בניית-סרטון-המחשת-הקונספט.md (המסע הוא עמוד השדרה של הסרטון) · המדריך למנטור לימים 2–3, שלב 16
+  החלטת אביבית, 2026-12-27, לא ב-repo: המנטור/ית מול המליאה ממלא/ת יחד עם הקבוצה את המסע, וניתן להעתיק אותו ל-repo כבריף לסרטון.
+  בדף רק התחנות (החלטת אביבית, 2026-12-27: "תתחיל ישר מהתחנות"). בכל תחנה השלבים בתהליך: מטרת השלב, ואז מה קורה בשלב — החוויה שעובר הלקוח (אביבית, 2026-12-27). ב-MD סעיפים 1–2 ו-4 של הטמפלט ריקים, וממלא אותם סוכן תיעוד המסע החדש, אחרי שהקובץ ב-repo.
+  העבודה נשמרת בדפדפן בלבד (localStorage). הדף לא כותב ל-repo: מעתיקים את ה-MD, מדביקים למוח ואומרים "תתעד את המסע החדש"; סוכן התיעוד שומר ב-01-ימים/03-Design-Thinking-2/תוצרים/מסע-חדש.md. העתקה חוזרת מעדכנת רק את סעיף 3.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --red: #B42318;
+  --red-soft: #FDECEA;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; overflow-x: clip; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 5px; bottom: 5px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 74ch; margin-bottom: 14px; }
+.lead b { color: var(--ink); }
+section { margin-top: 40px; scroll-margin-top: 90px; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; max-width: 80ch; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.file { font-weight: 700; unicode-bidi: isolate; overflow-wrap: anywhere; }
+
+/* ציר הזמן של השלב */
+.clockbar { display: grid; gap: 6px; margin: 18px 0 4px; }
+.segs { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.seg { border: 1px solid var(--rule); border-top: 4px solid var(--blue); border-radius: 8px; padding: 7px 10px; font-size: 14px; line-height: 1.35; background: var(--bg); }
+.seg .tm { display: block; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.seg.now { border-color: var(--amber); border-top-color: var(--amber); background: var(--amber-soft); }
+.seg.done { opacity: .55; }
+.clockline { font-size: 14px; color: var(--muted); }
+.clockline b { color: var(--plum); }
+
+/* כרטיסים ותיבות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 13px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tip { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 7px 11px; font-size: 14.5px; margin: 6px 0; }
+.tip b { color: var(--amber-ink); }
+.warn { background: var(--red-soft); border: 1px solid #F5C2BC; color: var(--red); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.ok { background: var(--teal-soft); border: 1px solid #BFE0D8; color: var(--teal-ink); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+
+/* טפסים */
+label.f { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+textarea, input[type=text], select {
+  width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: #fff;
+  border: 1px solid #C9CDD4; border-radius: 8px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+textarea:focus, input[type=text]:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+textarea.big { min-height: 150px; font-size: 17px; }
+textarea.code { font-size: 14px; min-height: 120px; background: var(--soft); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn { font: inherit; font-size: 14.5px; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: #fff; color: var(--blue); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--plum); }
+.btn.small { font-size: 13px; padding: 3px 11px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copied { font-size: 13.5px; color: var(--teal-ink); font-weight: 700; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin: 6px 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex: none; }
+.check.done span { color: var(--teal-ink); }
+
+/* מונה */
+.meter { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 6px 0 3px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .15s; }
+.meter.over i { background: var(--red); }
+.meter.low i { background: var(--amber); }
+.count { font-size: 14px; color: var(--muted); }
+.count b { color: var(--ink); font-size: 16px; }
+
+/* פס סיכום דביק */
+.sticky { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 0 -20px; padding-inline: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; background: #fff; white-space: nowrap; }
+.chip b { color: var(--plum); }
+.chip.good { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.chip.bad { border-color: #F0A79E; background: var(--red-soft); color: var(--red); }
+.chip.mid { border-color: #F3DFA6; background: var(--amber-soft); color: var(--amber-ink); }
+
+/* מצב מסך מלא */
+.stage-screen { position: fixed; inset: 0; z-index: 50; background: var(--plum); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 6vh 8vw; text-align: center; }
+.stage-screen.on { display: flex; }
+.stage-screen .txt { font-size: clamp(26px, 4.2vw, 54px); line-height: 1.35; max-width: 30ch; white-space: pre-wrap; }
+.stage-screen .big-time { font-size: clamp(40px, 8vw, 96px); font-weight: 700; color: var(--amber); direction: ltr; margin-top: 4vh; }
+.stage-screen .sub { color: #D8D2E3; font-size: 18px; margin-top: 2vh; }
+.stage-screen .btn { margin-top: 3vh; }
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; }
+
+@media (max-width: 860px) {
+  .principles, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 14px 56px; }
+  .sticky { margin: 0 -14px; padding-inline: 14px; }
+  .segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .sticky { position: static; }
+  .btn, .stage-screen { display: none !important; }
+}
+
+body { font-size: 17.5px; }
+.page { max-width: 1060px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.top h1 { margin: 0; }
+.top input { max-width: 320px; font-size: 17px; }
+h2 { margin-top: 34px; margin-bottom: 12px; }
+.rows { display: grid; gap: 8px; }
+.msg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: start; border: 1px solid var(--rule); border-radius: 10px; padding: 10px; background: #FAFBFD; }
+.msg .x { grid-column: 2; grid-row: 1; }
+.msg .exp { grid-column: 1 / -1; }
+.msg input { font-weight: 700; }
+.x { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: #fff; color: var(--muted); border-radius: 8px; min-height: 44px; min-width: 44px; cursor: pointer; padding: 0 8px; }
+.x:hover, .x[data-armed] { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+.addrow { font: inherit; font-size: 14.5px; font-weight: 700; color: var(--blue); background: none; border: 1px dashed #B9C3D6; border-radius: 8px; padding: 8px 12px; cursor: pointer; margin-top: 8px; }
+.addrow:hover { background: var(--navy-soft); }
+.st { border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; display: grid; gap: 8px; }
+.st.zero { border: 2px solid var(--amber); }
+.sh { display: flex; align-items: center; gap: 10px; }
+.sh .num { flex: none; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 22px; background: var(--amber); color: var(--plum); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+.sh input { font-size: 19px; font-weight: 700; color: var(--plum); }
+.sh .tools { display: flex; gap: 4px; flex: none; }
+.lbl2 { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; display: block; }
+.st textarea { min-height: 64px; }
+.foot { position: sticky; bottom: 0; background: rgba(255,255,255,.97); border-top: 1px solid var(--rule); padding: 10px 0; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.foot .hint { margin: 0; }
+#mdbox { display: none; margin-top: 10px; }
+#mdbox.on { display: block; }
+#md { min-height: 260px; font-size: 13.5px; direction: rtl; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <h1>המסע החדש</h1>
+  <input type="text" id="venture" aria-label="שם המיזם" placeholder="שם המיזם">
+</div>
+
+<h2>התחנות</h2>
+<div id="stations"></div>
+<button class="addrow" id="addst">+ עוד תחנה</button>
+
+<div class="foot">
+  <button class="btn amber" id="copymd">מעתיקים ל-repo (MD)</button>
+  <button class="btn ghost small" id="showmd">מציגים את ה-MD</button>
+  <p class="hint">מדביקים למוח ואומרים: "תתעד את המסע החדש". המוח שומר ב-<span class="file">01-ימים/03-Design-Thinking-2/תוצרים/מסע-חדש.md</span>.</p>
+</div>
+<div id="mdbox"><textarea id="md" class="code" readonly aria-label="המסע כ-MD"></textarea></div>
+
+</div>
+
+<script>
+/* כלים משותפים לדפי העבודה של יום 8 */
+const WS = {
+  load(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  },
+  save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* אין אחסון בדפדפן: הדף עובד, אבל לא שומר */ }
+  },
+  esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  },
+  words(t) {
+    return (t || '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  },
+  async copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = ok ? 'הועתק ✓' : 'לא הועתק: סמנו והעתיקו ידנית';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    }
+  },
+  /* אישור בשתי לחיצות, כי חלון אישור לא נפתח בכל מקום */
+  twice(btn, fn) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; fn(); return; }
+    btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = 'לוחצים שוב לאישור';
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 3000);
+  },
+  mins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; },
+  /* segs: [{from:'10:00', to:'10:20', title:'...'}] */
+  clock(el, segs) {
+    const cols = Math.min(segs.length, 4);
+    el.innerHTML = '<div class="segs" style="--cols:' + cols + '">' +
+      segs.map(s => '<div class="seg"><span class="tm rng">' + s.from + '–' + s.to + '</span>' + s.title + '</div>').join('') +
+      '</div><div class="clockline"></div>';
+    const boxes = el.querySelectorAll('.seg'), line = el.querySelector('.clockline');
+    const tick = () => {
+      const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      let cur = -1;
+      segs.forEach((s, i) => {
+        const a = WS.mins(s.from), b = WS.mins(s.to);
+        boxes[i].classList.toggle('now', now >= a && now < b);
+        boxes[i].classList.toggle('done', now >= b);
+        if (now >= a && now < b) cur = i;
+      });
+      if (cur >= 0) {
+        const left = WS.mins(segs[cur].to) - now;
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · ' + segs[cur].title + ' · נשארו <b>' + left + '</b> דק\'';
+      } else {
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · מחוץ לזמן השלב';
+      }
+    };
+    tick(); setInterval(tick, 20000);
+  }
+};
+
+{
+const KEY = 'govlabs-d3-journey-3';
+const $ = id => document.getElementById(id);
+const blank = () => ({ venture: '',
+  stations: [{ name: '', msgs: [{ goal: '', exp: '' }] }, { name: '', msgs: [{ goal: '', exp: '' }] }] });
+let S = WS.load(KEY, null) || blank();
+const save = () => { WS.save(KEY, S); if ($('mdbox').classList.contains('on')) $('md').value = md(); };
+
+$('venture').value = S.venture; $('venture').oninput = e => { S.venture = e.target.value; save(); };
+
+/* 3. התחנות */
+function renderStations(focus) {
+  $('stations').innerHTML = S.stations.map((s, i) => '<div class="st' + (i === 0 ? ' zero' : '') + '" data-i="' + i + '">' +
+    '<div class="sh"><span class="num">תחנה ' + i + '</span>' +
+      '<input type="text" data-k="name" aria-label="שם התחנה" placeholder="' + (i === 0 ? 'איך המשתמש פוגש את השירות לראשונה' : 'שם התחנה') + '" value="' + WS.esc(s.name) + '">' +
+      '<span class="tools">' + (i > 0 ? '<button class="x" data-mv="-1" aria-label="מזיזים למעלה" title="למעלה">▲</button>' : '') +
+      (i < S.stations.length - 1 ? '<button class="x" data-mv="1" aria-label="מזיזים למטה" title="למטה">▼</button>' : '') +
+      (S.stations.length > 1 ? '<button class="x" data-del aria-label="מוחקים את התחנה">מחיקה</button>' : '') + '</span></div>' +
+    '<div><span class="lbl2">השלבים בתהליך</span><div class="rows">' + s.msgs.map((m, j) => '<div class="msg" data-j="' + j + '">' +
+      '<input type="text" data-m="goal" aria-label="מטרת השלב" placeholder="מטרת השלב" value="' + WS.esc(m.goal) + '">' +
+      '<button class="x" aria-label="מוחקים את השלב">מחיקה</button>' +
+      '<div class="exp"><span class="lbl2">מה קורה בשלב: החוויה שעובר הלקוח</span><textarea data-m="exp" aria-label="מה קורה בשלב" placeholder="מה הלקוח עושה, רואה ומרגיש בשלב הזה">' + WS.esc(m.exp) + '</textarea></div></div>').join('') + '</div>' +
+      '<button class="addrow" data-addmsg>+ עוד שלב</button></div>' +
+  '</div>').join('');
+  $('stations').querySelectorAll('.st').forEach(el => {
+    const i = +el.dataset.i, s = S.stations[i];
+    el.querySelectorAll('.sh [data-k]').forEach(f => f.oninput = () => { s[f.dataset.k] = f.value; save(); });
+    el.querySelectorAll('.msg').forEach(r => {
+      const m = s.msgs[+r.dataset.j];
+      r.querySelectorAll('[data-m]').forEach(f => f.oninput = () => { m[f.dataset.m] = f.value; save(); });
+      r.querySelector('.x').onclick = e => WS.twice(e.target, () => { s.msgs.splice(+r.dataset.j, 1); save(); renderStations(); });
+    });
+    el.querySelector('[data-addmsg]').onclick = () => { s.msgs.push({ goal: '', exp: '' }); save(); renderStations({ st: i, msg: true }); };
+    el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+      const j = i + Number(b.dataset.mv); [S.stations[i], S.stations[j]] = [S.stations[j], S.stations[i]]; save(); renderStations();
+    });
+    const d = el.querySelector('[data-del]');
+    if (d) d.onclick = e => WS.twice(e.target, () => { S.stations.splice(i, 1); save(); renderStations(); });
+  });
+  if (focus) {
+    const el = $('stations').querySelectorAll('.st')[focus.st];
+    const f = focus.msg ? [...el.querySelectorAll('[data-m=goal]')].pop() : el.querySelector('[data-k=name]');
+    if (f) f.focus();
+  }
+}
+$('addst').onclick = () => { S.stations.push({ name: '', msgs: [{ goal: '', exp: '' }] }); save(); renderStations({ st: S.stations.length - 1 }); };
+
+/* ה-MD, במבנה של מפת-המסע-החדש.md */
+const cell = t => String(t || '').trim().replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function md() {
+  const L = [], TODO = '> ממלא: סוכן תיעוד המסע החדש, מתוך התחנות ומה שכבר ב-repo. הצוות מאשר.';
+  L.push('# המסע החדש — ' + (S.venture.trim() || '[שם המיזם]'));
+  L.push('> נוצר ע"י: דף העבודה של המסע החדש, במליאה עם המנטור/ית · ' + today() + ' · מקורות: דף העבודה');
+  L.push('> הדף הוא הגרסה הקובעת, במקום הלוח. בכל תחנה: השלבים בתהליך, ובכל שלב המטרה והחוויה שעובר הלקוח.');
+  L.push('', '## 1. הדמויות', TODO, '| דמות | מי | הערה |', '|---|---|---|', '| המשתמש | | |', '| הסוכן | | איך הוא חותם: |', '| המדריך / נותן השירות | | |');
+  L.push('', '## 2. מה הסוכן יודע על המשתמש, ומאיפה', TODO, '| מקור | מה הוא נותן |', '|---|---|', '| | |');
+  L.push('', '## 3. התחנות');
+  S.stations.forEach((s, i) => {
+    L.push('', '### תחנה ' + i + ': ' + (s.name.trim() || (i === 0 ? 'איך המשתמש פוגש את השירות לראשונה' : '[שם]')));
+    const ms = s.msgs.filter(m => m.goal.trim() || m.exp.trim());
+    if (ms.length) { L.push('', '| # | מטרת השלב | מה קורה בשלב (החוויה שעובר הלקוח) |', '|---|---|---|'); ms.forEach((m, j) => L.push('| ' + (j + 1) + ' | ' + cell(m.goal) + ' | ' + cell(m.exp) + ' |')); }
+  });
+  L.push('', '## 4. פערים מול מה שכבר הוחלט — שאלות לצוות', '> ממלא: סוכן תיעוד המסע החדש, אחרי שהקובץ ב-repo. לא שינויים. הצוות מכריע.',
+    '| # | מול | מה | שאלה |', '|---|---|---|---|', '| 1 | הצעת הערך | | |', '| 2 | הנחות העבודה (בנק הרעיונות) | | |', '| 3 | כרטיס הפרסונה | | |', '| 4 | המסע הקיים | | |', '');
+  return L.join('\n');
+}
+$('copymd').onclick = e => WS.copy(md(), e.target);
+$('showmd').onclick = () => { const b = $('mdbox'); b.classList.toggle('on'); if (b.classList.contains('on')) { $('md').value = md(); b.scrollIntoView({ block: 'nearest' }); } };
+
+renderStations();
+}
+</script>
+</body>
+</html>
