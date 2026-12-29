@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יום 8 · שאלות ותשובות, סוף היום</title>
+<meta name="claude:search" content="תוצר סוף היום של יום הסטוריטלינג: הפלט העדכני של השאלות והתשובות של המיזם, מחולק למה שנענה בתוך המצגת ולמה שנשאר בחוץ, לחלק השאלות והתשובות. לכל שאלה התשובה והאחראי למענה. עברית, מימין לשמאל.">
+<meta name="description" content="יום 8, סוף היום: השאלות והתשובות העדכניות. מה בתוך המצגת ומה בחוץ, ולכל שאלה התשובה והאחראי למענה.">
+<!--
+  תוצר סוף היום · יום 8 (Storytelling). תבנית, לקריאה בלבד.
+  מקור: החלטת אביבית, 2026-12-29, לא ב-repo: תוצר נוסף לסוף היום, פלט עדכני של השאלות: מה בתוך המצגת ומה בחוץ, התשובות והאחראי למענה, כ-MD וגם כ-HTML.
+  · 02-תוצרים-וטמפלטים/קובץ-Q&A.md (העמודות "בפיץ'", "תשובה", "אחראי") · מדריך-למנטור-יום-8.md (שלב 11) · 04-AI/סוכנים/מחולל-Q&A.md (סוף יום 8)
+
+  למילוי (מחולל ה-Q&A ב-repo של המיזם, בסוף היום, אחרי שעדכן את קובץ-Q&A.md):
+  מעתיקים את הקובץ ל-01-ימים/08-Storytelling/תוצרים/שאלות-ותשובות-סוף-היום.html, וממלאים רק את בלוק הנתונים (id="data"),
+  מכל השורות של 01-ימים/08-Storytelling/תוצרים/קובץ-Q&A.md, לפי הסדר. העיצוב והקוד קבועים.
+  venture: שם המיזם · updated: התאריך והשעה · items: לכל שאלה n (# בקובץ ה-Q&A) · question · answer ("" = טרם נענתה)
+  · owner (האחראי למענה, "" אם טרם נקבע) · pitch ("כן" = בתוך המצגת · "לא" = בחוץ · "" = טרם הוחלט)
+  בתבנית: "example": true ונתוני דוגמה. במילוי: מוחקים את example. ב-JSON, כל < נכתב <.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --red: #B42318;
+  --red-soft: #FDECEA;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; overflow-x: clip; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 5px; bottom: 5px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 74ch; margin-bottom: 14px; }
+.lead b { color: var(--ink); }
+section { margin-top: 40px; scroll-margin-top: 90px; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; max-width: 80ch; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.file { font-weight: 700; unicode-bidi: isolate; overflow-wrap: anywhere; }
+
+/* ציר הזמן של השלב */
+.clockbar { display: grid; gap: 6px; margin: 18px 0 4px; }
+.segs { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.seg { border: 1px solid var(--rule); border-top: 4px solid var(--blue); border-radius: 8px; padding: 7px 10px; font-size: 14px; line-height: 1.35; background: var(--bg); }
+.seg .tm { display: block; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.seg.now { border-color: var(--amber); border-top-color: var(--amber); background: var(--amber-soft); }
+.seg.done { opacity: .55; }
+.clockline { font-size: 14px; color: var(--muted); }
+.clockline b { color: var(--plum); }
+
+/* כרטיסים ותיבות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 13px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tip { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 7px 11px; font-size: 14.5px; margin: 6px 0; }
+.tip b { color: var(--amber-ink); }
+.warn { background: var(--red-soft); border: 1px solid #F5C2BC; color: var(--red); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.ok { background: var(--teal-soft); border: 1px solid #BFE0D8; color: var(--teal-ink); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+
+/* טפסים */
+label.f { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+textarea, input[type=text], select {
+  width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: #fff;
+  border: 1px solid #C9CDD4; border-radius: 8px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+textarea:focus, input[type=text]:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+textarea.big { min-height: 150px; font-size: 17px; }
+textarea.code { font-size: 14px; min-height: 120px; background: var(--soft); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn { font: inherit; font-size: 14.5px; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: #fff; color: var(--blue); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--plum); }
+.btn.small { font-size: 13px; padding: 3px 11px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copied { font-size: 13.5px; color: var(--teal-ink); font-weight: 700; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin: 6px 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex: none; }
+.check.done span { color: var(--teal-ink); }
+
+/* מונה */
+.meter { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 6px 0 3px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .15s; }
+.meter.over i { background: var(--red); }
+.meter.low i { background: var(--amber); }
+.count { font-size: 14px; color: var(--muted); }
+.count b { color: var(--ink); font-size: 16px; }
+
+/* פס סיכום דביק */
+.sticky { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 0 -20px; padding-inline: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; background: #fff; white-space: nowrap; }
+.chip b { color: var(--plum); }
+.chip.good { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.chip.bad { border-color: #F0A79E; background: var(--red-soft); color: var(--red); }
+.chip.mid { border-color: #F3DFA6; background: var(--amber-soft); color: var(--amber-ink); }
+
+/* מצב מסך מלא */
+.stage-screen { position: fixed; inset: 0; z-index: 50; background: var(--plum); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 6vh 8vw; text-align: center; }
+.stage-screen.on { display: flex; }
+.stage-screen .txt { font-size: clamp(26px, 4.2vw, 54px); line-height: 1.35; max-width: 30ch; white-space: pre-wrap; }
+.stage-screen .big-time { font-size: clamp(40px, 8vw, 96px); font-weight: 700; color: var(--amber); direction: ltr; margin-top: 4vh; }
+.stage-screen .sub { color: #D8D2E3; font-size: 18px; margin-top: 2vh; }
+.stage-screen .btn { margin-top: 3vh; }
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; }
+
+/* הדף הזה */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.top h1 { margin: 0; }
+.top .v { color: var(--muted); font-size: 16px; }
+.upd { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
+.sum { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.sum .chip { font-size: 14px; padding: 3px 12px; }
+.grp { margin-top: 30px; }
+.grp > h2 { margin-bottom: 4px; }
+.grp > .hint { margin-bottom: 10px; }
+.grp.in > h2::before { background: var(--teal); }
+.grp.out > h2::before { background: var(--plum); }
+.grp.none > h2::before { background: var(--red); }
+.cnt { font-size: 16px; color: var(--muted); font-weight: 400; }
+.head, .q { display: grid; grid-template-columns: 34px minmax(0, 1.15fr) minmax(0, 2fr) minmax(0, .7fr); gap: 14px; align-items: start; }
+.head { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 14px 6px; border-bottom: 2px solid var(--rule); }
+.q { border-bottom: 1px solid var(--rule); padding: 12px 14px; }
+.grp.in .q { background: var(--teal-soft); }
+.q .n { color: var(--muted); }
+.q .qt { font-weight: 700; color: var(--plum); }
+.q .ow { font-weight: 700; }
+.q .lbl { display: none; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.missing { color: var(--red); font-weight: 700; }
+.sample { font-size: 13px; color: var(--muted); margin-top: 18px; }
+@media (max-width: 760px) {
+  .head { display: none; }
+  .q { grid-template-columns: 30px minmax(0, 1fr); gap: 6px 10px; }
+  .q > :nth-child(n+3) { grid-column: 2; }
+  .q .lbl { display: block; }
+}
+@media print {
+  .page { padding: 0; max-width: none; }
+  .grp.in .q { background: none; }
+  .q { break-inside: avoid; }
+  .sample { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <h1>שאלות ותשובות · סוף היום</h1>
+  <span class="v" id="venture"></span>
+</div>
+<p class="upd" id="upd"></p>
+<div class="sum" id="sum"></div>
+
+<div id="groups"></div>
+<p class="sample" id="sample" hidden>נתוני דוגמה. בדף של המיזם מופיעות השאלות מקובץ ה-Q&A שלו, כמו בסוף היום.</p>
+
+</div>
+
+<script type="application/json" id="data">
+{
+  "example": true,
+  "venture": "מיזם לדוגמה",
+  "updated": "דוגמה",
+  "items": [
+    { "n": 1, "question": "מה אם מפעל לא רוצה לדווח דרך המערכת?", "answer": "בשלב הראשון הדיווח בטופס הישן נשאר פתוח במקביל. המעבר לחובה רק אחרי שלב 2, כשיש מוקד שירות.", "owner": "נועה", "pitch": "כן" },
+    { "n": 2, "question": "למה עלות ה-AI לדיווח היא 1.2 ₪, ומה קורה אם היא פי 3?", "answer": "הערכה: לפי כ-20 אלף טוקנים לדיווח. בקצה הפסימי המחשוב עולה בכ-250,000 ₪ לתקופה, כ-9% מהתחזית.", "owner": "דניאל", "pitch": "לא" },
+    { "n": 3, "question": "מה זה \"שלד הולך\"?", "answer": "גרסה ראשונה ודקה של המערכת שעוברת מקצה לקצה, מהמסך ועד הנתונים, לפני שמעמיקים בכל רכיב.", "owner": "דניאל", "pitch": "לא" },
+    { "n": 4, "question": "מי מאשר את המעבר משלב הפיילוט לשלב המחוזי?", "answer": "", "owner": "נועה", "pitch": "כן" },
+    { "n": 5, "question": "מה קורה למידע שהמפעל מעלה?", "answer": "נשמר בענן הממשלתי, נגיש רק ליחידה המטפלת, ונמחק לפי מדיניות השמירה של המשרד.", "owner": "", "pitch": "כן" }
+  ]
+}
+</script>
+
+<script>
+{
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const DATA = (() => { try { return JSON.parse(document.getElementById('data').textContent); } catch (e) { return { items: [] }; } })();
+const $ = id => document.getElementById(id);
+const items = (DATA.items || []).slice().sort((a, b) => Number(a.n) - Number(b.n));
+const pin = x => String(x.pitch || '').trim();
+const GROUPS = [
+  { key: 'in', title: 'בתוך המצגת', hint: 'נענות בתוך הפיץ\', עוד לפני ששואלים.', test: x => pin(x) === 'כן' },
+  { key: 'out', title: 'בחוץ: לחלק השאלות והתשובות', hint: 'נשמרות בכוונה לשאלות מהקהל, עם התשובה המלאה.', test: x => pin(x) === 'לא' },
+  { key: 'none', title: 'טרם הוחלט', hint: 'עוד לא הוחלט אם הן בתוך המצגת או בחוץ.', test: x => pin(x) !== 'כן' && pin(x) !== 'לא' }
+];
+
+$('venture').textContent = DATA.venture && !DATA.example ? DATA.venture : '';
+$('sample').hidden = !DATA.example;
+$('upd').textContent = DATA.updated && !DATA.example ? 'עודכן: ' + DATA.updated : '';
+
+const noAns = items.filter(x => !String(x.answer || '').trim()).length;
+const noOwn = items.filter(x => !String(x.owner || '').trim()).length;
+const counts = GROUPS.map(g => items.filter(g.test).length);
+$('sum').innerHTML =
+  '<span class="chip good">בתוך המצגת <b>' + counts[0] + '</b></span>' +
+  '<span class="chip">בחוץ <b>' + counts[1] + '</b></span>' +
+  (counts[2] ? '<span class="chip bad">טרם הוחלט <b>' + counts[2] + '</b></span>' : '') +
+  (noAns ? '<span class="chip bad">טרם נענו <b>' + noAns + '</b></span>' : '') +
+  (noOwn ? '<span class="chip mid">בלי אחראי <b>' + noOwn + '</b></span>' : '');
+
+$('groups').innerHTML = GROUPS.map((g, gi) => {
+  const list = items.filter(g.test);
+  if (!list.length && g.key === 'none') return '';
+  return '<section class="grp ' + g.key + '"><h2>' + g.title + ' <span class="cnt">(' + list.length + ')</span></h2>' +
+    '<p class="hint">' + g.hint + '</p>' +
+    (list.length ? '<div class="head"><span>#</span><span>שאלה</span><span>התשובה</span><span>האחראי למענה</span></div>' +
+      list.map(x => {
+        const ans = String(x.answer || '').trim(), own = String(x.owner || '').trim();
+        return '<div class="q"><span class="n">' + esc(x.n) + '</span>' +
+          '<div class="qt">' + esc(x.question) + '</div>' +
+          '<div><span class="lbl">התשובה</span>' + (ans ? esc(ans) : '<span class="missing">טרם נענתה</span>') + '</div>' +
+          '<div><span class="lbl">האחראי למענה</span>' + (own ? '<span class="ow">' + esc(own) + '</span>' : '<span class="missing">טרם נקבע</span>') + '</div></div>';
+      }).join('') : '<p class="hint">אין שאלות.</p>') +
+  '</section>';
+}).join('');
+}
+</script>
+</body>
+</html>

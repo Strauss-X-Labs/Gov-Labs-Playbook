@@ -10,12 +10,14 @@
   דף עבודה · יום 8 · שלב 7 · 13:00–13:45. תבנית.
   מקור: מדריך-למנטור-יום-8.md (שלב 7) · תהליכים/1-בניית-סיפור-אימפקט-ממשלתי.md (שלב ג׳) · 04-AI/פרומפטים/מאסטר-פרומפט-סטוריטלינג.md (סעיף 8: שלוש מערכות ותשעה חלקים · סעיף 10: חלוקת המילים)
   החלטת אביבית, 2026-12-23: המוח מציג את הפיץ' המלא, מחולק לתשעה חלקים לפי המתודה. בכל חלק: מה מטרת החלק, לפי המתודה, והטקסט המוצע עם אפשרות עריכה.
-  המטרות, המטרות הרגשיות, התגובות הרצויות ויעדי המילים קבועים בדף (PARTS), מהמאסטר פרומפט. המוח ממלא רק את הטקסט.
+  המטרות, המטרות הרגשיות, התגובות הרצויות ויעדי המילים קבועים בדף (PARTS), מהמאסטר פרומפט. המוח ממלא את הטקסט, הדובר והמעברים.
+  שונה (אביבית, 2026-12-29, לא ב-repo): לכל חלק הדובר, ובכל החלפת דובר משפטי מעבר וקישור בין הדוברים, למשל "ועכשיו אני רוצה להזמין את שושי שתציג את המוצר" ו"תודה אוהד, אז איך לוקחים את זה מכאן? ראשית…". לפי המאסטר פרומפט, סעיף 8 (שלושה דוברים) ותוצר 2.
 
   למילוי (הסוכן ב-repo של המיזם, אחרי שכתב את הפיץ'):
   מעתיקים את הקובץ ל-01-ימים/08-Storytelling/תוצרים/דף-עבודה-הפיץ.html, וממלאים רק את בלוק הנתונים (id="data"),
   מ-01-ימים/08-Storytelling/תוצרים/מצגת-פיץ-וערכת-דמו.md. העיצוב והקוד קבועים.
-  venture: שם המיזם · updated: התאריך · parts: תשעה פריטים, לפי הסדר, לכל אחד n (1–9) ו-text (הטקסט של החלק, כמו שהמוח כתב אותו)
+  venture: שם המיזם · updated: התאריך · parts: תשעה פריטים, לפי הסדר, לכל אחד n (1–9), speaker (הדובר) ו-text (הטקסט של החלק, כמו שהמוח כתב אותו)
+  בחלק שאחריו מחליפים דובר: out (משפט המעבר של הדובר היוצא, בסוף החלק). בחלק הראשון של דובר חדש: in (משפט הקישור של הדובר הנכנס, בתחילת החלק).
   בתבנית: "example": true ונתוני דוגמה. במילוי: מוחקים את example.
   העריכה נשמרת בדפדפן בלבד (localStorage), לכל מיזם בנפרד. הדף לא כותב ל-repo.
 -->
@@ -168,6 +170,16 @@ footer a { margin-inline-end: 10px; }
 .wc { font-size: 13.5px; color: var(--muted); }
 .wc.over { color: var(--red); }
 .sample { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ph .spk { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.ph .spk input { width: 150px; padding: 5px 9px; font-size: 15px; font-weight: 700; color: var(--plum); }
+.bridge { border: 2px dashed var(--teal); background: var(--teal-soft); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; display: grid; gap: 8px; }
+.bridge .bh { font-weight: 700; color: var(--teal-ink); font-size: 15px; }
+.bridge .bh .arr { padding: 0 6px; }
+.bridge .bl { display: block; font-size: 12.5px; font-weight: 700; color: var(--teal-ink); margin-bottom: 3px; }
+.bridge textarea { min-height: 54px; font-size: 16px; background: #fff; }
+.bridge .hint { margin: 0; font-size: 13.5px; }
+.spkline { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+.spkline b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -178,6 +190,7 @@ footer a { margin-inline-end: 10px; }
   <span class="v" id="venture"></span>
 </div>
 <div class="total" id="total"></div>
+<p class="spkline" id="spkline"></p>
 <p class="sample" id="sample" hidden>נתוני דוגמה. בדף של המיזם מופיע הפיץ' שהמוח כתב מה-repo שלו.</p>
 
 <div id="parts"></div>
@@ -190,15 +203,15 @@ footer a { margin-inline-end: 10px; }
   "venture": "מיזם לדוגמה",
   "updated": "דוגמה",
   "parts": [
-    { "n": 1, "text": "כמה פעמים השנה נסעתם למשרד ממשלתי רק כדי למסור טופס אחד? ולכמה מכם זה לקח חצי יום עבודה?" },
-    { "n": 2, "text": "תכירו את רונית, מנהלת בטיחות במפעל בדרום. פעם ברבעון היא ממלאת את אותו דיווח, בשלושה טפסים שונים, ושולחת אותו בדואר. דיווח שגוי חוזר אליה אחרי שבועות." },
-    { "n": 3, "text": "בנינו דרך אחת לדווח: טופס דיגיטלי אחד, שבודק את עצמו בזמן המילוי ושולח ישר ליחידה המטפלת." },
-    { "n": 4, "text": "רונית נכנסת, הטופס כבר מכיר את המפעל שלה, היא מעלה את הנתונים, ומקבלת אישור במקום." },
-    { "n": 5, "text": "המערכת נבנית על התשתית הממשלתית הקיימת. הנתונים נשמרים בענן הממשלתי, ונגישים רק ליחידה המטפלת." },
-    { "n": 6, "text": "למשרד זה אומר תמונת מצב עדכנית של הבטיחות במפעלים, בלי לחכות לסוף הרבעון." },
-    { "n": 7, "text": "מתחילים בפיילוט עם עשרה מפעלים, ממשיכים למחוז אחד, ואחר כך לכל הארץ." },
-    { "n": 8, "text": "אנחנו צוות של מפקחים, מתכנתת ומעצבת שירות, שעובדים יחד מהיום הראשון." },
-    { "n": 9, "text": "אנחנו מבקשים אישור לפיילוט של שלושה חודשים. כדי שבפעם הבאה, רונית תדווח בעשר דקות, ולא בחצי יום." }
+    { "n": 1, "speaker": "אוהד", "text": "כמה פעמים השנה נסעתם למשרד ממשלתי רק כדי למסור טופס אחד? ולכמה מכם זה לקח חצי יום עבודה?" },
+    { "n": 2, "speaker": "אוהד", "text": "תכירו את רונית, מנהלת בטיחות במפעל בדרום. פעם ברבעון היא ממלאת את אותו דיווח, בשלושה טפסים שונים, ושולחת אותו בדואר. דיווח שגוי חוזר אליה אחרי שבועות." },
+    { "n": 3, "speaker": "אוהד", "text": "בנינו דרך אחת לדווח: טופס דיגיטלי אחד, שבודק את עצמו בזמן המילוי ושולח ישר ליחידה המטפלת.", "out": "ועכשיו אני רוצה להזמין את שושי, שתציג לכם את המוצר." },
+    { "n": 4, "speaker": "שושי", "in": "תודה אוהד. אז איך זה נראה אצל רונית? בואו נעבור על זה יחד.", "text": "רונית נכנסת, הטופס כבר מכיר את המפעל שלה, היא מעלה את הנתונים, ומקבלת אישור במקום." },
+    { "n": 5, "speaker": "שושי", "text": "המערכת נבנית על התשתית הממשלתית הקיימת. הנתונים נשמרים בענן הממשלתי, ונגישים רק ליחידה המטפלת.", "out": "ואת המשמעות של זה למשרד תציג לכם דנה." },
+    { "n": 6, "speaker": "דנה", "in": "תודה שושי. אז איך לוקחים את זה מכאן? ראשית…", "text": "למשרד זה אומר תמונת מצב עדכנית של הבטיחות במפעלים, בלי לחכות לסוף הרבעון." },
+    { "n": 7, "speaker": "דנה", "text": "מתחילים בפיילוט עם עשרה מפעלים, ממשיכים למחוז אחד, ואחר כך לכל הארץ." },
+    { "n": 8, "speaker": "דנה", "text": "אנחנו צוות של מפקחים, מתכנתת ומעצבת שירות, שעובדים יחד מהיום הראשון." },
+    { "n": 9, "speaker": "דנה", "text": "אנחנו מבקשים אישור לפיילוט של שלושה חודשים. כדי שבפעם הבאה, רונית תדווח בעשר דקות, ולא בחצי יום." }
   ]
 }
 </script>
@@ -292,13 +305,20 @@ const PARTS = [
 ];
 
 const DATA = (() => { try { return JSON.parse(document.getElementById('data').textContent); } catch (e) { return { parts: [] }; } })();
-const BY = {}; (DATA.parts || []).forEach(p => { BY[Number(p.n)] = p.text || ''; });
+const BY = {}; (DATA.parts || []).forEach(p => { BY[Number(p.n)] = p; });
+const DEF = n => n <= 3 ? 'דובר א' : n <= 5 ? 'דובר ב' : 'דובר ג'; /* ברירת המחדל של המאסטר פרומפט: 1–3, 4–5, 6–9 */
 const KEY = 'govlabs-d8-s7:' + (DATA.venture || '');
-const STAMP = (DATA.updated || '') + '|' + PARTS.map(p => (BY[p.n] || '').length).join(',');
+const STAMP = (DATA.updated || '') + '|' + PARTS.map(p => { const x = BY[p.n] || {}; return [(x.text || '').length, x.speaker || '', (x.in || '').length, (x.out || '').length].join('.'); }).join(',');
 const $ = id => document.getElementById(id);
 let S = WS.load(KEY, null);
-if (!S || S.stamp !== STAMP || !S.text) S = { stamp: STAMP, text: {} };
-PARTS.forEach(p => { if (typeof S.text[p.n] !== 'string') S.text[p.n] = BY[p.n] || ''; });
+if (!S || S.stamp !== STAMP || !S.text || !S.spk) S = { stamp: STAMP, text: {}, spk: {}, in: {}, out: {} };
+PARTS.forEach(p => {
+  const x = BY[p.n] || {};
+  if (typeof S.text[p.n] !== 'string') S.text[p.n] = x.text || '';
+  if (typeof S.spk[p.n] !== 'string') S.spk[p.n] = x.speaker || DEF(p.n);
+  if (typeof S.in[p.n] !== 'string') S.in[p.n] = x.in || '';
+  if (typeof S.out[p.n] !== 'string') S.out[p.n] = x.out || '';
+});
 const save = () => WS.save(KEY, S);
 
 $('venture').textContent = DATA.venture && !DATA.example ? DATA.venture : '';
@@ -308,28 +328,56 @@ function wc(p) {
   const w = WS.words(S.text[p.n]), lim = p.max || p.words;
   return { w, html: '<b>' + w + '</b> מילים · היעד: כ-' + p.words + (p.max ? ', ואפשר עד ' + p.max : ''), over: w > lim * 1.3 };
 }
+const who = n => (S.spk[n] || '').trim() || DEF(n);
+const changes = p => p.n > 1 && who(p.n) !== who(p.n - 1);
+/* המילים של החלק, כולל משפטי המעבר שהדובר אומר בו */
+const pw = p => WS.words(S.text[p.n]) + (changes(p) ? WS.words(S.in[p.n]) : 0) + (p.n < 9 && changes(PARTS[p.n]) ? WS.words(S.out[p.n]) : 0);
 function total() {
-  const w = PARTS.reduce((s, p) => s + WS.words(S.text[p.n]), 0);
+  const w = PARTS.reduce((s, p) => s + pw(p), 0);
+  const per = {}; PARTS.forEach(p => { per[who(p.n)] = (per[who(p.n)] || 0) + pw(p); });
+  $('spkline').innerHTML = 'לפי דובר, כולל המעברים: ' + Object.keys(per).map(k => WS.esc(k) + ' <b>' + per[k] + '</b>').join(' · ') + ' · היעד: כ-250–300 מילים לדובר';
   $('total').innerHTML = 'סך הכול <b>' + w + '</b> מילים · כ-' + (w / 120).toFixed(1) + ' דקות · היעד: כ-840 מילים, עד 900, 7 דקות';
 }
 
-$('parts').innerHTML = ACTS.map((a, ai) => '<section class="act"><h2>' + a + '</h2>' +
-  PARTS.filter(p => p.act === ai).map(p => {
-    const c = wc(p);
-    return '<article class="part" data-n="' + p.n + '">' +
-      '<div class="ph"><span class="num">' + p.n + '</span><h3>' + p.name + '</h3></div>' +
-      '<div class="goal"><span class="lbl">מטרת החלק</span><p>' + p.goal + '</p>' +
-        '<p class="emo"><b>המטרה הרגשית:</b> ' + p.emo + ' · <b>התגובה הרצויה מהקהל:</b> <q>"' + p.resp + '"</q></p></div>' +
-      '<textarea aria-label="הטקסט של ' + p.name + '" placeholder="הטקסט של החלק">' + WS.esc(S.text[p.n]) + '</textarea>' +
-      '<div class="wc' + (c.over ? ' over' : '') + '">' + c.html + '</div>' +
-    '</article>';
-  }).join('') + '</section>').join('');
+function bridge(p) {
+  const prev = p.n - 1, a = WS.esc(who(prev)), b = WS.esc(who(p.n));
+  return '<div class="bridge" data-b="' + p.n + '">' +
+    '<div class="bh">מעבר בין הדוברים: ' + a + '<span class="arr">←</span>' + b + '</div>' +
+    '<div><span class="bl">' + a + ' מעביר/ה את הבמה, בסוף חלק ' + prev + '</span>' +
+      '<textarea data-f="out" aria-label="משפט המעבר של ' + a + '" placeholder="למשל: ועכשיו אני רוצה להזמין את ' + b + ' שתציג את המוצר">' + WS.esc(S.out[prev]) + '</textarea></div>' +
+    '<div><span class="bl">' + b + ' מקבל/ת את הבמה, בתחילת חלק ' + p.n + '</span>' +
+      '<textarea data-f="in" aria-label="משפט הקישור של ' + b + '" placeholder="למשל: תודה ' + a + ', אז איך לוקחים את זה מכאן? ראשית…">' + WS.esc(S.in[p.n]) + '</textarea></div>' +
+    '<p class="hint">משפט שמחבר בין מה שנאמר עכשיו למה שבא, כדי שהפיץ\' יישמע כסיפור אחד.</p>' +
+  '</div>';
+}
+function render() {
+  $('parts').innerHTML = ACTS.map((a, ai) => '<section class="act"><h2>' + a + '</h2>' +
+    PARTS.filter(p => p.act === ai).map(p => {
+      const c = wc(p);
+      return (changes(p) ? bridge(p) : '') + '<article class="part" data-n="' + p.n + '">' +
+        '<div class="ph"><span class="num">' + p.n + '</span><h3>' + p.name + '</h3>' +
+          '<label class="spk">הדובר <input type="text" data-spk value="' + WS.esc(S.spk[p.n]) + '" placeholder="' + DEF(p.n) + '"></label></div>' +
+        '<div class="goal"><span class="lbl">מטרת החלק</span><p>' + p.goal + '</p>' +
+          '<p class="emo"><b>המטרה הרגשית:</b> ' + p.emo + ' · <b>התגובה הרצויה מהקהל:</b> <q>"' + p.resp + '"</q></p></div>' +
+        '<textarea aria-label="הטקסט של ' + p.name + '" placeholder="הטקסט של החלק">' + WS.esc(S.text[p.n]) + '</textarea>' +
+        '<div class="wc' + (c.over ? ' over' : '') + '">' + c.html + '</div>' +
+      '</article>';
+    }).join('') + '</section>').join('');
 
-document.querySelectorAll('.part').forEach(el => {
-  const p = PARTS.find(x => x.n === Number(el.dataset.n)), ta = el.querySelector('textarea'), w = el.querySelector('.wc');
-  ta.oninput = () => { S.text[p.n] = ta.value; save(); const c = wc(p); w.innerHTML = c.html; w.classList.toggle('over', c.over); total(); };
-});
-total();
+  document.querySelectorAll('.part').forEach(el => {
+    const p = PARTS.find(x => x.n === Number(el.dataset.n)), ta = el.querySelector('textarea'), w = el.querySelector('.wc'), sp = el.querySelector('[data-spk]');
+    ta.oninput = () => { S.text[p.n] = ta.value; save(); const c = wc(p); w.innerHTML = c.html; w.classList.toggle('over', c.over); total(); };
+    sp.oninput = () => { S.spk[p.n] = sp.value; save(); total(); };
+    sp.onchange = () => { const y = scrollY; render(); scrollTo(0, y); };
+  });
+  document.querySelectorAll('.bridge').forEach(el => {
+    const n = Number(el.dataset.b);
+    el.querySelector('[data-f=out]').oninput = e => { S.out[n - 1] = e.target.value; save(); total(); };
+    el.querySelector('[data-f=in]').oninput = e => { S.in[n] = e.target.value; save(); total(); };
+  });
+  total();
+}
+render();
 }
 </script>
 </body>
