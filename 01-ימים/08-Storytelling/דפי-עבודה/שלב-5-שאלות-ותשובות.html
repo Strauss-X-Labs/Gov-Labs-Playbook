@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלב 5 · שאלות ותשובות</title>
+<meta name="claude:search" content="דף עבודה לצוות ליום הסטוריטלינג: רשימת השאלות של המיזם, וליד כל שאלה מקום לתשובה, למי שאחראי עליה, ולהחלטה אם עונים עליה בתוך המצגת או ב-Q&A. אפשר להוסיף, לערוך ולמחוק שאלות. עברית, מימין לשמאל.">
+<meta name="description" content="דף עבודה לצוות, יום 8 שלב 5: רשימת השאלות, ולכל שאלה תשובה, אחראי, ובתוך המצגת או ב-Q&A.">
+<!--
+  דף עבודה לצוות · יום 8 · שלב 5 · 10:00–11:40. תבנית.
+  מקור: מדריך-למנטור-יום-8.md (שלב 5) · תהליכים/3-אימון-פיץ-ודיבייט-מול-Red-Team.md · 02-תוצרים-וטמפלטים/קובץ-Q&A.md
+  החלטת אביבית, 2026-12-23: בדף רק רשימת השאלות, ולכל שאלה תשובה, אחראי, ובתוך המצגת או ב-Q&A. אפשר להוסיף, לערוך ולמחוק שאלות.
+  השאלות לא נטענות ידנית: הסוכן ב-repo של המיזם ממלא את הדף.
+
+  למילוי (הסוכן ב-repo של המיזם):
+  מעתיקים את הקובץ ל-01-ימים/08-Storytelling/תוצרים/דף-עבודה-שאלות-ותשובות.html, וממלאים רק את בלוק הנתונים (id="data"),
+  מכל השורות של 01-ימים/08-Storytelling/תוצרים/קובץ-Q&A.md, לפי הסדר. העיצוב והקוד קבועים.
+  venture: שם המיזם · updated: התאריך · items: לכל שאלה n (#) · question (שאלה) · answer (תשובה, "" = טרם נענתה)
+  · owner (אחראי, "" אם טרם נקבע) · pitch (בפיץ': "כן" / "לא" / "")
+  בתבנית: "example": true ונתוני דוגמה. במילוי: מוחקים את example.
+  העבודה נשמרת בדפדפן בלבד (localStorage), לכל מיזם בנפרד. מה שהצוות שינה עובר למוח דרך שלב 7.
+-->
+<style>
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --ink: #242840;
+  --plum: #362B48;
+  --blue: #14246B;
+  --muted: #6B7280;
+  --rule: #D9D9D9;
+  --soft: #F4F5F7;
+  --amber: #FDB415;
+  --amber-soft: #FFF6DC;
+  --amber-ink: #8A5A00;
+  --teal: #39A28F;
+  --teal-soft: #E6F4F1;
+  --teal-ink: #1F6D60;
+  --navy-soft: #E8ECF1;
+  --red: #B42318;
+  --red-soft: #FDECEA;
+  --font: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16.5px; line-height: 1.5; overflow-x: clip; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+a { color: var(--blue); }
+p { margin: 0 0 10px; }
+h1, h2, h3, h4 { font-family: var(--font); color: var(--plum); margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; position: relative; padding-inline-start: 16px; }
+h2::before { content: ""; position: absolute; inset-inline-start: 0; top: 5px; bottom: 5px; width: 5px; border-radius: 3px; background: var(--amber); }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-ink); font-weight: 700; margin-bottom: 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 74ch; margin-bottom: 14px; }
+.lead b { color: var(--ink); }
+section { margin-top: 40px; scroll-margin-top: 90px; }
+.hint { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; max-width: 80ch; }
+.rng { direction: ltr; unicode-bidi: isolate; }
+.file { font-weight: 700; unicode-bidi: isolate; overflow-wrap: anywhere; }
+
+/* ציר הזמן של השלב */
+.clockbar { display: grid; gap: 6px; margin: 18px 0 4px; }
+.segs { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.seg { border: 1px solid var(--rule); border-top: 4px solid var(--blue); border-radius: 8px; padding: 7px 10px; font-size: 14px; line-height: 1.35; background: var(--bg); }
+.seg .tm { display: block; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.seg.now { border-color: var(--amber); border-top-color: var(--amber); background: var(--amber-soft); }
+.seg.done { opacity: .55; }
+.clockline { font-size: 14px; color: var(--muted); }
+.clockline b { color: var(--plum); }
+
+/* כרטיסים ותיבות */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.principle { background: var(--plum); color: #fff; border-radius: 12px; padding: 13px 16px; font-size: 15px; line-height: 1.45; }
+.principle b { display: block; color: var(--amber); font-size: 16px; margin-bottom: 3px; }
+.panel { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tip { background: var(--soft); border-inline-start: 3px solid var(--amber); border-radius: 6px; padding: 7px 11px; font-size: 14.5px; margin: 6px 0; }
+.tip b { color: var(--amber-ink); }
+.warn { background: var(--red-soft); border: 1px solid #F5C2BC; color: var(--red); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.ok { background: var(--teal-soft); border: 1px solid #BFE0D8; color: var(--teal-ink); border-radius: 8px; padding: 7px 11px; font-size: 14.5px; margin: 8px 0; }
+.note { background: var(--plum); color: #fff; border-radius: 12px; padding: 14px 18px; margin-top: 16px; font-size: 15px; line-height: 1.5; }
+.note b { color: var(--amber); }
+
+/* טפסים */
+label.f { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 4px; }
+textarea, input[type=text], select {
+  width: 100%; font: inherit; font-size: 15.5px; color: var(--ink); background: #fff;
+  border: 1px solid #C9CDD4; border-radius: 8px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+textarea:focus, input[type=text]:focus, select:focus { outline: 2px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+textarea.big { min-height: 150px; font-size: 17px; }
+textarea.code { font-size: 14px; min-height: 120px; background: var(--soft); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn { font: inherit; font-size: 14.5px; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.btn:hover { filter: brightness(1.15); }
+.btn.ghost { background: #fff; color: var(--blue); }
+.btn.amber { background: var(--amber); border-color: var(--amber); color: var(--plum); }
+.btn.small { font-size: 13px; padding: 3px 11px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.copied { font-size: 13.5px; color: var(--teal-ink); font-weight: 700; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin: 6px 0; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex: none; }
+.check.done span { color: var(--teal-ink); }
+
+/* מונה */
+.meter { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 6px 0 3px; }
+.meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .15s; }
+.meter.over i { background: var(--red); }
+.meter.low i { background: var(--amber); }
+.count { font-size: 14px; color: var(--muted); }
+.count b { color: var(--ink); font-size: 16px; }
+
+/* פס סיכום דביק */
+.sticky { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 0 -20px; padding-inline: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px; background: #fff; white-space: nowrap; }
+.chip b { color: var(--plum); }
+.chip.good { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-ink); }
+.chip.bad { border-color: #F0A79E; background: var(--red-soft); color: var(--red); }
+.chip.mid { border-color: #F3DFA6; background: var(--amber-soft); color: var(--amber-ink); }
+
+/* מצב מסך מלא */
+.stage-screen { position: fixed; inset: 0; z-index: 50; background: var(--plum); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 6vh 8vw; text-align: center; }
+.stage-screen.on { display: flex; }
+.stage-screen .txt { font-size: clamp(26px, 4.2vw, 54px); line-height: 1.35; max-width: 30ch; white-space: pre-wrap; }
+.stage-screen .big-time { font-size: clamp(40px, 8vw, 96px); font-weight: 700; color: var(--amber); direction: ltr; margin-top: 4vh; }
+.stage-screen .sub { color: #D8D2E3; font-size: 18px; margin-top: 2vh; }
+.stage-screen .btn { margin-top: 3vh; }
+
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }
+footer a { margin-inline-end: 10px; }
+
+@media (max-width: 860px) {
+  .principles, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .page { padding: 20px 14px 56px; }
+  .sticky { margin: 0 -14px; padding-inline: 14px; }
+  .segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .sticky { position: static; }
+  .btn, .stage-screen { display: none !important; }
+}
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; }
+.top h1 { margin: 0; }
+.top .v { color: var(--muted); font-size: 16px; }
+.head, .q { display: grid; gap: 12px; align-items: start;
+  grid-template-columns: 2em minmax(0, 1.4fr) minmax(0, 2fr) minmax(0, .8fr) minmax(0, .8fr) 4.6em; }
+.head { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 14px 6px; border-bottom: 2px solid var(--rule); }
+.q { border-bottom: 1px solid var(--rule); padding: 12px 14px; }
+.q.in { background: var(--teal-soft); }
+.q .n { color: var(--muted); font-size: 16px; padding-top: 8px; }
+.q textarea { min-height: 76px; }
+.q textarea.qt { font-weight: 700; color: var(--plum); font-size: 16.5px; }
+.q .lbl { display: none; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.dec { display: grid; border: 1px solid #C9CDD4; border-radius: 10px; overflow: hidden; background: #fff; }
+.dec button { font: inherit; font-size: 15px; font-weight: 700; border: 0; background: #fff; color: var(--muted); padding: 8px 10px; cursor: pointer; min-height: 44px; }
+.dec button + button { border-top: 1px solid #C9CDD4; }
+.dec button.on.in { background: var(--teal); color: #fff; }
+.dec button.on.out { background: var(--plum); color: #fff; }
+.del { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: #fff; color: var(--muted); border-radius: 8px; min-height: 44px; min-width: 44px; cursor: pointer; padding: 0 6px; }
+.del:hover, .del[data-armed] { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+.add { margin-top: 14px; }
+.sample { font-size: 13px; color: var(--muted); margin-top: 10px; }
+@media (max-width: 860px) {
+  .head { display: none; }
+  .q { grid-template-columns: minmax(0, 1fr); gap: 8px; border: 1px solid var(--rule); border-radius: 12px; margin-bottom: 10px; }
+  .q .n { display: none; }
+  .q .lbl { display: block; }
+  .del { justify-self: start; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <h1>שאלות ותשובות</h1>
+  <span class="v" id="venture"></span>
+</div>
+
+<div id="list"></div>
+<button class="btn add" id="add">+ מוסיפים שאלה</button>
+<p class="sample" id="sample" hidden>נתוני דוגמה. בדף של המיזם מופיעות השאלות מה-repo שלו.</p>
+
+</div>
+
+<script type="application/json" id="data">
+{
+  "example": true,
+  "venture": "מיזם לדוגמה",
+  "updated": "דוגמה",
+  "items": [
+    { "n": 1, "question": "מה אם מפעל לא רוצה לדווח דרך המערכת?", "answer": "בשלב הראשון הדיווח בטופס הישן נשאר פתוח במקביל. המעבר לחובה רק אחרי שלב 2, כשיש מוקד שירות.", "owner": "נועה", "pitch": "" },
+    { "n": 2, "question": "למה עלות ה-AI לדיווח היא 1.2 ₪, ומה קורה אם היא פי 3?", "answer": "הערכה: לפי כ-20 אלף טוקנים לדיווח. בקצה הפסימי המחשוב עולה בכ-250,000 ₪ לתקופה, כ-9% מהתחזית.", "owner": "דניאל", "pitch": "" },
+    { "n": 3, "question": "מה זה \"שלד הולך\"?", "answer": "גרסה ראשונה ודקה של המערכת שעוברת מקצה לקצה, מהמסך ועד הנתונים, לפני שמעמיקים בכל רכיב.", "owner": "", "pitch": "" },
+    { "n": 4, "question": "מי מאשר את המעבר משלב הפיילוט לשלב המחוזי?", "answer": "", "owner": "", "pitch": "" },
+    { "n": 5, "question": "מה קורה למידע שהמפעל מעלה?", "answer": "נשמר בענן הממשלתי, נגיש רק ליחידה המטפלת, ונמחק לפי מדיניות השמירה של המשרד.", "owner": "דניאל", "pitch": "" }
+  ]
+}
+</script>
+
+<script>
+/* כלים משותפים לדפי העבודה של יום 8 */
+const WS = {
+  load(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  },
+  save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* אין אחסון בדפדפן: הדף עובד, אבל לא שומר */ }
+  },
+  esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  },
+  words(t) {
+    return (t || '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  },
+  async copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+    }
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = ok ? 'הועתק ✓' : 'לא הועתק: סמנו והעתיקו ידנית';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    }
+  },
+  /* אישור בשתי לחיצות, כי חלון אישור לא נפתח בכל מקום */
+  twice(btn, fn) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; fn(); return; }
+    btn.dataset.label = btn.textContent; btn.dataset.armed = '1'; btn.textContent = 'לוחצים שוב לאישור';
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 3000);
+  },
+  mins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; },
+  /* segs: [{from:'10:00', to:'10:20', title:'...'}] */
+  clock(el, segs) {
+    const cols = Math.min(segs.length, 4);
+    el.innerHTML = '<div class="segs" style="--cols:' + cols + '">' +
+      segs.map(s => '<div class="seg"><span class="tm rng">' + s.from + '–' + s.to + '</span>' + s.title + '</div>').join('') +
+      '</div><div class="clockline"></div>';
+    const boxes = el.querySelectorAll('.seg'), line = el.querySelector('.clockline');
+    const tick = () => {
+      const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      const hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      let cur = -1;
+      segs.forEach((s, i) => {
+        const a = WS.mins(s.from), b = WS.mins(s.to);
+        boxes[i].classList.toggle('now', now >= a && now < b);
+        boxes[i].classList.toggle('done', now >= b);
+        if (now >= a && now < b) cur = i;
+      });
+      if (cur >= 0) {
+        const left = WS.mins(segs[cur].to) - now;
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · ' + segs[cur].title + ' · נשארו <b>' + left + '</b> דק\'';
+      } else {
+        line.innerHTML = 'עכשיו <b class="rng">' + hh + '</b> · מחוץ לזמן השלב';
+      }
+    };
+    tick(); setInterval(tick, 20000);
+  }
+};
+
+{
+const DATA = (() => { try { return JSON.parse(document.getElementById('data').textContent); } catch (e) { return { items: [] }; } })();
+const ORIG = {}; (DATA.items || []).forEach(i => { ORIG[String(i.n)] = i; });
+const KEY = 'govlabs-d8-s5:' + (DATA.venture || '');
+const STAMP = (DATA.updated || '') + '|' + (DATA.items || []).length;
+const fresh = () => ({ stamp: STAMP, rows: (DATA.items || []).map(i => ({
+  id: String(i.n), question: i.question || '', ans: i.answer || '', owner: i.owner || '',
+  dec: i.pitch === 'כן' ? 'in' : i.pitch === 'לא' ? 'out' : '' })), deleted: [], next: 1 });
+let S = WS.load(KEY, null);
+if (!S || S.stamp !== STAMP || !Array.isArray(S.rows)) S = fresh();
+const $ = id => document.getElementById(id);
+const save = () => { WS.save(KEY, S); handoff(); };
+
+$('venture').textContent = DATA.venture && !DATA.example ? DATA.venture : '';
+$('sample').hidden = !DATA.example;
+
+/* מה שעובר לשלב 7: נשמר בדפדפן בלבד, ולא מוצג כאן */
+function handoff() {
+  const ch = [];
+  S.rows.forEach(r => {
+    const o = ORIG[r.id];
+    if (!o) { ch.push('- שאלה חדשה: ' + (r.question.trim() || '(בלי נוסח)') + ' · תשובה: ' + (r.ans.trim() || 'טרם נענתה') + ' · אחראי: ' + (r.owner.trim() || 'אין')); return; }
+    const p = [];
+    if (r.question.trim() !== (o.question || '').trim()) p.push('נוסח השאלה: ' + r.question.trim());
+    if (r.ans.trim() !== (o.answer || '').trim()) p.push('תשובה: ' + (r.ans.trim() || 'טרם נענתה'));
+    if (r.owner.trim() !== (o.owner || '').trim()) p.push('אחראי: ' + (r.owner.trim() || 'אין'));
+    if (p.length) ch.push('- שאלה ' + r.id + ' (' + (o.question || '') + '): ' + p.join(' · '));
+  });
+  S.deleted.forEach(id => { const o = ORIG[id]; if (o) ch.push('- למחוק את שאלה ' + id + ' (' + o.question + ')'); });
+  const ins = S.rows.filter(r => r.dec === 'in').map(r => '- ' + (ORIG[r.id] ? r.id + '. ' : 'חדשה: ') + r.question.trim());
+  WS.save('govlabs-d8-s5-out', 'תעדכן את ה-Q&A' + (DATA.venture && !DATA.example ? ' של ' + DATA.venture : '') + ':\n' +
+    (ch.length ? ch.join('\n') : '- אין שינויים בשאלות, בתשובות ובאחראים') +
+    '\n\nבפיץ\' (' + ins.length + ' שאלות שנענות בתוך המצגת, "בפיץ\'" = כן):\n' + (ins.length ? ins.join('\n') : '- עוד לא סומנו') +
+    '\n\nכל שאר השאלות נענות ב-Q&A: "בפיץ\'" = לא.');
+}
+
+function row(r, k) {
+  return '<div class="q ' + (r.dec || '') + '" data-id="' + WS.esc(r.id) + '">' +
+    '<div class="n">' + (k + 1) + '.</div>' +
+    '<div><span class="lbl">שאלה</span><textarea class="qt" data-k="question" aria-label="שאלה" placeholder="השאלה">' + WS.esc(r.question) + '</textarea></div>' +
+    '<div><span class="lbl">תשובה</span><textarea data-k="ans" aria-label="תשובה" placeholder="התשובה">' + WS.esc(r.ans) + '</textarea></div>' +
+    '<div><span class="lbl">מי אחראי על התשובה</span><input type="text" data-k="owner" aria-label="מי אחראי על התשובה" value="' + WS.esc(r.owner) + '" placeholder="שם"></div>' +
+    '<div><span class="lbl">איפה עונים</span><div class="dec"><button class="in' + (r.dec === 'in' ? ' on' : '') + '" data-dec="in">בתוך המצגת</button><button class="out' + (r.dec === 'out' ? ' on' : '') + '" data-dec="out">ב-Q&amp;A</button></div></div>' +
+    '<div><button class="del" aria-label="מוחקים את השאלה" title="מוחקים">מחיקה</button></div>' +
+  '</div>';
+}
+
+function render(focusLast) {
+  const el = $('list');
+  el.innerHTML = '<div class="head"><span>#</span><span>שאלה</span><span>תשובה</span><span>מי אחראי על התשובה</span><span>בתוך המצגת או ב-Q&amp;A</span><span></span></div>' + S.rows.map(row).join('');
+  el.querySelectorAll('.q').forEach(q => {
+    const r = S.rows.find(x => x.id === q.dataset.id);
+    q.querySelectorAll('[data-k]').forEach(f => f.oninput = () => { r[f.dataset.k] = f.value; save(); });
+    q.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => {
+      r.dec = r.dec === b.dataset.dec ? '' : b.dataset.dec; save();
+      q.className = 'q ' + (r.dec || '');
+      q.querySelectorAll('[data-dec]').forEach(x => x.classList.toggle('on', x.dataset.dec === r.dec));
+    });
+    q.querySelector('.del').onclick = e => WS.twice(e.target, () => {
+      S.rows = S.rows.filter(x => x !== r);
+      if (ORIG[r.id] && !S.deleted.includes(r.id)) S.deleted.push(r.id);
+      save(); render();
+    });
+  });
+  if (focusLast) { const t = el.querySelectorAll('textarea.qt'); if (t.length) t[t.length - 1].focus(); }
+}
+
+$('add').onclick = () => { S.rows.push({ id: 'new-' + (S.next++), question: '', ans: '', owner: '', dec: '' }); save(); render(true); };
+
+handoff(); render();
+}
+</script>
+</body>
+</html>
