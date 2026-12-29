@@ -15,6 +15,8 @@
 | IGDS 2.0 — הגרסה הקודמת | [IGDS Design System File 2.0](https://www.figma.com/community/file/1426262348206342909/igds-design-system-file-2-0) | למיזם שנבנה עליה. מיזם חדש — 3.0 |
 | ספריית הקוד | `@igds/core-web` (Web Components) · `@igds/tokens` · `@igds/icons` · עטיפות ל-React ול-Angular | ב-registry פרטי של IGDS — הגישה דרך מערך הדיגיטל. ההנחיות לשימוש — בענף `feature/igds-code-library`, **טרם בפלייבוק** |
 
+**חבילת IGDS (Early Access v0.2)** — ספר הדפוסים, הטוקנים, כרטיסי ההנחיות והבודק — אצל קורל, מקומית, **בלי רישיון הפצה: לא בפלייבוק**. **ספריית הקוד** — עותק של `@igds/core-web`, `@igds/icons` ו-`@igds/tokens`, ו-290 רכיבים שנוצרו מה-Figma — בענף `feature/igds-code-library` (קורל, 2026-11-13), שלא מוזג: ל-core-web ול-icons אין רישיון, ולטוקנים "TBD"; שימוש בתוך סביבת הפיתוח בלבד, ופרסום — רק באישור בכתב של הבעלים של IGDS (נבדק 2026-12-29). לכן לא מעלים אותה לשירות חיצוני, גם לא ל-Design System ב-Claude Design. ההנחיות שנגזרו ממנה — ב-[gov-prototype](../../skills/gov-prototype/references/04-gov-il-design-system.md) (2026-12-29).
+
 **ספריית איורים רשמית — לא נמצאה** (2026-12-02). איורים — בשפה של המיזם, לפי [עיצוב ה-Prototype](../../04-AI/פרומפטים/עיצוב-ה-Prototype.md).
 
 ## הרכיבים הסטנדרטיים — לפני שממציאים
@@ -33,12 +35,12 @@
 
 ## איך משתמשים בזה בפלייבוק
 
-- **ה-Prototype (יום 5)** — IGDS הוא הבסיס: צבעי המשמעות, הגופן, הרכיבים הסטנדרטיים והנגישות. מעליו — השפה של המיזם, לפי [עיצוב ה-Prototype](../../04-AI/פרומפטים/עיצוב-ה-Prototype.md). ההנחיות ההנדסיות — RTL ודו-כיווניות, נגישות, פרטיות וסימולציה כנה — ב-[gov-prototype](../../skills/gov-prototype/references/04-gov-il-design-system.md).
+- **ה-Prototype (יום 5)** — IGDS הוא הבסיס, כמו שהוא: הכחול, הגדלים, צבעי המשמעות, הגופן, הרכיבים הסטנדרטיים והנגישות. מעליו — השפה והיצירתיות של המיזם, לפי [עיצוב ה-Prototype](../../04-AI/פרומפטים/עיצוב-ה-Prototype.md). ההנחיות — בערכת [gov-prototype](../../skills/gov-prototype/SKILL.md): הגדלים, טווח הכחולים וצבע ההקשר ב-[visual-craft](../../skills/gov-prototype/references/visual-craft.md), סוגי המוצר והדפוסים מ-IGDS ב-[product-types](../../skills/gov-prototype/references/product-types.md), [RTL](../../skills/gov-prototype/references/rtl.md), [נגישות](../../skills/gov-prototype/references/accessibility.md), ואמון, פרטיות וסימולציה כנה ב-[04](../../skills/gov-prototype/references/04-gov-il-design-system.md).
 - **טבלת הרכיבים (יום 5)** — "רכיב ב-Design System": שם כללי, והמונח באנגלית. רכיב שיש לו מקביל ב-IGDS — בשם של IGDS. המיפוי המלא — עם המעצב.
 - **הפיתוח** — מספריית הקוד, כשתיכנס לפלייבוק.
 
 ## מה עוד לא כאן
 
-> טרם נכתב: המיפוי בין תקן ישראלי 5568 לגרסאות WCAG. היעד הפנימי ב-Prototype — WCAG 2.2 AA. האתר igds.gov.il לא נקרא בכלי אוטומטי (2026-12-15) — הוא מחזיר מעטפת JavaScript; המקור נשאר קובץ ה-Figma.
+> טרם נכתב: המיפוי בין תקן ישראלי 5568 לגרסאות WCAG. המקורות חלוקים — Skills IL: WCAG 2.0 AA עם שינויים ישראליים; הפרומפט כתב 2.1 AA. היעד הפנימי ב-Prototype — WCAG 2.2 AA, ועוד השינויים הישראליים ([נגישות](../../skills/gov-prototype/references/accessibility.md)). האתר igds.gov.il לא נקרא בכלי אוטומטי (2026-12-15) — הוא מחזיר מעטפת JavaScript; המקור נשאר קובץ ה-Figma.
 
 > טרם נכתב: הטוקנים המאומתים מהקובץ (צבעים, טיפוגרפיה, ריווח). התבנית [prototype.html](../../skills/tools/assets/mvp/prototype.html) משתמשת בטוקנים משלה, בשפה של IGDS — לא נבדקו מול הקובץ.

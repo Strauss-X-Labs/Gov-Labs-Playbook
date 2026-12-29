@@ -1,11 +1,12 @@
 # נגישות במסכים — ת"י 5568
 
-> מקור: [israeli-accessibility-compliance](https://github.com/skills-il/localization/tree/master/israeli-accessibility-compliance), Skills IL — MIT, Copyright (c) 2026 Skills IL (Yootech); ו־[ux-guidelines.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv), ui-ux-pro-max — MIT, Copyright (c) 2024 Next Level Builder. מזוקק ומתורגם; קטעי הקוד מהמקור. נקרא 2026-12-03. הנתונים המשפטיים הם של המקור, לא נבדקו מול מקור ראשוני.
+> מקור: [israeli-accessibility-compliance](https://github.com/skills-il/localization/tree/master/israeli-accessibility-compliance), Skills IL — MIT, Copyright (c) 2026 Skills IL (Yootech); ו־[ux-guidelines.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv), ui-ux-pro-max — MIT, Copyright (c) 2024 Next Level Builder. מזוקק ומתורגם; קטעי הקוד מהמקור. נקרא 2026-12-03. הנתונים המשפטיים הם של המקור, לא נבדקו מול מקור ראשוני. · אוחד ב-2026-12-29 עם רשימת WCAG 2.2 של ערכת [gov-prototype](../SKILL.md) (לשעבר [04 §6](04-gov-il-design-system.md)) — הרף ורשימת הבדיקה למטה הם עכשיו המקום היחיד. הקובץ עבר מהסקיל gov-labs-prototype-design.
 
 **זו בדיקה עצמית של Prototype — לא חוות דעת של מורשה נגישות, ולא ייעוץ משפטי.** לא כותבים "עומד בתקן" או "נגיש".
 
 ## הרף
-- **ת"י 5568 = WCAG 2.0 ברמת AA, עם שינויים ישראליים.** לא WCAG 2.1/2.2 — אלה תוספת טובה, לא הרף.
+- **המסגרת המשפטית: ת"י 5568.** לפי המקור — WCAG 2.0 ברמת AA, עם שינויים ישראליים; הפרומפט כתב 2.1 AA. **המיפוי לא אומת מול מקור ראשוני** — "טרם נכתב" ב[מערכת העיצוב הממשלתית](../../../03-ידע/סטנדרטים/מערכת-העיצוב-הממשלתית-IGDS.md).
+- **הרף הפנימי ב-Prototype: WCAG 2.2 AA** — הוא כולל את 2.0 ו-2.1 — **ועוד** השינויים הישראליים שלמטה. כך הבדיקה מחמירה מכל קריאה של התקן.
 - השינויים שנוגעים למסכים:
   - **כותרות לסעיפים (2.4.10)** — עולה ל־AA: טקסט היררכי מקבל כותרות `h1`–`h6`, בלי לדלג רמות.
   - **כתוביות ותיאור לווידאו (1.2.1–1.2.3)** — עולים ל־AA.
@@ -112,6 +113,13 @@ NVDA (Windows, הנפוץ בישראל) · JAWS (Windows) · VoiceOver (macOS/iO
 - [ ] עדכון דינמי (נשלח, נשמר, שגיאה) — `aria-live`
 - [ ] גרירה — יש חלופה בלחיצה
 - [ ] תוכן מתחלף אוטומטית — יש עצירה
-- [ ] אזור לחיצה — 24×24 לפחות בווב; 44 במובייל מומלץ
+- [ ] אזור לחיצה — **44×44, הרף של הפלייבוק** (WCAG 2.2 AA דורש 24×24)
+- [ ] זרימה ב-320 פיקסלים בלי גלילה לרוחב, והגדלה של 200% בלי שתוכן נחתך (1.4.10)
+- [ ] ריווח טקסט: שום דבר לא נחתך בגובה שורה ×1.5, ריווח פסקה ×2, ריווח אותיות 0.12 ומילים 0.16 (1.4.12)
+- [ ] בחירה באפשרות לא מחליפה הקשר בלי אזהרה (3.2.2)
+- [ ] מידע שכבר נמסר — ממולא מראש או נבחר, לא נשאל שוב (3.3.7)
+- [ ] הזדהות בסימולציה — בלי מבחן זיכרון או חידה; הדבקה ומנהל סיסמאות עובדים (3.3.8)
+- [ ] רכיבים שבנינו — בועות, תשובות מהירות, צ'קליסט, שורת השיחה, אבני `html` — עם שם, תפקיד ומצב (4.1.2)
+- [ ] ממשק שיחה — השיחה `role="log"`, הסטטוס `role="status"`, הפוקוס נשאר בשורת השיחה ([03 §11](03-conversational-visual-ui.md))
 - [ ] `prefers-reduced-motion` מכובד
 - [ ] קישור "הצהרת נגישות" בתחתית

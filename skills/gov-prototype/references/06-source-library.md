@@ -5,6 +5,8 @@
 
 Used as background by every step of [SKILL.md](../SKILL.md). **Do not add a dependency because it is listed here.** Each entry says whether it is a reference, an optional tool, or a reusable skill. Optional tools are installed only by a person, after a decision.
 
+**Sources 14–17** came with Koral's skill gov-labs-prototype-design, merged into this kit on 2026-12-29. **Source 18** was added the same day for the design-canvas pilot. Koral read them on 2026-12-03 and 2026-12-13; their details are in the source lines of the Hebrew files that use them.
+
 ## At a glance
 
 | # | Source | Type | Accessed | Licence | Used in |
@@ -22,6 +24,11 @@ Used as background by every step of [SKILL.md](../SKILL.md). **Do not add a depe
 | 11 | Playwright MCP | Optional tool | ✓ README | Apache 2.0 | [05](05-build-and-polish.md) |
 | 12 | WCAG 2.2 | Reference standard | ✓ Partial (verbatim to 1.2.6; the rest through a summary) | W3C Document License | [04](04-gov-il-design-system.md), [05](05-build-and-polish.md) |
 | 13 | Claude Code Skills docs | Reference (the skill format) | ✓ Partial (verbatim start; the rest through a summary) | Not stated | [SKILL.md](../SKILL.md) structure |
+| 14 | IGDS Early Access v0.2 (a local package: `IGDS-UI-GUIDE.md`, `IGDS-TOKENS.md`, guideline cards, compositions, examples, checker) | Reference (authoritative, when present) | ✓ By Koral, locally | **No distribution licence: not in the playbook**, and its code is never loaded in a published page ([04 §2a](04-gov-il-design-system.md)) | [visual-craft.md](visual-craft.md), [product-types.md](product-types.md), [04 §1](04-gov-il-design-system.md) |
+| 15 | ui-ux-pro-max (Next Level Builder): `ux-guidelines.csv`, the skill, the quick reference | Reference; filtered and translated | ✓ By Koral, 2026-12-03 | MIT | [ux-rules.md](ux-rules.md), [accessibility.md](accessibility.md) |
+| 16 | Skills IL: `hebrew-rtl-best-practices`, `israeli-app-code-review` | Reference; distilled and translated, code samples from the source | ✓ By Koral, 2026-12-03 | MIT | [rtl.md](rtl.md) |
+| 17 | Skills IL: `israeli-accessibility-compliance` | Reference; the legal data is the source's, not verified against a primary source | ✓ By Koral, 2026-12-03 | MIT | [accessibility.md](accessibility.md) |
+| 18 | Claude Design and Claude Code artifacts (the artifacts page, the commands page, the "Get started with Claude Design" support article; the Design and Design System types' instructions) | Optional tool (a pilot) | ✓ Docs read 2026-12-29 | Anthropic product terms | [02 §15](02-visual-direction.md) |
 
 ## 1. Anthropic Frontend Design skill
 
@@ -229,12 +236,12 @@ Used as background by every step of [SKILL.md](../SKILL.md). **Do not add a depe
 - **Principles taken:**
   - the criteria new in 2.2: 2.4.11 Focus Not Obscured (Minimum, AA), 2.4.12 (AAA), 2.4.13 Focus Appearance (AAA), 2.5.7 Dragging Movements (AA), 2.5.8 Target Size (Minimum, AA, 24×24 CSS px with exceptions), 3.2.6 Consistent Help (A), 3.3.7 Redundant Entry (A), 3.3.8 Accessible Authentication (Minimum, AA), 3.3.9 (AAA);
   - 4.1.1 Parsing was removed;
-  - plus the AA criteria checked in [04 §6](04-gov-il-design-system.md).
+  - plus the AA criteria checked in [accessibility.md](accessibility.md).
 - **Stages:** 7–9.
 - **Type:** reference standard.
 - **Access:** the status, the licence line and the list of new criteria were read verbatim; the requirement wording beyond 1.2.6 comes from a summary. **Verify exact wording before quoting.**
 - **Licence:** the W3C Document License.
-- **Note:** Israel's legal reference is Israeli Standard 5568. Its mapping to WCAG versions was **not** verified here.
+- **Note:** Israel's legal reference is Israeli Standard 5568. Its mapping to WCAG versions was **not** verified here; Skills IL (source 17) reads it as WCAG 2.0 AA with Israeli modifications, and the playbook's prompt cited 2.1 AA. The internal bar is 2.2 AA plus those modifications ([accessibility.md](accessibility.md)).
 
 ## 13. Claude Code Skills documentation
 
@@ -252,3 +259,12 @@ Used as background by every step of [SKILL.md](../SKILL.md). **Do not add a depe
 - **Stages:** the kit's structure.
 - **Type:** reference.
 - **Access:** the start was read verbatim; the frontmatter and arguments sections came from a summary (re-check exact field behaviour in the docs).
+
+## 18. Claude Design and Claude Code artifacts
+
+- **URLs:** https://code.claude.com/docs/en/artifacts (sections "Draft a design canvas", "Sync a design system from your repository", "Availability", "Page constraints") · https://code.claude.com/docs/en/commands (`/design`, `/design-sync`) · https://support.claude.com/en/articles/14604416-get-started-with-claude-design
+- **Purpose:** a canvas of live artboards for exploring alternatives side by side, both devices, a style tile, and the designer's refinement ([02 §15](02-visual-direction.md)).
+- **Taken:** `/design <brief>` makes a canvas artifact, private until shared; exports per artboard as PNG, PDF or HTML, and the whole canvas as a ZIP of its sources; "Hand off to Claude Code"; no version history; fonts only from Google Fonts or uploads (the artifacts' content policy). `/design-sync` publishes a React design system from the current repository as a Design System artifact, read-only afterwards, and records it in `.design-sync/artifact.json` and `config.json`; content is stored on Anthropic-operated infrastructure, visible to the organization's members and those it is shared with.
+- **Not documented** (checked 2026-12-29): Hebrew and RTL on the canvas, the token formats `/design-sync` accepts, Figma import, a pull of designs back into a repository, and licensing for a third-party or government design system.
+- **Stages:** 4, and after the day.
+- **Type:** optional tool, a pilot. Availability depends on the plan and on the organization's artifact settings.

@@ -1,6 +1,6 @@
 # 01: From accelerator outputs to a product experience
 
-> Source: Ariel's directive, 2026-12-15, not in the repo. Adapted from: the Impeccable `shape` command (discovery, then the brief; reach a confirmed brief before code); the Anthropic Frontend Design skill (ground the design in the subject; plan, then review against the brief); GOV.UK "Using, adapting and creating patterns" (start from evidence-based patterns, adapt only on evidence). Playbook: [Evidence והנחות](../../../03-ידע/מתודות/Evidence-והנחות.md), [MVP](../../../03-ידע/מתודות/MVP.md), [תרגום ערכים לפיצ'רים](../../../03-ידע/מתודות/תרגום-ערכים-לפיצרים.md). Details are in [06](06-source-library.md).
+> Source: Ariel's directive, 2026-12-15, not in the repo. Adapted from: the Impeccable `shape` command (discovery, then the brief; reach a confirmed brief before code); the Anthropic Frontend Design skill (ground the design in the subject; plan, then review against the brief); GOV.UK "Using, adapting and creating patterns" (start from evidence-based patterns, adapt only on evidence). Playbook: [Evidence והנחות](../../../03-ידע/מתודות/Evidence-והנחות.md), [MVP](../../../03-ידע/מתודות/MVP.md), [תרגום ערכים לפיצ'רים](../../../03-ידע/מתודות/תרגום-ערכים-לפיצרים.md). Details are in [06](06-source-library.md). · Ariel's directive, 2026-12-29, not in the repo: the design is grounded in the venture's values, vision and the problem it solves; check the devices before creating, and ask if unclear; one design document (the design brief and Koral's design decisions log merged).
 
 Used at steps 1–4 and 6 of [SKILL.md](../SKILL.md).
 
@@ -24,6 +24,10 @@ Used at steps 1–4 and 6 of [SKILL.md](../SKILL.md).
 | Existing prototype | `.../תוצרים/Prototype.html` (T1), or the code base (T2) | Its `design.concept`, its tokens, and its current screens. **Refine, don't restart.** |
 | Product requirements and architecture | PRD and architecture documents, if the venture has them | Constraints that limit what the prototype may promise |
 
+**Two things to settle from the inputs, before step 3:**
+- **The devices, per actor:** mobile, desktop or both. The rules, including when to ask, are in [product-types.md](product-types.md) ("המכשיר"). Record them in the log (section 4).
+- **The venture's DNA:** the problem today, the vision, each value, the persona's emotional arc, and five things from the domain's world ([02 §2](02-visual-direction.md)). Record it in the log (section 2). It is what makes the design this venture's, and not a generic one.
+
 **Outside the playbook**, ask once for the equivalents: research, personas, journeys, requirements, brand assets.
 **Missing input:** "Missing: [input]. I looked in [where]. Without it: [what it affects]." In an interactive session, ask. In a no-questions step, continue, and list the gap.
 
@@ -39,9 +43,9 @@ Record **only the claims the design leans on**, at item level, not every sentenc
 | E2 | Users don't know which document is needed | ~ | Not in research | An explanation component ("למה צריך את זה?", why is this needed), marked as an assumption to test |
 
 **Rules:**
-- Design decisions that rest on `~` or `?` go to the brief's "Assumptions and limitations" (§6, section 14).
+- Design decisions that rest on `~` or `?` go to the log's section 19 (assumptions, limitations and open decisions; §6).
 - A ⚡ contradiction is never resolved silently. It goes to the open decisions.
-- Invented numbers, thresholds or professional content: `[X]`. Illustrative data: "לדוגמה" (for example).
+- In the ledger and in the screen brief, an undefined quantity or professional content stays `[X]`: it is the team's content. **In the prototype**, a data value gets a plausible sample value, labelled once per screen, and text the team must write stays a quiet `[X]` ([visual-craft.md §1](visual-craft.md)).
 
 ## §3 Jobs, outcomes and the journey
 
@@ -64,7 +68,7 @@ Design around **what the person is trying to get done**, not around a feature li
    - a live plan or timeline.
 
    These follow the "עידן ה-AI" (AI era) patterns in [תרגום ערכים לפיצ'רים](../../../03-ידע/מתודות/תרגום-ערכים-לפיצרים.md). Pick the one or two that change the experience most.
-7. **The demonstration moment:** the moment that makes a room lean forward. In the playbook it is the **core moment** ("הרגע שבמרכז"): the behaviour the MVP question tests. It gets the strongest design treatment.
+7. **The demonstration moment:** the moment that makes a room lean forward. In the playbook it is the **core moment** ("הרגע שבמרכז"): the behaviour the MVP question tests. Write it as the **Aha** ([02 §3](02-visual-direction.md)): "Before: … Now: …", and the form of the transformation. It gets the strongest design treatment.
 8. **At least one recovery or alternative journey**, chosen from the real risks in the ledger:
    - a wrong or unreadable document;
    - the agent is unsure, or misunderstands;
@@ -83,7 +87,7 @@ Design around **what the person is trying to get done**, not around a feature li
 - where the person's main object lives on screen (inside the conversation, in a workspace beside it, or as the canvas itself);
 - the form of the core moment.
 
-Three skins on one layout are not three concepts.
+Three skins on one layout are not three concepts. **Each concept fits the product type** of each actor and screen ([product-types.md](product-types.md)): a staff work queue is not a citizen's chat, even inside one venture.
 
 | Concept | The idea | Usually right when |
 |---|---|---|
@@ -105,7 +109,7 @@ In a timed step ([SKILL.md §3](../SKILL.md)), write one row per concept: idea �
 | Criterion | The question |
 |---|---|
 | User value | Does it remove the biggest friction and reach the first success moment fastest, for **this** persona? |
-| Innovation | Is the core moment something the person couldn't do before, beyond a nicer screen? |
+| Innovation | Is the core moment an Aha: something the person couldn't do before, beyond a nicer screen ([02 §3](02-visual-direction.md))? |
 | Usability | Is it learnable at first use? Does it ask at most four things at any decision point? Is it forgiving? |
 | Accessibility | Is it fully operable by keyboard and screen reader? Does it hold at 320 px, at 200% zoom, and with reduced motion? |
 | Feasibility | Can it be built well **in the target**? T1: template blocks plus `html` blocks, no script. T2: the project's stack. Can it be built in the time budget? |
@@ -119,27 +123,23 @@ In a timed step ([SKILL.md §3](../SKILL.md)), write one row per concept: idea �
 
 - **Interactive session:** present the comparison compactly, recommend one concept with its rationale, and ask **one** question: "Go with [concept]?" Allow "mix" as an answer: a named hybrid, with what it takes from each concept.
 - **No-questions step** (example: Day 5 task 5): select the concept yourself, write the rationale, and add a line to the open decisions: "Concept [X] chosen because [Y]. Alternatives: [A, B]. Team to confirm."
-- **Record** in the brief: the selected concept, why it beat the others, what you took from the runners-up, and what would make you switch.
+- **Record** in the log (section 7): the selected concept, why it beat the others, what you took from the runners-up, and what would make you switch.
 
-## §6 The design brief: `prototype-design-brief.md`
+## §6 The design decisions log: `יומן-החלטות-עיצוב.md`
 
-Write it **before** implementation. It is the contract between planning and building, and the baseline the review checks against. Keep it tight: tables and bullets, not essays.
+**One design document** (Ariel, 2026-12-29). It merges the kit's design brief and Koral's design decisions log, which recorded the same decisions twice. The template is [assets/design-decisions-log.md](../assets/design-decisions-log.md).
 
-| # | Section | Full | Timed step (shorter paperwork, same complete prototype) |
+- **Before the build** (step 6), sections 1–12 are written. They are the contract between planning and building, and the baseline the review checks against.
+- **During and after the build** (steps 7–10), sections 13–19 are filled: the sample data, the character ranges, the system, the per-screen decisions, the proposals, the check summary, and what is open.
+- **For whom:** the designer, who continues from it after the day without guessing (Koral), and the team. Tables and bullets, not essays.
+
+| Steps | Log sections | Full | Timed step (shorter paperwork, same complete prototype) |
 |---|---|---|---|
-| 1 | **Product context** | The service and its owner (generic: "הגורם המזמין", the commissioning body), the MVP question and its parts, and what the prototype must prove | Three lines |
-| 2 | **Audience and user needs** | The personas, with situation, device, literacy and accessibility needs; the job statement; the desired outcomes | Job statement plus outcomes |
-| 3 | **Evidence references** | The ledger (§2) | Only the rows that drive the design |
-| 4 | **Selected experience concept and rationale** | The three concepts, the comparison, the choice, and what was taken from the others (§4–§5) | The three-row table plus the choice |
-| 5 | **Information architecture** | Objects (the request, documents, appointments and so on) and their attributes; surfaces and where each object lives; navigation model | Object list plus surfaces |
-| 6 | **Hero user journey** | Steps, each with what the person does, what they see, what the system does, and the state change; the core moment marked; the recovery journey | Steps plus the recovery journey |
-| 7 | **Interaction model** | The state model, transitions, conversation and component split, sync rules, human-in-the-loop points, consequential actions, correction ([03](03-conversational-visual-ui.md)) | The transitions table |
-| 8 | **Visual direction** | The visual thesis and its three consequences, the token plan, the signature element, the illustration style, and the generic-default test result ([02 §1–§2](02-visual-direction.md)) | Thesis, tokens, signature |
-| 9 | **Component requirements** | For each component: purpose, IGDS base or a new component (and why), anatomy, states, accessible name and role, where it is used ([04 §3](04-gov-il-design-system.md), [03 §4](03-conversational-visual-ui.md)) | Name, base, states |
-| 10 | **Application states** | Per surface: empty, loading, partial or needs-review, error, success, completion; plus first-run, hand-off and reset | The list |
-| 11 | **Demonstration scenario** | Script: the starting state, the clicks and phrases, what to point out, the core moment, the reset; and the synthetic data set | Script plus data |
-| 12 | **Implementation plan** | Target (T1 or T2); vertical slices in order; for T1, the screen codes per state and any gaps against the screen brief; for T2, the files, the store, the scenario runner; the verification plan (viewports, journeys) | Slices plus the verification plan |
-| 13 | **Acceptance criteria** | Testable statements per slice ("given…, when…, then…"), plus the completion gate in [SKILL.md §7](../SKILL.md) | Five to eight criteria |
-| 14 | **Assumptions and limitations** | `~`, `?` and ⚡ items; provisional brand decisions ([04 §9](04-gov-il-design-system.md)); simulation boundaries (what is scripted, what is not real); open decisions for the team | The same, in short |
+| 1 | 1 Context · 2 The venture's DNA · 3 Evidence · 4 Devices | All rows | Context in three lines; **DNA and devices in full**; only the evidence rows that drive the design |
+| 2 | 5 The journey and the Aha | Job, outcomes, the hero journey, the recovery journey, the Aha | Job plus the Aha, **in full**; the journey as a line of screen codes |
+| 3–4 | 6 Product type and pattern · 7 Concept and inspiration · 8 Visual direction · 9 Creativity | Three concepts with narratives; three analogies; three core-moment treatments; the thesis and its consequences | Three concept rows; one line per analogy and per treatment; **creativity in full** |
+| 5 | 10 Interaction model · 11 Components and states | The state model, transitions, sync, human-in-the-loop, simulation script; components with base, states and roles | The transitions table; components by name, base and states |
+| 6 | 12 Build plan and acceptance criteria | Slices, gaps against the screen brief, verification plan, criteria | Slices plus five to eight criteria |
+| 7–10 | 13–19 | All | The same, in short |
 
-**The brief must not:** add screens, actions or components that the screen brief does not have. Where the experience needs them, for example recovery screens, list them under §12 as **gaps for the team**, and design within what exists until the team decides ([05 §1](05-build-and-polish.md)). Nor may it change the team's wording.
+**The log must not:** add screens, actions or components that the screen brief does not have. Where the experience needs them, for example recovery screens, list them under section 12 as **gaps for the team**, and design within what exists until the team decides ([05 §1](05-build-and-polish.md)). Nor may it change the team's wording.

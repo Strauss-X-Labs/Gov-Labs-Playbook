@@ -1,6 +1,6 @@
 # RTL ועברית במסכים
 
-> מקור: [hebrew-rtl-best-practices](https://github.com/skills-il/localization/tree/master/hebrew-rtl-best-practices) ו־[israeli-app-code-review](https://github.com/skills-il/developer-tools/tree/master/israeli-app-code-review), Skills IL — MIT, Copyright (c) 2026 Skills IL (Yootech). מזוקק ומתורגם; קטעי הקוד מהמקור. נקרא 2026-12-03.
+> מקור: [hebrew-rtl-best-practices](https://github.com/skills-il/localization/tree/master/hebrew-rtl-best-practices) ו־[israeli-app-code-review](https://github.com/skills-il/developer-tools/tree/master/israeli-app-code-review), Skills IL — MIT, Copyright (c) 2026 Skills IL (Yootech). מזוקק ומתורגם; קטעי הקוד מהמקור. נקרא 2026-12-03. · אוחד ב-2026-12-29 עם כללי ה-RTL של ערכת [gov-prototype](../SKILL.md) (לשעבר [04 §5](04-gov-il-design-system.md)) ועם הפרומפט [עיצוב ה-Prototype](../../../04-AI/פרומפטים/עיצוב-ה-Prototype.md) — שברים, פורמטים, italic ומחרוזות בדיקה. הקובץ עבר מהסקיל gov-labs-prototype-design.
 
 ה־Design System גובר בגופנים ובצבעים. מה שכאן — איך לבנות נכון בעברית, בכל DS.
 
@@ -35,12 +35,15 @@ Flexbox ו־Grid מכבדים `dir="rtl"` לבד. **לא** משתמשים ב־`r
   ```html
   <p>התקשרו אלינו: <span dir="ltr">+972 50-321-4450</span></p>
   ```
+- **שבר, ת"ז, מספר אסמכתה, קוד אימות** — כיוון קבוע LTR (`dir="ltr"` או `<bdi>`), כדי ש-"3/4" לא יתהפך ל-"4/3".
 - **אנגלית בתוך עברית** — `<span lang="en" dir="ltr">`.
+- **שורה שמסתיימת באנגלית או במספר** — בודקים את הפיסוק בסוף השורה, ועוטפים את האנגלית ב-`<bdi>`.
 - **₪ ותאריכים** — מעצבים עם `Intl` ב־`he-IL`, ו**לא** כופים עליהם `dir="ltr"` (זה מעביר את ה־₪ לצד השני):
   ```js
   new Intl.NumberFormat('he-IL', { style: 'currency', currency: 'ILS' }).format(1234.5)
   new Intl.DateTimeFormat('he-IL').format(date)   // יום/חודש/שנה
   ```
+- **הפורמטים:** תאריך DD.MM.YYYY, כמו שהפלייבוק כותב (זה מה ש-`he-IL` מחזיר) · שעה — 24 שעות · ₪ — באותו סגנון בכל המוצר, עם מפריד אלפים.
 - **לא** `unicode-bidi: bidi-override` על טקסט מעורב — הוא מכבה את אלגוריתם הכיווניות, והאנגלית יוצאת הפוכה.
 - ב־CSS של ערכת ה־RTL, פעם אחת: `code, pre, kbd, samp { direction: ltr; unicode-bidi: isolate; }`
 
@@ -66,8 +69,9 @@ Flexbox ו־Grid מכבדים `dir="rtl"` לבד. **לא** משתמשים ב־`r
 לא `rotate(180deg)` — הוא הופך גם אנכית.
 
 ## 6. טיפוגרפיה
-- הגופן — מה־DS. בלי DS: גופן מערכת עם עברית (ראה [design-system.md](design-system.md#סדר-העדיפויות)).
+- הגופן — מה־DS. בלי DS: גופן מערכת עם עברית (ראה [04 §1](04-gov-il-design-system.md) — סדר העדיפויות של ה-DS).
 - `line-height` לגוף טקסט: ~1.5–1.7. טקסט מנוקד צריך יותר — 1.2 ומטה חותך ניקוד.
+- **בלי italic בעברית** — הדגשה במשקל או בצבע.
 - **לא** `text-transform: uppercase` ולא `small-caps` — אין אותיות גדולות בעברית, וזה רק משבש מילים באנגלית באותו משפט.
 - **לא** לאפס `letter-spacing` באופן גורף.
 
@@ -86,7 +90,7 @@ Flexbox ו־Grid מכבדים `dir="rtl"` לבד. **לא** משתמשים ב־`r
 - [ ] `<html lang="he" dir="rtl">`
 - [ ] אין `left`/`right`/`margin-left`/`text-align: left` בפריסה (חוץ מבתוך אלמנט LTR מכוון)
 - [ ] אין `row-reverse` שמתקן RTL
-- [ ] המחרוזת `שלום John +972 50-123-4567 ₪1,234` נראית נכון בכל משטח טקסט
+- [ ] המחרוזות `שלום John +972 50-123-4567 ₪1,234` · `קוד אימות: 4821` · `ID 123456789` · `PDF, עד 5MB` · `3/4` — נראות נכון בכל משטח טקסט, גם באורך המקסימלי שלהן
 - [ ] שדות קלט — `dir` לפי הטבלה; אין `type="number"` לת"ז, טלפון או מיקוד
 - [ ] אייקוני כיוון — התהפכו; אחרים — לא
 - [ ] מודאלים, תפריטים נפתחים, tooltips ו־toasts — RTL
