@@ -20,6 +20,8 @@
   בחלק שאחריו מחליפים דובר: out (משפט המעבר של הדובר היוצא, בסוף החלק). בחלק הראשון של דובר חדש: in (משפט הקישור של הדובר הנכנס, בתחילת החלק).
   בתבנית: "example": true ונתוני דוגמה. במילוי: מוחקים את example.
   העריכה נשמרת בדפדפן בלבד (localStorage), לכל מיזם בנפרד. הדף לא כותב ל-repo.
+  שונה (אביבית, 2026-12-31, לא ב-repo): אפשרות העתקה. "מעתיקים את הפיץ'" מעתיק את כל הפיץ' לפי הסדר, עם הדובר בכל חלק ומשפטי המעבר,
+  ובכל חלק "מעתיקים את החלק". להדבקה במסמך המשותף של השלשות, או למוח, כדי שהנוסח המעודכן יחזור ל-מצגת-פיץ-וערכת-דמו.md.
 -->
 <style>
 :root {
@@ -180,6 +182,10 @@ footer a { margin-inline-end: 10px; }
 .bridge .hint { margin: 0; font-size: 13.5px; }
 .spkline { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
 .spkline b { color: var(--ink); }
+.copybox { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; margin-top: 24px; display: grid; gap: 8px; }
+.copybox .hint { margin: 0; }
+.wcrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+@media print { .copybox { display: none; } }
 </style>
 </head>
 <body>
@@ -194,6 +200,15 @@ footer a { margin-inline-end: 10px; }
 <p class="sample" id="sample" hidden>נתוני דוגמה. בדף של המיזם מופיע הפיץ' שהמוח כתב מה-repo שלו.</p>
 
 <div id="parts"></div>
+
+<div class="copybox">
+  <div class="row">
+    <button class="btn amber" id="copyall">מעתיקים את הפיץ'</button>
+    <button class="btn ghost small" id="showtxt">מציגים את הטקסט</button>
+  </div>
+  <p class="hint">כל הפיץ' לפי הסדר, עם הדובר בכל חלק ומשפטי המעבר. מדביקים במסמך המשותף של השלשות, או למוח ואומרים: "תעדכן את הפיץ' ב-מצגת-פיץ-וערכת-דמו.md לפי זה".</p>
+  <textarea class="code" id="txt" hidden readonly aria-label="הפיץ' כטקסט"></textarea>
+</div>
 
 </div>
 
@@ -360,7 +375,7 @@ function render() {
         '<div class="goal"><span class="lbl">מטרת החלק</span><p>' + p.goal + '</p>' +
           '<p class="emo"><b>המטרה הרגשית:</b> ' + p.emo + ' · <b>התגובה הרצויה מהקהל:</b> <q>"' + p.resp + '"</q></p></div>' +
         '<textarea aria-label="הטקסט של ' + p.name + '" placeholder="הטקסט של החלק">' + WS.esc(S.text[p.n]) + '</textarea>' +
-        '<div class="wc' + (c.over ? ' over' : '') + '">' + c.html + '</div>' +
+        '<div class="wcrow"><div class="wc' + (c.over ? ' over' : '') + '">' + c.html + '</div><button class="btn ghost small" data-copy>מעתיקים את החלק</button></div>' +
       '</article>';
     }).join('') + '</section>').join('');
 
@@ -369,6 +384,7 @@ function render() {
     ta.oninput = () => { S.text[p.n] = ta.value; save(); const c = wc(p); w.innerHTML = c.html; w.classList.toggle('over', c.over); total(); };
     sp.oninput = () => { S.spk[p.n] = sp.value; save(); total(); };
     sp.onchange = () => { const y = scrollY; render(); scrollTo(0, y); };
+    el.querySelector('[data-copy]').onclick = e => WS.copy(partText(p), e.currentTarget);
   });
   document.querySelectorAll('.bridge').forEach(el => {
     const n = Number(el.dataset.b);
@@ -377,6 +393,21 @@ function render() {
   });
   total();
 }
+/* הפיץ' כטקסט: לכל חלק הדובר, משפט הקבלה, הטקסט ומשפט המעבר */
+function partText(p) {
+  const L = ['### חלק ' + p.n + ': ' + p.name + ' · ' + who(p.n)];
+  if (changes(p) && (S.in[p.n] || '').trim()) L.push('*(מקבל/ת את הבמה)* ' + S.in[p.n].trim());
+  L.push((S.text[p.n] || '').trim());
+  if (p.n < 9 && changes(PARTS[p.n]) && (S.out[p.n] || '').trim()) L.push('*(מעביר/ה את הבמה)* ' + S.out[p.n].trim());
+  return L.filter(Boolean).join('\n\n') + '\n';
+}
+function pitchText() {
+  const w = PARTS.reduce((s, p) => s + pw(p), 0);
+  return '# הפיץ\' בתשעה חלקים' + (DATA.venture && !DATA.example ? ': ' + DATA.venture : '') + '\n\n' + w + ' מילים · כ-' + (w / 120).toFixed(1) + ' דקות\n\n' +
+    ACTS.map((a, ai) => '## ' + a + '\n\n' + PARTS.filter(p => p.act === ai).map(partText).join('\n')).join('\n');
+}
+$('copyall').onclick = e => WS.copy(pitchText(), e.currentTarget);
+$('showtxt').onclick = () => { const t = $('txt'); t.hidden = !t.hidden; if (!t.hidden) { t.value = pitchText(); t.style.minHeight = '320px'; t.scrollIntoView({ block: 'nearest' }); } };
 render();
 }
 </script>
