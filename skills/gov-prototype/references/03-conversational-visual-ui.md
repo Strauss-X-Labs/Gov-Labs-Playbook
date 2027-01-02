@@ -35,7 +35,7 @@ The conversation and every component are **two views of one state**. Nothing liv
 
 - **State:** the domain objects (the request, documents, appointments, eligibility answers), their statuses, and the journey position. In T2, one store. In T1, a written state model in the brief: **every screen is a snapshot of it**.
 - **Events:** everything that can change the state, whatever its source. The person types an intent, taps a component, edits a field, or uploads; the simulated agent completes a check; a timer fires. **A typed intent and a component action that mean the same thing dispatch the same event.**
-- **Transitions:** explicit and named, with a guard and visible feedback. Write them as a table in the brief:
+- **Transitions:** explicit and named, with a guard and visible feedback. Write them as a table in the design decisions log (section 10):
 
 | From | Event (and its source) | Guard | To | Feedback in the conversation | Feedback in the workspace |
 |---|---|---|---|---|---|
@@ -57,9 +57,9 @@ The conversation and every component are **two views of one state**. Nothing liv
 
 **A fixed vocabulary.** The agent composes from a **known catalogue** of components (from A2UI and assistant-ui), never from arbitrary markup. In T1 the catalogue is the template's building blocks plus your designed `html` blocks. In T2, a small component registry. This keeps the design consistent and the simulation honest.
 
-## §3 The state model in the brief
+## §3 The state model in the log
 
-Put this in the design brief (section 7, from [01 §6](01-product-to-experience.md)):
+Put this in the design decisions log (section 10, from [01 §6](01-product-to-experience.md)):
 
 1. **Entities and their attributes**, with the synthetic values for the demo.
 2. **Status values** per entity, named in the person's language: "בבדיקה" (in review), "התקבל" (received), "צריך תיקון" (needs fixing), "חסר" (missing).
@@ -69,6 +69,8 @@ Put this in the design brief (section 7, from [01 §6](01-product-to-experience.
 6. **T1 mapping:** state snapshot → screen code. For example: `A3` = docs 2/4, waiting; `A4` = checking (with `auto`); `A5` = docs 3/4; `A5e` = the unreadable upload. **Every snapshot must already exist as a screen in the screen brief.** Missing ones are gaps ([05 §1](05-build-and-polish.md)).
 
 ## §4 The pattern catalogue
+
+**The screen's skeleton comes first**, by product type: conversation, mobile service, staff system, dashboard, decision proposal or information, each with its IGDS guideline cards and common mistakes ([product-types.md](product-types.md), from Koral's skill, merged 2026-12-29). This catalogue covers the moments inside those skeletons. The distinctive treatments that create an Aha are in [07](07-signature-moments.md).
 
 "T1" names the template building blocks in [prototype.html](../../tools/assets/mvp/prototype.html). "IGDS" names the base component from the [IGDS standard](../../../03-ידע/סטנדרטים/מערכת-העיצוב-הממשלתית-IGDS.md). IGDS has **no** conversation components: bubbles, quick replies and the composer are built on IGDS foundations (tokens, type, focus, Button, Tag).
 
@@ -98,7 +100,7 @@ Put this in the design brief (section 7, from [01 §6](01-product-to-experience.
 - **Conversation to workspace:** when a request changes the object, the workspace updates **and marks the change**: a brief highlight, "עודכן עכשיו" (updated just now), or the changed value emphasized. The agent's message states the change in one line.
 - **Workspace to conversation:** when the person edits the object directly, the conversation acknowledges it in one line, with any consequence ("עדכנת את תאריך הלידה — זה משנה את הזכאות ל־X", you updated the date of birth; this changes the eligibility for X). It never asks them to repeat the edit in words.
 - **No double sources of truth.** A value shown in both places is always the same value.
-- **T1:** depict the synchronization across consecutive screens, the same values on both sides, with the highlight on the changed one. Keep a continuity table in the brief: value → the screens where it appears → the expected value.
+- **T1:** depict the synchronization across consecutive screens, the same values on both sides, with the highlight on the changed one. Keep a continuity table in the log (section 10): value → the screens where it appears → the expected value.
 
 ## §6 Human-AI interaction rules the prototype must show
 

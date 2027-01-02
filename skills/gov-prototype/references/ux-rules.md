@@ -1,6 +1,6 @@
 # כללי UX לשירות ממשלתי
 
-> מקור: [ux-guidelines.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv) (141 כללים), [SKILL.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) ו־[quick-reference.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/quick-reference.md), ui-ux-pro-max — MIT, Copyright (c) 2024 Next Level Builder. מסונן ומתורגם, נקרא 2026-12-03. **נשאר בחוץ:** בחירת סגנון, פלטות וגופנים (ה־DS מחליט), ביצועים ו־bundle (לא רלוונטי ל־Prototype), מפות, VisionOS, אנימציות מתקדמות. נגישות — ב־[accessibility.md](accessibility.md).
+> מקור: [ux-guidelines.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv) (141 כללים), [SKILL.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) ו־[quick-reference.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/quick-reference.md), ui-ux-pro-max — MIT, Copyright (c) 2024 Next Level Builder. מסונן ומתורגם, נקרא 2026-12-03. **נשאר בחוץ:** בחירת סגנון, פלטות וגופנים (ה־DS מחליט), ביצועים ו־bundle (לא רלוונטי ל־Prototype), מפות, VisionOS, אנימציות מתקדמות. נגישות — ב־[accessibility.md](accessibility.md). · הקובץ עבר מהסקיל gov-labs-prototype-design לערכת [gov-prototype](../SKILL.md), כשהשתיים אוחדו (2026-12-29); בודקים לפיו בצעד 9.
 
 ממוין לפי חומרה, כמו במקור. **CRITICAL ו־HIGH — חובה בבדיקה העצמית.** MEDIUM — כשהמסך נוגע בזה.
 
@@ -58,7 +58,7 @@
 - **ולידציה** — כשעוזבים שדה, לא בהקלדה הראשונה.
 - **אורך שורה** — 65–75 תווים; טקסט לא על כל רוחב המסך.
 - **היררכיית כותרות** — הבדל ברור בגודל ובמשקל.
-- **מידע לדוגמה** — נתונים מציאותיים, מסומנים כדוגמה. לא Lorem ipsum.
+- **מידע לדוגמה** — נתונים מציאותיים, מסומנים כדוגמה פעם אחת במסך ([visual-craft.md §1](visual-craft.md)). לא Lorem ipsum, ולא `X` במקום נתון.
 - **תאריכים ומספרים** — `he-IL`, יום/חודש/שנה, מפריד אלפים.
 - **טבלה במובייל** — גלילה בתוך עוטף, או כרטיסים.
 - **עזרה** — באותו מקום בכל מסך.
